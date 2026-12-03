@@ -1,0 +1,18 @@
+{
+  "title": "Problems in PR — Pride Connection",
+  "company": "content/companies/pride-connection.json",
+  "category": "content/categories/social.json",
+  "date_range": "Jan. 2021 – May 2021",
+  "role": "Purdue University Northwest",
+  "description": "As part of a student-run PR consulting firm, the team conducted internal and external communication audits for PNW Information Services during the pandemic. Informative social media posts were created to highlight team members and show PR facts.",
+  "order": 90,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Social Media",
+      "file": "/assets/downloads/Pride_Connection_Social_Media.pdf"
+    }
+  ],
+  "links": []
+}

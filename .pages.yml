@@ -2,21 +2,235 @@ settings:
   content:
     merge: true
 
+media:
+  - name: images
+    label: Images & Graphics
+    input: assets/images
+    output: /assets/images
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: safe
+  - name: documents
+    label: Documents & PDFs
+    input: assets/downloads
+    output: /assets/downloads
+    extensions: [pdf]
+    rename: safe
+
 content:
-  - name: cms-test
-    label: CMS Test
+  - name: portfolio
+    label: Portfolio Page
     type: file
-    path: content/cms-test.json
+    path: content/portfolio.json
+    operations: false
     fields:
-      - name: title
-        label: Website Title
+      - name: heading
+        label: Page Heading
         type: string
         required: true
-
-      - name: subtitle
-        label: Professional Title
-        type: string
-
-      - name: description
-        label: Description
+      - name: intro
+        label: Introduction
         type: text
+        required: true
+  - name: projects
+    label: Portfolio Projects
+    type: collection
+    path: content/projects
+    create:
+      label: Add Project
+    format: json
+    subfolders: false
+    filename:
+      template: '{primary}-{year}-{month}-{day}-{hour}-{minute}-{second}.json'
+      field: false
+    view:
+      primary: title
+      fields: [title, category, date_range, order, published]
+      sort: [order, title]
+      search: [title, role, description]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+        description: The heading visitors see on the project card.
+      - name: company
+        label: Company / Organization
+        type: reference
+        required: true
+        description: Create a new company in Companies & Organizations first if needed.
+        options:
+          collection: companies
+          value: '{path}'
+          label: '{primary}'
+      - name: category
+        label: Portfolio Category
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: '{path}'
+          label: '{primary}'
+      - name: date_range
+        label: Date Range
+        type: string
+        description: e.g. Jul. 2026 – Present
+      - name: role
+        label: Role / Context
+        type: string
+        description: Your role, platforms, or course information.
+      - name: description
+        label: Project Description
+        type: text
+        required: true
+        description: Explain your work and results. Separate paragraphs with a blank line.
+      - name: gallery
+        label: Image Gallery
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        description: Add and reorder images. Each image can have its own caption and original post link.
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+            options:
+              media: images
+          - name: title
+            label: Image Title
+            type: string
+            required: true
+          - name: description
+            label: Caption / Context
+            type: text
+            description: Explain the purpose, platform, or results of this particular sample.
+          - name: alt
+            label: Alternative Text
+            type: string
+            required: true
+            description: Describe the meaningful visual content for visitors using screen readers.
+          - name: url
+            label: Original Post URL (optional)
+            type: string
+            description: Full https:// link to the original post.
+      - name: documents
+        label: PDF Work Samples
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Download Button Label
+            type: string
+            required: true
+          - name: file
+            label: PDF Document
+            type: file
+            required: true
+            options:
+              media: documents
+              extensions: [pdf]
+      - name: links
+        label: External Links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Link Label
+            type: string
+            required: true
+          - name: url
+            label: Destination URL
+            type: string
+            required: true
+            description: Full https:// or http:// link.
+      - name: order
+        label: Display Order
+        type: number
+        default: 120
+        description: Lower numbers appear first. Use gaps of 10 to make inserting projects easier.
+        options:
+          min: 0
+      - name: published
+        label: Show on Website
+        type: boolean
+        default: false
+        description: Enable when the project is ready. Unpublished files are not private; never upload confidential samples.
+  - name: companies
+    label: Companies & Organizations
+    type: collection
+    path: content/companies
+    create:
+      label: Add Company / Organization
+    format: json
+    subfolders: false
+    filename: '{primary}.json'
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: name
+      fields: [name]
+      sort: [name]
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Company / Organization Name
+        type: string
+        required: true
+  - name: categories
+    label: Portfolio Categories
+    type: collection
+    path: content/categories
+    create:
+      label: Add Category
+    format: json
+    subfolders: false
+    filename: '{primary}.json'
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: name
+      fields: [name, order]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: name
+        label: Category Name
+        type: string
+        required: true
+      - name: accent
+        label: Category Color
+        type: select
+        default: neutral
+        options:
+          values:
+            - name: writing
+              label: Blue
+            - name: social
+              label: Green
+            - name: photography
+              label: Warm Brown
+            - name: neutral
+              label: Charcoal
+      - name: order
+        label: Filter Order
+        type: number
+        default: 40
+        options:
+          min: 0

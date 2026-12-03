@@ -1,0 +1,34 @@
+{
+  "title": "Advanced PR",
+  "company": "content/companies/purdue-university-northwest.json",
+  "category": "content/categories/writing.json",
+  "date_range": "Sept. 2021 – Dec. 2021",
+  "role": "Purdue University Northwest",
+  "description": "Performed research on local nonprofits, resulting with communications strategy, crisis management plan, and publics list. Press releases were published in local newspapers, with a report on outreach.",
+  "order": 70,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Communications Plan",
+      "file": "/assets/downloads/Advanced_PR_Communication_Plan.pdf"
+    },
+    {
+      "label": "Crisis Plan",
+      "file": "/assets/downloads/Advanced_PR_Crisis_Plan.pdf"
+    },
+    {
+      "label": "Media Report",
+      "file": "/assets/downloads/Advanced_PR_Media_Report.pdf"
+    },
+    {
+      "label": "Publics List",
+      "file": "/assets/downloads/Advanced_PR_Publics_List.pdf"
+    },
+    {
+      "label": "Published Press Releases",
+      "file": "/assets/downloads/Advanced_PR_Published_Press_Releases.pdf"
+    }
+  ],
+  "links": []
+}

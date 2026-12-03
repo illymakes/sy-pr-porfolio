@@ -1,0 +1,46 @@
+/* Additions to the existing portfolio design. No global CSS changes. */
+.portfolio-controls { margin-bottom: 38px; }
+.portfolio-controls .filter-bar { margin-bottom: 16px; }
+.portfolio-controls[hidden], .project-item[hidden], .project-body[hidden], [hidden]#gallery-dialog-link, .portfolio-status[hidden] { display: none !important; }
+.company-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: .85rem; color: var(--gray-600); }
+.company-filter select { font: inherit; padding: 8px 12px; max-width: 100%; color: var(--navy); border: 1px solid #aaa; background: var(--white); border-radius: 6px; }
+.portfolio-status { color: var(--gray-600); margin-bottom: 20px; }
+.project-item .project-heading { margin: 0; font-size: inherit; font-weight: normal; }
+.project-toggle { font: inherit; }
+.project-toggle .toggle-meta { color: #666; }
+.project-toggle .portfolio-card-tag { margin-bottom: 0; }
+.project-body { max-height: none; overflow: visible; transition: none; }
+.project-body-inner p { white-space: pre-line; overflow-wrap: anywhere; }
+/* Existing accents adjusted slightly darker for text contrast on white. */
+.tag-writing { color: #486d95; }
+.tag-social { color: #466d4b; }
+.tag-photography { color: #805d34; }
+.tag-neutral { color: var(--navy); }
+.filter-btn:focus-visible, .company-filter select:focus-visible, .gallery-thumb:focus-visible, .gallery-control:focus-visible, .gallery-dialog a:focus-visible, .download-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.project-gallery { margin-top: 24px; }
+.project-gallery h3 { font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy); margin-bottom: 12px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr)); gap: 16px; align-items: start; }
+.gallery-card { min-width: 0; border: 1px solid var(--gray-200); border-radius: 8px; overflow: hidden; background: var(--white); }
+.gallery-thumb { display: block; width: 100%; border: 0; background: var(--off-white); cursor: zoom-in; position: relative; }
+.gallery-thumb img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.gallery-thumb::after { content: '⤢'; position: absolute; bottom: 8px; right: 8px; background: var(--white); color: var(--navy); border: 1px solid var(--gray-200); width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; }
+.gallery-card figcaption { padding: 12px; overflow-wrap: anywhere; }
+.gallery-card figcaption strong { display: block; color: var(--navy); font-size: .9rem; }
+.gallery-card figcaption p { font-size: .82rem; margin-top: 6px; line-height: 1.6; }
+.gallery-dialog { border: 1px solid var(--gray-200); padding: 20px; margin: auto; width: min(880px, calc(100% - 24px)); max-height: calc(100dvh - 24px); border-radius: 12px; background: var(--white); color: var(--navy); overflow: auto; }
+.gallery-dialog::backdrop { background: rgba(20,20,20,.82); }
+.gallery-dialog-top, .gallery-dialog-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.gallery-dialog-top { margin-bottom: 12px; }
+.gallery-control { font: inherit; color: var(--navy); background: var(--off-white); border: 1px solid #aaa; border-radius: 6px; padding: 6px 12px; min-height: 44px; cursor: pointer; }
+.gallery-control:disabled { opacity: .55; cursor: default; }
+#gallery-close { min-width: 44px; font-size: 1.4rem; }
+.gallery-dialog-image-wrap { display: grid; place-items: center; background: var(--off-white); border-radius: 6px; }
+#gallery-dialog-image { max-height: 56dvh; width: auto; max-width: 100%; object-fit: contain; }
+.gallery-dialog-caption { margin: 12px 0; overflow-wrap: anywhere; }
+.gallery-dialog-caption h2 { font-family: var(--font-serif); font-size: 1.3rem; }
+.gallery-dialog-caption p { font-size: .95rem; white-space: pre-line; color: var(--gray-600); }
+.gallery-dialog-caption a { display: inline-block; text-decoration: underline; margin-top: 8px; }
+.gallery-dialog-nav { margin-top: 12px; }
+body.gallery-open { overflow: hidden; }
+@media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(min(135px, 100%), 1fr)); gap: 10px; } .gallery-dialog { padding: 12px; } .portfolio-controls { margin-bottom: 26px; } }
+@media (prefers-reduced-motion: reduce) { .project-item, .filter-btn, .toggle-chevron { transition: none; } }

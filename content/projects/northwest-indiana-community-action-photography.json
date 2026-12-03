@@ -1,0 +1,18 @@
+{
+  "title": "Northwest Indiana Community Action",
+  "company": "content/companies/northwest-indiana-community-action.json",
+  "category": "content/categories/photography.json",
+  "date_range": "Sept. 2023 – Dec. 2023",
+  "role": "Communication / Marketing Internship",
+  "description": "As an intern for NWICA, I was assigned to photograph events. Displayed are photos from the Reimagine Conference in 2023 of the guest speakers.",
+  "order": 50,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Photography",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Photography.pdf"
+    }
+  ],
+  "links": []
+}
