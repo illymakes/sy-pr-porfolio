@@ -17,6 +17,301 @@ media:
     rename: safe
 
 content:
+  - name: home
+    label: Homepage
+    type: file
+    path: content/home.json
+    operations: false
+    fields:
+      - name: hero_image
+        label: Hero Background Image
+        type: image
+        options:
+          media: images
+        required: true
+      - name: hero_alt
+        label: Image Alternative Text
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+        description: The name and professional title come from Site Settings.
+      - name: button_label
+        label: Button Label
+        type: string
+        required: true
+      - name: button_page
+        label: Button Destination
+        type: select
+        required: true
+        options:
+          values:
+            - name: home
+              label: Home
+            - name: about
+              label: About
+            - name: portfolio
+              label: Portfolio
+            - name: skills
+              label: Skills
+            - name: contact
+              label: Contact
+  - name: about
+    label: About Page
+    type: file
+    path: content/about.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Page Introduction
+        type: text
+      - name: photo
+        label: Portrait
+        type: image
+        options:
+          media: images
+        required: true
+      - name: photo_alt
+        label: Portrait Alternative Text
+        type: string
+        required: true
+      - name: section_label
+        label: Biography Section Label
+        type: string
+      - name: highlight
+        label: Highlighted Introduction
+        type: text
+      - name: biography
+        label: Biography Paragraphs
+        type: text
+        list: true
+        description: Add, remove or drag paragraphs to reorder them.
+      - name: button_label
+        label: Button Label
+        type: string
+        required: true
+      - name: button_page
+        label: Button Destination
+        type: select
+        required: true
+        options:
+          values:
+            - name: home
+              label: Home
+            - name: about
+              label: About
+            - name: portfolio
+              label: Portfolio
+            - name: skills
+              label: Skills
+            - name: contact
+              label: Contact
+  - name: skills
+    label: Skills & Education
+    type: file
+    path: content/skills.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Page Introduction
+        type: text
+      - name: section_label
+        label: Skills Section Label
+        type: string
+      - name: section_heading
+        label: Skills Section Heading
+        type: string
+        required: true
+      - name: skills
+        label: Skill Cards
+        type: object
+        fields:
+          - name: icon
+            label: Icon / Emoji
+            type: string
+            description: Enter a single emoji, e.g. ✍️.
+          - name: title
+            label: Skill Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+          - name: tags
+            label: Skill Tags
+            type: string
+            list: true
+            description: Add, remove or reorder tags.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        description: Drag cards to reorder them; add or remove cards as needed.
+      - name: education_label
+        label: Education Section Label
+        type: string
+      - name: education_heading
+        label: Education Section Heading
+        type: string
+        required: true
+      - name: education
+        label: Education Entries
+        type: object
+        fields:
+          - name: icon
+            label: Icon / Emoji
+            type: string
+          - name: school
+            label: School or Institution
+            type: string
+            required: true
+          - name: qualification
+            label: Degree or Qualification
+            type: string
+          - name: details
+            label: Additional Details
+            type: text
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{school}'
+  - name: contact
+    label: Contact Page
+    type: file
+    path: content/contact.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Page Introduction
+        type: text
+      - name: section_label
+        label: Contact Section Label
+        type: string
+      - name: section_heading
+        label: Contact Section Heading
+        type: string
+        required: true
+      - name: description
+        label: Contact Introduction
+        type: text
+      - name: links
+        label: Contact & Social Links
+        type: object
+        fields:
+          - name: icon
+            label: Icon / Emoji
+            type: string
+          - name: label
+            label: Link Label
+            type: string
+            required: true
+          - name: display
+            label: Display Text
+            type: string
+            required: true
+          - name: url
+            label: Destination
+            type: string
+            required: true
+            description: 'Use a full https:// link, mailto: address or tel: number.'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+      - name: form
+        label: Contact Form Text
+        type: object
+        fields:
+          - name: firstName
+            label: First Name
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: lastName
+            label: Last Name
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: email
+            label: Email
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: subject
+            label: Subject
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: message
+            label: Message
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: submit_label
+            label: Submit Button Label
+            type: string
+            required: true
+          - name: sending_label
+            label: Sending Message
+            type: string
+            required: true
+          - name: success_message
+            label: Success Message
+            type: text
+            required: true
+          - name: error_message
+            label: Error Message
+            type: text
+            required: true
+          - name: security_message
+            label: Security Check Message
+            type: text
+            required: true
+        description: Formspree and Turnstile settings remain managed by the developer.
   - name: portfolio
     label: Portfolio Page
     type: file
@@ -247,3 +542,168 @@ content:
               label: Warm Brown
             - name: neutral
               label: Charcoal
+  - name: site-settings
+    label: Site Settings
+    type: file
+    path: content/site-settings.json
+    operations: false
+    fields:
+      - name: name
+        label: Display Name
+        type: string
+        required: true
+        description: Used in the navbar, footer, homepage heading and About section heading.
+      - name: professional_title
+        label: Professional Title
+        type: string
+        required: true
+        description: Used on the homepage and in the footer.
+      - name: copyright_owner
+        label: Copyright Name
+        type: string
+        required: true
+      - name: copyright_notice
+        label: Copyright Notice
+        type: string
+      - name: navigation
+        label: Navigation Labels
+        type: object
+        fields:
+          - name: home
+            label: Home Navigation Label
+            type: string
+            required: true
+          - name: about
+            label: About Navigation Label
+            type: string
+            required: true
+          - name: portfolio
+            label: Portfolio Navigation Label
+            type: string
+            required: true
+          - name: skills
+            label: Skills Navigation Label
+            type: string
+            required: true
+          - name: contact
+            label: Contact Navigation Label
+            type: string
+            required: true
+        description: Changes link text only. Page URLs remain unchanged.
+  - name: seo
+    label: SEO & Social Sharing
+    type: file
+    path: content/seo.json
+    operations: false
+    fields:
+      - name: home
+        label: Homepage
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: about
+        label: About Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: portfolio
+        label: Portfolio Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: skills
+        label: Skills Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: contact
+        label: Contact Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: person
+        label: Homepage Person Schema
+        type: object
+        fields:
+          - name: description
+            label: Professional Summary
+            type: text
+          - name: university
+            label: University
+            type: string
+          - name: topics
+            label: Professional Topics
+            type: string
+            list: true
+          - name: profile_urls
+            label: Public Profile URLs
+            type: string
+            list: true
+            description: Full https:// links to public profiles.
+        description: Used in homepage structured data. SEO fields update in the browser; social crawlers may require
+          server-rendered metadata.

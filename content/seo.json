@@ -1,0 +1,42 @@
+{
+  "home": {
+    "title": "Shannon Yardley — PR & Communications Professional",
+    "description": "Portfolio of Shannon Yardley, PR & Communications Professional. Crafting compelling narratives and building strategic relationships.",
+    "social_image": "/assets/images/hero.jpg"
+  },
+  "about": {
+    "title": "About — Shannon Yardley",
+    "description": "Learn more about Shannon Yardley, a dedicated PR and Communications professional.",
+    "social_image": "/assets/images/hero.jpg"
+  },
+  "skills": {
+    "title": "Skills — Shannon Yardley",
+    "description": "Shannon Yardley's professional skills in PR, communications, writing, and digital media.",
+    "social_image": "/assets/images/hero.jpg"
+  },
+  "contact": {
+    "title": "Contact — Shannon Yardley",
+    "description": "Get in touch with Shannon Yardley, PR & Communications Professional.",
+    "social_image": "/assets/images/hero.jpg"
+  },
+  "portfolio": {
+    "title": "Portfolio — Shannon Yardley",
+    "description": "Shannon Yardley's portfolio — writing samples, social media work, and photography.",
+    "social_image": "/assets/images/hero.jpg"
+  },
+  "person": {
+    "description": "Communications professional specializing in public relations, strategic storytelling, press releases, social media, and brand communications.",
+    "university": "Purdue University Northwest",
+    "topics": [
+      "Public Relations",
+      "Communications",
+      "AP Style Writing",
+      "Press Releases",
+      "Social Media",
+      "Advertising"
+    ],
+    "profile_urls": [
+      "https://www.linkedin.com/in/shannon-yardley/"
+    ]
+  }
+}

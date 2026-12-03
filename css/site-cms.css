@@ -1,0 +1,25 @@
+/* Preview-only UI; the live site receives no banner or offset. */
+:root { --preview-banner-height: 0px; }
+.preview-site { padding-top: var(--preview-banner-height); }
+.preview-site .navbar { top: var(--preview-banner-height); }
+.preview-banner {
+  position: fixed; inset: 0 0 auto; z-index: 1001;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+  gap: 4px 24px; padding: 9px 16px;
+  background: var(--gold, #C9A96E); color: var(--navy, #272727);
+  font-family: var(--font-sans, system-ui); font-size: .8rem; line-height: 1.5; text-align: center;
+}
+.preview-banner-text { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; }
+.preview-banner strong { letter-spacing: .08em; }
+.preview-banner a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.preview-banner a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.preview-site .about-photo-wrap { top: calc(var(--nav-height) + var(--preview-banner-height) + 32px); }
+html:has(.preview-site) { scroll-padding-top: calc(var(--nav-height) + var(--preview-banner-height)); }
+@media (max-width: 700px) {
+  .preview-site .nav-links { position: absolute; top: 100%; max-height: calc(100dvh - var(--nav-height) - var(--preview-banner-height)); overflow-y: auto; }
+  .preview-banner { gap: 3px 16px; }
+}
+/* The content renderer uses the existing card and type styles. */
+.cms-paragraph { white-space: pre-line; }
+.cms-education-list { display: grid; gap: 24px; }
+.cms-contact-label { font-size: .78rem; color: var(--gray-400); margin-bottom: 2px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
