@@ -1,13 +1,31 @@
 {
+  "order": 10,
   "title": "Code One Training Solutions",
   "company": "content/companies/code-one-training-solutions.json",
   "category": "content/categories/social.json",
   "date_range": "Jul. 2026 – Oct. 2026",
   "role": "Marketing Copywriter · Instagram, Facebook, & LinkedIn",
   "description": "Building and growing violin cover videos across Instagram, TikTok, and YouTube. Content is made for trending topics and audience engagement. A top post reached 19,000 views on Instagram.",
-  "order": 10,
-  "published": true,
-  "gallery": [],
+  "gallery": [
+    {
+      "image": "/assets/images/9-18-26-insta.png",
+      "title": "image test 1",
+      "description": "this is the caption for image test 1",
+      "alt": "this is the alt text"
+    },
+    {
+      "image": "/assets/images/10-2-26-insta.png",
+      "title": "image test 2",
+      "description": "this is the caption for image test 2",
+      "alt": "alt text 2"
+    },
+    {
+      "image": "/assets/images/9-25-26-insta.png",
+      "title": "image test 3",
+      "description": "this is the caption for image test 3",
+      "alt": "alt text 3"
+    }
+  ],
   "documents": [],
   "links": [
     {
@@ -22,5 +40,6 @@
       "label": "YouTube",
       "url": "https://youtube.com/@shannonstrings"
     }
-  ]
+  ],
+  "published": true
 }
