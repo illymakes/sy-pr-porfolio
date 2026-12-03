@@ -42,13 +42,15 @@ content:
     filename:
       template: '{primary}-{year}-{month}-{day}-{hour}-{minute}-{second}.json'
       field: false
+    operations:
+      rename: false
     view:
       primary: title
-      fields: [title, category, date_range, order, published]
-      sort: [order, title]
+      fields: [title, category, date_range, published]
+      sort: [title, date_range]
       search: [title, role, description]
       default:
-        sort: order
+        sort: title
         order: asc
     fields:
       - name: title
@@ -154,18 +156,35 @@ content:
             type: string
             required: true
             description: Full https:// or http:// link.
-      - name: order
-        label: Display Order
-        type: number
-        default: 120
-        description: Lower numbers appear first. Use gaps of 10 to make inserting projects easier.
-        options:
-          min: 0
       - name: published
         label: Show on Website
         type: boolean
         default: false
-        description: Enable when the project is ready. Unpublished files are not private; never upload confidential samples.
+        description: Show this project on the website deployed from this branch. On the preview branch, enabling this does not publish it to the live domain. Hidden files are not private; never upload confidential samples.
+  - name: portfolio-order
+    label: Reorder Portfolio
+    type: file
+    path: content/portfolio-order.json
+    operations: false
+    fields:
+      - name: projects
+        label: Project Display Order
+        type: reference
+        list: true
+        description: Drag projects into the desired order. Add new projects here to position them; projects not listed appear at the end automatically. Remove old references when a project is deleted.
+        options:
+          collection: projects
+          value: '{path}'
+          label: '{primary} — {name}'
+      - name: categories
+        label: Category Filter Order
+        type: reference
+        list: true
+        description: Drag categories to reorder the website filters. New categories not listed appear at the end.
+        options:
+          collection: categories
+          value: '{path}'
+          label: '{primary}'
   - name: companies
     label: Companies & Organizations
     type: collection
@@ -204,10 +223,10 @@ content:
       delete: false
     view:
       primary: name
-      fields: [name, order]
-      sort: [order, name]
+      fields: [name]
+      sort: [name]
       default:
-        sort: order
+        sort: name
         order: asc
     fields:
       - name: name
@@ -228,9 +247,3 @@ content:
               label: Warm Brown
             - name: neutral
               label: Charcoal
-      - name: order
-        label: Filter Order
-        type: number
-        default: 40
-        options:
-          min: 0

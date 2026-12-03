@@ -1,0 +1,20 @@
+{
+  "projects": [
+    "content/projects/code-one-training-solutions-social.json",
+    "content/projects/shannon-strings-social.json",
+    "content/projects/northwest-indiana-community-action-writing.json",
+    "content/projects/northwest-indiana-community-action-social.json",
+    "content/projects/northwest-indiana-community-action-photography.json",
+    "content/projects/local-coffee-company-writing.json",
+    "content/projects/purdue-university-northwest-writing.json",
+    "content/projects/pride-connection-writing.json",
+    "content/projects/pride-connection-social.json",
+    "content/projects/pnw-pioneer-newspaper-photography.json",
+    "content/projects/pnw-pioneer-newspaper-writing.json"
+  ],
+  "categories": [
+    "content/categories/writing.json",
+    "content/categories/social.json",
+    "content/categories/photography.json"
+  ]
+}
