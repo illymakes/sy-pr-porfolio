@@ -1,0 +1,22 @@
+settings:
+  content:
+    merge: true
+
+content:
+  - name: cms-test
+    label: CMS Test
+    type: file
+    path: content/cms-test.json
+    fields:
+      - name: title
+        label: Website Title
+        type: string
+        required: true
+
+      - name: subtitle
+        label: Professional Title
+        type: string
+
+      - name: description
+        label: Description
+        type: text
