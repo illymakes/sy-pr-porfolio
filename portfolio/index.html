@@ -28,6 +28,7 @@
   <meta name="twitter:image" content="https://shannonyardley.com/assets/images/hero.jpg" />
 
   <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
   <style>
     /* ── Filter tabs ── */
     .filter-bar {
@@ -264,17 +265,21 @@
       <span id="gallery-counter" aria-live="polite"></span>
       <button type="button" id="gallery-close" class="gallery-control" aria-label="Close image gallery" autofocus>×</button>
     </div>
+    <div id="gallery-dialog-versions" class="gallery-versions gallery-dialog-versions" role="group" aria-label="View platform version" hidden></div>
     <div class="gallery-dialog-image-wrap">
       <img id="gallery-dialog-image" alt="" />
     </div>
+    <div class="gallery-full-size-wrap"><a id="gallery-full-size" class="gallery-full-size" target="_blank" rel="noopener noreferrer">Open full-size image <span aria-hidden="true">↗</span></a></div>
     <div class="gallery-dialog-caption">
       <h2 id="gallery-dialog-title"></h2>
-      <p id="gallery-dialog-description"></p>
-      <a id="gallery-dialog-link" target="_blank" rel="noopener noreferrer" hidden>View original post (opens in a new tab)</a>
+      <div id="gallery-dialog-description"></div>
+      <div id="gallery-dialog-version-details" class="gallery-version-details" hidden></div>
+      <div id="gallery-dialog-links-label" class="gallery-version-picker-label" hidden>Shared / related links</div>
+      <div id="gallery-dialog-links" class="portfolio-post-links" hidden></div>
     </div>
     <div class="gallery-dialog-nav">
-      <button type="button" id="gallery-prev" class="gallery-control" aria-label="Previous image">← Previous</button>
-      <button type="button" id="gallery-next" class="gallery-control" aria-label="Next image">Next →</button>
+      <button type="button" id="gallery-prev" class="gallery-control" aria-label="Previous work sample">← Previous item</button>
+      <button type="button" id="gallery-next" class="gallery-control" aria-label="Next work sample">Next item →</button>
     </div>
   </dialog>
 

@@ -1,4 +1,1009 @@
-# Developer branch — client editing disabled.
-content: []
-media: []
-actions: []
+settings:
+  content:
+    merge: true
+
+media:
+  - name: images
+    label: Images & Graphics
+    input: assets/images
+    output: /assets/images
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: safe
+  - name: documents
+    label: Documents & PDFs
+    input: assets/downloads
+    output: /assets/downloads
+    extensions: [pdf]
+    rename: safe
+
+content:
+  - name: home
+    label: Homepage
+    type: file
+    path: content/home.json
+    operations: false
+    fields:
+      - name: hero_image
+        label: Hero Background Image
+        type: image
+        options:
+          media: images
+        required: true
+      - name: hero_alt
+        label: Background Image Alternative Text
+        type: string
+        description: Describe a meaningful background image. Leave empty if it is purely decorative.
+      - name: hero_foreground
+        label: Hero Companion Image (Optional)
+        type: object
+        description: Add a separate uncropped portrait or graphic alongside the hero text. Background framing is controlled in the Visual Design Editor.
+        fields:
+          - name: image
+            label: Companion Image
+            type: image
+            options:
+              media: images
+          - name: alt
+            label: Companion Image Alternative Text
+            type: string
+            description: Describe the image if it is meaningful. Leave blank only for a decorative image.
+          - name: position
+            label: Desktop Image Placement
+            type: select
+            default: right
+            options:
+              values:
+                - name: left
+                  label: Left of text
+                - name: right
+                  label: Right of text
+          - name: mobile_position
+            label: Mobile Image Placement
+            type: select
+            default: above
+            options:
+              values:
+                - name: above
+                  label: Above text
+                - name: below
+                  label: Below text
+          - name: size
+            label: Image Size
+            type: select
+            default: medium
+            options:
+              values:
+                - name: small
+                  label: Small
+                - name: medium
+                  label: Medium
+                - name: large
+                  label: Large
+      - name: intro
+        label: Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+        required: true
+        description: The name and professional title come from Site Settings.
+      - name: button_label
+        label: Button Label
+        type: string
+        required: true
+      - name: button_page
+        label: Button Destination
+        type: select
+        required: true
+        options:
+          values:
+            - name: home
+              label: Home
+            - name: about
+              label: About
+            - name: portfolio
+              label: Portfolio
+            - name: skills
+              label: Skills
+            - name: contact
+              label: Contact
+  - name: about
+    label: About Page
+    type: file
+    path: content/about.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Page Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: photo
+        label: Portrait
+        type: image
+        options:
+          media: images
+        required: true
+      - name: photo_alt
+        label: Portrait Alternative Text
+        type: string
+        required: true
+      - name: section_label
+        label: Biography Section Label
+        type: string
+      - name: highlight
+        label: Highlighted Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: biography
+        label: Biography Paragraphs
+        type: rich-text
+        options:
+          format: html
+          media: false
+        list: true
+        description: Add, remove or drag paragraphs to reorder them.
+      - name: button_label
+        label: Button Label
+        type: string
+        required: true
+      - name: button_page
+        label: Button Destination
+        type: select
+        required: true
+        options:
+          values:
+            - name: home
+              label: Home
+            - name: about
+              label: About
+            - name: portfolio
+              label: Portfolio
+            - name: skills
+              label: Skills
+            - name: contact
+              label: Contact
+  - name: skills
+    label: Skills & Education
+    type: file
+    path: content/skills.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Page Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: section_label
+        label: Skills Section Label
+        type: string
+      - name: section_heading
+        label: Skills Section Heading
+        type: string
+        required: true
+      - name: skills
+        label: Skill Cards
+        type: object
+        fields:
+          - name: icon
+            label: Bootstrap Icon
+            type: string
+            description: Use the Icon Picker on the preview website or enter a name from icons.getbootstrap.com (e.g. pencil-square). Leave blank to hide the icon.
+          - name: icon_tone
+            label: Icon Color
+            type: select
+            default: auto
+            options:
+              values:
+                - {value: auto, label: Automatic contrast}
+                - {value: light, label: Light (white)}
+                - {value: dark, label: Dark (black)}
+            description: Low-contrast choices automatically fall back to the more readable color.
+          - name: title
+            label: Skill Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: rich-text
+            options:
+              format: html
+              media: false
+          - name: tags
+            label: Skill Tags
+            type: string
+            list: true
+            description: Add, remove or reorder tags.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        description: Drag cards to reorder them; add or remove cards as needed.
+      - name: education_label
+        label: Education Section Label
+        type: string
+      - name: education_heading
+        label: Education Section Heading
+        type: string
+        required: true
+      - name: education
+        label: Education Entries
+        type: object
+        fields:
+          - name: icon
+            label: Bootstrap Icon
+            type: string
+            description: Use the Icon Picker on the preview website or enter a name from icons.getbootstrap.com (e.g. pencil-square). Leave blank to hide the icon.
+          - name: icon_tone
+            label: Icon Color
+            type: select
+            default: auto
+            options:
+              values:
+                - {value: auto, label: Automatic contrast}
+                - {value: light, label: Light (white)}
+                - {value: dark, label: Dark (black)}
+            description: Low-contrast choices automatically fall back to the more readable color.
+          - name: school
+            label: School or Institution
+            type: string
+            required: true
+          - name: qualification
+            label: Degree or Qualification
+            type: string
+          - name: details
+            label: Additional Details
+            type: rich-text
+            options:
+              format: html
+              media: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{school}'
+  - name: contact
+    label: Contact Page
+    type: file
+    path: content/contact.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Page Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: section_label
+        label: Contact Section Label
+        type: string
+      - name: section_heading
+        label: Contact Section Heading
+        type: string
+        required: true
+      - name: description
+        label: Contact Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+      - name: links
+        label: Contact & Social Links
+        type: object
+        fields:
+          - name: icon
+            label: Bootstrap Icon
+            type: string
+            description: Use the Icon Picker on the preview website or enter a name from icons.getbootstrap.com (e.g. pencil-square). Leave blank to hide the icon.
+          - name: icon_tone
+            label: Icon Color
+            type: select
+            default: auto
+            options:
+              values:
+                - {value: auto, label: Automatic contrast}
+                - {value: light, label: Light (white)}
+                - {value: dark, label: Dark (black)}
+            description: Low-contrast choices automatically fall back to the more readable color.
+          - name: label
+            label: Link Label
+            type: string
+            required: true
+          - name: display
+            label: Display Text
+            type: string
+            required: true
+          - name: url
+            label: Destination
+            type: string
+            required: true
+            description: 'Use a full https:// link, mailto: address or tel: number.'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+      - name: form
+        label: Contact Form Text
+        type: object
+        fields:
+          - name: firstName
+            label: First Name
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: lastName
+            label: Last Name
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: email
+            label: Email
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: subject
+            label: Subject
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: message
+            label: Message
+            type: object
+            fields:
+              - name: label
+                label: Field Label
+                type: string
+                required: true
+              - name: placeholder
+                label: Placeholder
+                type: string
+          - name: submit_label
+            label: Submit Button Label
+            type: string
+            required: true
+          - name: sending_label
+            label: Sending Message
+            type: string
+            required: true
+          - name: success_message
+            label: Success Message
+            type: text
+            required: true
+          - name: error_message
+            label: Error Message
+            type: text
+            required: true
+          - name: security_message
+            label: Security Check Message
+            type: text
+            required: true
+        description: Formspree and Turnstile settings remain managed by the developer.
+  - name: portfolio
+    label: Portfolio Page
+    type: file
+    path: content/portfolio.json
+    operations: false
+    fields:
+      - name: heading
+        label: Page Heading
+        type: string
+        required: true
+      - name: intro
+        label: Introduction
+        type: rich-text
+        options:
+          format: html
+          media: false
+        required: true
+  - name: projects
+    label: Portfolio Projects
+    type: collection
+    path: content/projects
+    create:
+      label: Add Project
+    format: json
+    subfolders: false
+    filename:
+      template: '{primary}-{year}-{month}-{day}-{hour}-{minute}-{second}.json'
+      field: false
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, category, date_range, published]
+      sort: [title, date_range]
+      search: [title, role, description]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+        description: The heading visitors see on the project card.
+      - name: company
+        label: Company / Organization
+        type: reference
+        required: true
+        description: Create a new company in Companies & Organizations first if needed.
+        options:
+          collection: companies
+          value: '{path}'
+          label: '{primary}'
+      - name: category
+        label: Portfolio Category
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: '{path}'
+          label: '{primary}'
+      - name: date_range
+        label: Date Range
+        type: string
+        description: e.g. Jul. 2026 – Present
+      - name: role
+        label: Role / Context
+        type: string
+        description: Your role, platforms, or course information.
+      - name: description
+        label: Project Description
+        type: rich-text
+        options:
+          format: html
+          media: false
+        required: true
+        description: Explain your work and results. Use the toolbar for formatting, links and lists.
+      - name: gallery
+        label: Gallery / Social Posts
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        description: Add one item per post or work sample. Upload an optional main image, or add platform versions below. Drag to reorder posts and their versions.
+        fields:
+          - name: image
+            label: Main Image / Original Graphic (optional)
+            type: image
+            description: Optional cover or standalone work sample. If omitted, the first platform screenshot is shown initially. Add at least one image or platform screenshot.
+            options:
+              media: images
+          - name: title
+            label: Post / Work Sample Title
+            type: string
+            required: true
+          - name: description
+            label: Shared Caption / Context
+            type: rich-text
+            options:
+              format: html
+              media: false
+            description: Describe the campaign, strategy, creative process or results shared by all versions.
+          - name: alt
+            label: Main Image Alternative Text
+            type: string
+            description: Describe the main image if supplied. Each platform screenshot has its own required alternative text.
+          - name: image_label
+            label: Main Image Label (optional)
+            type: string
+            description: Defaults to Original graphic when platform versions are present. Use a custom label if the main image is itself a screenshot.
+          - name: versions
+            label: Platform Versions / Screenshots
+            type: object
+            description: Add one screenshot per platform or version, with its own URL. Drag to reorder. The first is the default if there is no main image.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {platform} — {label}'
+            fields:
+              - name: platform
+                label: Platform / Icon
+                type: select
+                default: auto
+                description: Automatically detect the platform from the URL, or choose manually if the original post is unavailable.
+                options:
+                  values:
+                    - {name: auto, label: "Automatic (detect from URL)"}
+                    - {name: instagram, label: "Instagram"}
+                    - {name: facebook, label: "Facebook"}
+                    - {name: linkedin, label: "LinkedIn"}
+                    - {name: tiktok, label: "TikTok"}
+                    - {name: youtube, label: "YouTube"}
+                    - {name: twitter-x, label: "X / Twitter"}
+                    - {name: threads, label: "Threads"}
+                    - {name: bluesky, label: "Bluesky"}
+                    - {name: pinterest, label: "Pinterest"}
+                    - {name: reddit, label: "Reddit"}
+                    - {name: snapchat, label: "Snapchat"}
+                    - {name: vimeo, label: "Vimeo"}
+                    - {name: twitch, label: "Twitch"}
+                    - {name: medium, label: "Medium"}
+                    - {name: substack, label: "Substack"}
+                    - {name: github, label: "GitHub"}
+                    - {name: website, label: "Website / Other"}
+              - name: image
+                label: Platform Screenshot
+                type: image
+                required: true
+                options:
+                  media: images
+              - name: alt
+                label: Screenshot Alternative Text
+                type: string
+                required: true
+                description: Describe the meaningful visual content of this screenshot.
+              - name: label
+                label: Version Label (optional)
+                type: string
+                description: Defaults to the detected platform. Use a custom label to distinguish multiple screenshots on the same platform.
+              - name: url
+                label: Original Post URL (optional)
+                type: string
+                pattern:
+                  regex: '^https?://[^\s]+$'
+                  message: Enter a full https:// or http:// URL.
+                description: Leave blank if the original post is no longer accessible.
+              - name: description
+                label: Platform-specific Caption (optional)
+                type: rich-text
+                options:
+                  format: html
+                  media: false
+                description: Describe any platform-specific copy, layout, audience or results.
+          - name: links
+            label: Shared / Related Links (optional)
+            type: object
+            description: Additional links that apply to the entire item. Put platform-specific post URLs in their screenshot versions above.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {url}'
+            fields:
+              - name: url
+                label: Post URL
+                type: string
+                required: true
+                pattern:
+                  regex: '^https?://[^\s]+$'
+                  message: Enter a full https:// or http:// URL.
+              - name: label
+                label: Custom Button Label (optional)
+                type: string
+                description: Leave blank to use the platform name or a generic View link label.
+              - name: platform
+                label: Platform / Icon
+                type: select
+                default: auto
+                description: Automatic uses the link domain. Choose a platform manually for redirects or shortened links.
+                options:
+                  values:
+                    - {name: auto, label: "Automatic (detect from URL)"}
+                    - {name: instagram, label: "Instagram"}
+                    - {name: facebook, label: "Facebook"}
+                    - {name: linkedin, label: "LinkedIn"}
+                    - {name: tiktok, label: "TikTok"}
+                    - {name: youtube, label: "YouTube"}
+                    - {name: twitter-x, label: "X / Twitter"}
+                    - {name: threads, label: "Threads"}
+                    - {name: bluesky, label: "Bluesky"}
+                    - {name: pinterest, label: "Pinterest"}
+                    - {name: reddit, label: "Reddit"}
+                    - {name: snapchat, label: "Snapchat"}
+                    - {name: vimeo, label: "Vimeo"}
+                    - {name: twitch, label: "Twitch"}
+                    - {name: medium, label: "Medium"}
+                    - {name: substack, label: "Substack"}
+                    - {name: github, label: "GitHub"}
+                    - {name: website, label: "Website / Other"}
+          - name: url
+            label: Older Single Post URL (optional)
+            type: string
+            description: Existing links still work. For new links use the matching screenshot version or shared links above. Clear this field after moving its URL into the list.
+      - name: documents
+        label: PDF Work Samples
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Download Button Label
+            type: string
+            required: true
+          - name: file
+            label: PDF Document
+            type: file
+            required: true
+            options:
+              media: documents
+              extensions: [pdf]
+      - name: links
+        label: External Links
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {url}'
+        fields:
+          - name: label
+            label: Link Label (optional)
+            type: string
+            description: Leave blank to use the detected platform name or a generic View link label.
+          - name: url
+            label: Destination URL
+            type: string
+            required: true
+            description: Full https:// or http:// link.
+            pattern:
+              regex: '^https?://[^\s]+$'
+              message: Enter a full https:// or http:// URL.
+          - name: platform
+            label: Platform / Icon
+            type: select
+            default: auto
+            description: Automatic uses the link domain. Choose a platform manually for redirects or shortened links.
+            options:
+              values:
+                - {name: auto, label: "Automatic (detect from URL)"}
+                - {name: instagram, label: "Instagram"}
+                - {name: facebook, label: "Facebook"}
+                - {name: linkedin, label: "LinkedIn"}
+                - {name: tiktok, label: "TikTok"}
+                - {name: youtube, label: "YouTube"}
+                - {name: twitter-x, label: "X / Twitter"}
+                - {name: threads, label: "Threads"}
+                - {name: bluesky, label: "Bluesky"}
+                - {name: pinterest, label: "Pinterest"}
+                - {name: reddit, label: "Reddit"}
+                - {name: snapchat, label: "Snapchat"}
+                - {name: vimeo, label: "Vimeo"}
+                - {name: twitch, label: "Twitch"}
+                - {name: medium, label: "Medium"}
+                - {name: substack, label: "Substack"}
+                - {name: github, label: "GitHub"}
+                - {name: website, label: "Website / Other"}
+      - name: published
+        label: Show on Website
+        type: boolean
+        default: false
+        description: Show this project on the website deployed from this branch. On the preview branch, enabling this does not publish it to the live domain. Hidden files are not private; never upload confidential samples.
+  - name: portfolio-order
+    label: Reorder Portfolio
+    type: file
+    path: content/portfolio-order.json
+    operations: false
+    fields:
+      - name: projects
+        label: Project Display Order
+        type: reference
+        list: true
+        description: Drag projects into the desired order. Add new projects here to position them; projects not listed appear at the end automatically. Remove old references when a project is deleted.
+        options:
+          collection: projects
+          value: '{path}'
+          label: '{primary} — {name}'
+      - name: categories
+        label: Category Filter Order
+        type: reference
+        list: true
+        description: Drag categories to reorder the website filters. New categories not listed appear at the end.
+        options:
+          collection: categories
+          value: '{path}'
+          label: '{primary}'
+  - name: companies
+    label: Companies & Organizations
+    type: collection
+    path: content/companies
+    create:
+      label: Add Company / Organization
+    format: json
+    subfolders: false
+    filename: '{primary}.json'
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: name
+      fields: [name]
+      sort: [name]
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Company / Organization Name
+        type: string
+        required: true
+  - name: categories
+    label: Portfolio Categories
+    type: collection
+    path: content/categories
+    create:
+      label: Add Category
+    format: json
+    subfolders: false
+    filename: '{primary}.json'
+    operations:
+      rename: false
+      delete: false
+    view:
+      primary: name
+      fields: [name]
+      sort: [name]
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Category Name
+        type: string
+        required: true
+      - name: accent
+        label: Category Color
+        type: select
+        default: neutral
+        options:
+          values:
+            - name: writing
+              label: Blue
+            - name: social
+              label: Green
+            - name: photography
+              label: Warm Brown
+            - name: neutral
+              label: Charcoal
+  - name: site-settings
+    label: Site Settings
+    type: file
+    path: content/site-settings.json
+    operations: false
+    fields:
+      - name: name
+        label: Display Name
+        type: string
+        required: true
+        description: Used in the navbar, footer, homepage heading and About section heading.
+      - name: header_branding
+        label: Header Logo & Layout
+        type: object
+        description: Upload a transparent PNG or WebP logo, then choose how it appears with the site name. If no logo is selected, the site name is displayed normally.
+        fields:
+          - name: image
+            label: Header Logo
+            type: image
+            options:
+              media: images
+          - name: layout
+            label: Logo / Name Arrangement
+            type: select
+            default: left
+            options:
+              values:
+                - name: text
+                  label: Name only (hide logo)
+                - name: logo
+                  label: Logo only (replace name)
+                - name: left
+                  label: Logo left of name
+                - name: right
+                  label: Logo right of name
+                - name: above
+                  label: Logo above name
+                - name: below
+                  label: Logo below name
+          - name: size
+            label: Logo Size
+            type: select
+            default: medium
+            options:
+              values:
+                - name: small
+                  label: Small
+                - name: medium
+                  label: Medium
+                - name: large
+                  label: Large
+      - name: professional_title
+        label: Professional Title
+        type: string
+        required: true
+        description: Used on the homepage and in the footer.
+      - name: copyright_owner
+        label: Copyright Name
+        type: string
+        required: true
+      - name: copyright_notice
+        label: Copyright Notice
+        type: string
+      - name: navigation
+        label: Navigation Labels
+        type: object
+        fields:
+          - name: home
+            label: Home Navigation Label
+            type: string
+            required: true
+          - name: about
+            label: About Navigation Label
+            type: string
+            required: true
+          - name: portfolio
+            label: Portfolio Navigation Label
+            type: string
+            required: true
+          - name: skills
+            label: Skills Navigation Label
+            type: string
+            required: true
+          - name: contact
+            label: Contact Navigation Label
+            type: string
+            required: true
+        description: Changes link text only. Page URLs remain unchanged.
+  - name: design
+    label: Design Settings (Visual Editor)
+    type: file
+    path: content/design.json
+    format: code
+    operations: false
+  - name: seo
+    label: SEO & Social Sharing
+    type: file
+    path: content/seo.json
+    operations: false
+    fields:
+      - name: home
+        label: Homepage
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: about
+        label: About Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: portfolio
+        label: Portfolio Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: skills
+        label: Skills Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: contact
+        label: Contact Page
+        type: object
+        fields:
+          - name: title
+            label: Page / Browser Title
+            type: string
+            required: true
+          - name: description
+            label: Meta Description
+            type: text
+            required: true
+          - name: social_image
+            label: Social Sharing Image
+            type: image
+            options:
+              media: images
+            required: true
+      - name: person
+        label: Homepage Person Schema
+        type: object
+        fields:
+          - name: description
+            label: Professional Summary
+            type: text
+          - name: university
+            label: University
+            type: string
+          - name: topics
+            label: Professional Topics
+            type: string
+            list: true
+          - name: profile_urls
+            label: Public Profile URLs
+            type: string
+            list: true
+            description: Full https:// links to public profiles.
+        description: Used in homepage structured data. SEO fields update in the browser; social crawlers may require
+          server-rendered metadata.
+

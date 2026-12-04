@@ -26,7 +26,7 @@
   const safeExternal = value => {
     try {
       const url = new URL(text(value));
-      return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+      return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
     } catch { return ''; }
   };
   const safeMedia = (value, type) => {
@@ -84,26 +84,31 @@
   }
   function showGalleryImage(index) {
     if (index < 0 || index >= currentGallery.length) return;
+    const restoreVersionFocus = byId('gallery-dialog-versions').contains(document.activeElement);
     currentIndex = index;
     const item = currentGallery[index];
-    dialogImage.alt = text(item.alt);
-    dialogImage.src = item.src;
     byId('gallery-dialog-title').textContent = text(item.title) || 'Portfolio image';
     rich(byId('gallery-dialog-description'), text(item.description));
-    byId('gallery-counter').textContent = `Image ${index + 1} of ${currentGallery.length}`;
-    const link = byId('gallery-dialog-link');
-    const url = safeExternal(item.url);
-    link.hidden = !url;
-    if (url) link.href = url;
-    else link.removeAttribute('href');
+    byId('gallery-counter').textContent = `Item ${index + 1} of ${currentGallery.length}`;
+    fillPostLinks(byId('gallery-dialog-links'), item);
+    byId('gallery-dialog-links-label').hidden = !item.hasVersions || byId('gallery-dialog-links').hidden;
+    const controls = byId('gallery-dialog-versions');
+    buildVersionControls(controls, item, choice => {
+      item.active = choice;
+      item.refreshCard?.();
+      refreshDialogVersion(item);
+    });
+    refreshDialogVersion(item);
     previous.disabled = index === 0;
     next.disabled = index === currentGallery.length - 1;
+    if (restoreVersionFocus) (controls.querySelector('[aria-pressed="true"]') || byId('gallery-close')).focus();
   }
   function openGallery(items, index, button) {
     currentGallery = items;
     opener = button;
     showGalleryImage(index);
     dialog.showModal();
+    updateLinkContrast();
     document.body.classList.add('gallery-open');
     byId('gallery-close').focus();
   }
@@ -139,21 +144,86 @@
   }, { passive: true });
   dialogImage.addEventListener('touchcancel', () => { touchStart = null; });
 
+  // A gallery item is one work sample. Its versions share the title and context,
+  // but each version owns its screenshot, alternative text, caption and URL.
+  function normalizeGalleryItem(item) {
+    const cover = safeMedia(item.image, 'image');
+    const versions = array(item.versions).map((version, index) => {
+      const src = safeMedia(version.image, 'image');
+      if (!src) return null;
+      const url = safeExternal(version.url);
+      const platform = platformFor(url, text(version.platform));
+      return {src, alt: text(version.alt), description: text(version.description),
+        label: text(version.label).trim() || (platform === platforms.get('website') ? `Version ${index + 1}` : platform[0]),
+        glyph: platform[1], url, platform: text(version.platform), isCover: false};
+    }).filter(Boolean);
+    const hasVersions = versions.length > 0;
+    if (cover) versions.unshift({src: cover, alt: text(item.alt), label: text(item.image_label).trim() || 'Original graphic', glyph: 'image', isCover: true});
+    if (!versions.length) return null;
+    return {...item, versions, hasVersions, active: 0};
+  }
+  function buildVersionControls(container, item, onChange) {
+    container.replaceChildren();
+    container.hidden = !item.hasVersions;
+    if (!item.hasVersions) return;
+    item.versions.forEach((version, index) => {
+      const button = el('button', 'portfolio-platform-link gallery-version-option');
+      button.type = 'button';
+      button.dataset.version = String(index);
+      const icon = el('i', 'bi bi-' + version.glyph);
+      icon.setAttribute('aria-hidden', 'true');
+      const check = el('i', 'bi bi-check2 gallery-version-check');
+      check.setAttribute('aria-hidden', 'true');
+      button.append(icon, el('span', '', version.label), check);
+      button.addEventListener('click', () => onChange(index));
+      container.append(button);
+    });
+    syncVersionControls(container, item);
+  }
+  function syncVersionControls(container, item) {
+    container.querySelectorAll('button').forEach(button => {
+      const selected = Number(button.dataset.version) === item.active;
+      button.setAttribute('aria-pressed', String(selected));
+      if (button.isConnected) ensureLinkContrast(button);
+    });
+  }
+  function setVersionImage(image, item) {
+    const version = item.versions[item.active];
+    if (image.getAttribute('src') !== version.src) image.src = version.src;
+    image.alt = version.alt || text(item.title) || 'Portfolio image';
+  }
+  function fillVersionDetails(container, item) {
+    const version = item.versions[item.active];
+    container.replaceChildren();
+    container.hidden = !item.hasVersions || version.isCover;
+    if (container.hidden) return;
+    container.append(el('strong', 'gallery-version-label', version.label));
+    if (version.description) container.append(rich(el('div'), version.description));
+    if (version.url) {
+      const links = el('div', 'portfolio-post-links');
+      const button = externalButton({platform: version.platform, label: 'View original post — ' + version.label}, version.url);
+      links.append(button);
+      container.append(links);
+      if (button.isConnected) ensureLinkContrast(button);
+    }
+  }
+  function refreshDialogVersion(item) {
+    setVersionImage(dialogImage, item);
+    byId('gallery-full-size').href = item.versions[item.active].src;
+    syncVersionControls(byId('gallery-dialog-versions'), item);
+    fillVersionDetails(byId('gallery-dialog-version-details'), item);
+  }
   function gallery(project) {
-    const items = array(project.gallery).map(item => ({ ...item, src: safeMedia(item.image, 'image') })).filter(item => item.src);
+    const items = array(project.gallery).map(normalizeGalleryItem).filter(Boolean);
     if (!items.length) return null;
     const section = el('section', 'project-gallery');
-    section.append(el('h3', '', 'Image Gallery'));
-    const grid = el('div', 'gallery-grid');
+    section.append(el('h3', '', items.some(item => item.hasVersions) ? 'Work Samples & Social Posts' : 'Image Gallery'));
+    const grid = el('div', 'gallery-grid' + (items.some(item => item.hasVersions) ? ' gallery-grid--versions' : ''));
     items.forEach((item, index) => {
-      const figure = el('figure', 'gallery-card');
+      const figure = el('figure', 'gallery-card' + (item.hasVersions ? ' gallery-card--versions' : ''));
       const button = el('button', 'gallery-thumb');
       button.type = 'button';
-      button.setAttribute('aria-label', `Enlarge ${text(item.title) || `image ${index + 1}`}`);
-      if (item.alt) button.setAttribute('aria-description', text(item.alt));
       const image = el('img');
-      image.src = item.src;
-      image.alt = text(item.alt);
       image.loading = 'lazy';
       image.decoding = 'async';
       button.append(image);
@@ -161,13 +231,102 @@
       const caption = el('figcaption');
       caption.append(el('strong', '', text(item.title) || 'Portfolio image'));
       if (item.description) caption.append(rich(el('div'), text(item.description)));
+      const label = el('div', 'gallery-version-picker-label', 'View version');
+      label.hidden = !item.hasVersions;
+      const controls = el('div', 'gallery-versions');
+      controls.setAttribute('role','group');
+      controls.setAttribute('aria-label', 'View version of ' + (text(item.title) || 'portfolio image'));
+      const details = el('div', 'gallery-version-details');
+      item.refreshCard = () => {
+        setVersionImage(image, item);
+        const title = text(item.title) || `image ${index + 1}`;
+        button.setAttribute('aria-label', `Enlarge ${title}${item.hasVersions ? ' — ' + item.versions[item.active].label : ''}`);
+        syncVersionControls(controls, item);
+        fillVersionDetails(details, item);
+      };
+      buildVersionControls(controls, item, choice => {item.active = choice; item.refreshCard();});
+      caption.append(label, controls, details);
+      item.refreshCard();
+      const links = el('div', 'portfolio-post-links');
+      fillPostLinks(links, item);
+      if (!links.hidden) {
+        if (item.hasVersions) caption.append(el('div', 'gallery-version-picker-label', 'Shared / related links'));
+        caption.append(links);
+      }
       figure.append(button, caption);
       grid.append(figure);
     });
     section.append(grid);
     return section;
   }
-  // The original portfolio used SVG download/external-link icons.
+  // Platform matching uses the parsed hostname, never substring searches of the URL.
+  const platforms = new Map([
+    ['instagram', ['Instagram', 'instagram', ['instagram.com','instagr.am','ig.me']]],
+    ['facebook', ['Facebook', 'facebook', ['facebook.com','fb.com','fb.me','fb.watch']]],
+    ['linkedin', ['LinkedIn', 'linkedin', ['linkedin.com','lnkd.in']]],
+    ['tiktok', ['TikTok', 'tiktok', ['tiktok.com']]],
+    ['youtube', ['YouTube', 'youtube', ['youtube.com','youtu.be','youtube-nocookie.com']]],
+    ['twitter-x', ['X / Twitter', 'twitter-x', ['x.com','twitter.com','t.co']]],
+    ['threads', ['Threads', 'threads', ['threads.net','threads.com']]],
+    ['bluesky', ['Bluesky', 'bluesky', ['bsky.app','bsky.social']]],
+    ['pinterest', ['Pinterest', 'pinterest', ['pinterest.com','pinterest.co.uk','pinterest.ca','pinterest.de','pinterest.fr','pinterest.com.au','pin.it']]],
+    ['reddit', ['Reddit', 'reddit', ['reddit.com','redd.it']]],
+    ['snapchat', ['Snapchat', 'snapchat', ['snapchat.com']]],
+    ['vimeo', ['Vimeo', 'vimeo', ['vimeo.com']]],
+    ['twitch', ['Twitch', 'twitch', ['twitch.tv']]],
+    ['medium', ['Medium', 'medium', ['medium.com']]],
+    ['substack', ['Substack', 'substack', ['substack.com']]],
+    ['github', ['GitHub', 'github', ['github.com','github.io']]],
+    ['website', ['View link', 'box-arrow-up-right', []]]
+  ]);
+  function platformFor(url, selected) {
+    if (platforms.has(selected)) return platforms.get(selected);
+    if (!url) return platforms.get('website');
+    const host = new URL(url).hostname.toLowerCase().replace(/\.$/, '');
+    for (const entry of platforms.values()) {
+      if (entry[2].some(domain => host === domain || host.endsWith('.' + domain))) return entry;
+    }
+    return platforms.get('website');
+  }
+  const linear = n => { const x = n / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; };
+  function ensureLinkContrast(node) {
+    // Read the actual opaque button background after CSS variables resolve.
+    const channels = getComputedStyle(node).backgroundColor.match(/[\d.]+/g)?.map(Number);
+    if (!channels || channels.length < 3) return;
+    const l = .2126*linear(channels[0]) + .7152*linear(channels[1]) + .0722*linear(channels[2]);
+    const black = (l + .05) / .05, white = 1.05 / (l + .05);
+    node.style.color = white > black ? '#FFFFFF' : '#000000';
+  }
+  function updateLinkContrast() {
+    document.querySelectorAll('.portfolio-platform-link').forEach(ensureLinkContrast);
+  }
+  new MutationObserver(updateLinkContrast).observe(document.documentElement, {attributes:true, attributeFilter:['style','data-design-ready']});
+  function externalButton(item, url) {
+    const [platformLabel, glyph] = platformFor(url, text(item.platform));
+    const label = text(item.label).trim() || platformLabel;
+    const a = el('a', 'portfolio-platform-link');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    const icon = el('i', 'bi bi-' + glyph); icon.setAttribute('aria-hidden', 'true');
+    const accessible = platformLabel !== 'View link' && label !== platformLabel ? `${label} — ${platformLabel}` : label;
+    a.setAttribute('aria-label', `${accessible} (opens in a new tab)`);
+    a.append(icon, el('span', '', label));
+    return a;
+  }
+  function fillPostLinks(container, item) {
+    const seen = new Set(), buttons = [];
+    // Preserve older single-URL entries, but prefer the new list's label and override for duplicates.
+    for (const link of [...array(item.links), {url: item.url}]) {
+      const url = safeExternal(link.url);
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      buttons.push(externalButton(link, url));
+    }
+    container.replaceChildren(...buttons);
+    container.hidden = buttons.length === 0;
+    // The thumbnail container may still be detached; init recalculates after insertion.
+    if (container.isConnected) buttons.forEach(ensureLinkContrast);
+  }
+  // The original portfolio used SVG download icons.
   function linkIcon(external) {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
@@ -189,11 +348,7 @@
     for (const item of array(project.links)) {
       const url = safeExternal(item.url);
       if (!url) continue;
-      const a = el('a', 'download-btn'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      const label = text(item.label) || 'View work sample';
-      a.setAttribute('aria-label', `${label} (opens in a new tab)`);
-      a.append(linkIcon(true), document.createTextNode(label));
-      wrapper.append(a);
+      wrapper.append(externalButton(item, url));
     }
     return wrapper.childElementCount ? wrapper : null;
   }
@@ -245,6 +400,7 @@
       list.replaceChildren(...cards.map(card => card.article));
       byId('portfolio-controls').hidden = false;
       applyFilters();
+      updateLinkContrast();
     } catch (error) {
       console.error('Could not load portfolio:', error);
       status.hidden = false;
