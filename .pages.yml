@@ -35,7 +35,10 @@ content:
         required: true
       - name: intro
         label: Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
         required: true
         description: The name and professional title come from Site Settings.
       - name: button_label
@@ -70,7 +73,10 @@ content:
         required: true
       - name: intro
         label: Page Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
       - name: photo
         label: Portrait
         type: image
@@ -86,10 +92,16 @@ content:
         type: string
       - name: highlight
         label: Highlighted Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
       - name: biography
         label: Biography Paragraphs
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
         list: true
         description: Add, remove or drag paragraphs to reorder them.
       - name: button_label
@@ -124,7 +136,10 @@ content:
         required: true
       - name: intro
         label: Page Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
       - name: section_label
         label: Skills Section Label
         type: string
@@ -146,7 +161,10 @@ content:
             required: true
           - name: description
             label: Description
-            type: text
+            type: rich-text
+            options:
+              format: html
+              media: false
           - name: tags
             label: Skill Tags
             type: string
@@ -180,7 +198,10 @@ content:
             type: string
           - name: details
             label: Additional Details
-            type: text
+            type: rich-text
+            options:
+              format: html
+              media: false
         list:
           collapsible:
             collapsed: true
@@ -197,7 +218,10 @@ content:
         required: true
       - name: intro
         label: Page Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
       - name: section_label
         label: Contact Section Label
         type: string
@@ -207,7 +231,10 @@ content:
         required: true
       - name: description
         label: Contact Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
       - name: links
         label: Contact & Social Links
         type: object
@@ -324,7 +351,10 @@ content:
         required: true
       - name: intro
         label: Introduction
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
         required: true
   - name: projects
     label: Portfolio Projects
@@ -380,9 +410,12 @@ content:
         description: Your role, platforms, or course information.
       - name: description
         label: Project Description
-        type: text
+        type: rich-text
+        options:
+          format: html
+          media: false
         required: true
-        description: Explain your work and results. Separate paragraphs with a blank line.
+        description: Explain your work and results. Use the toolbar for formatting, links and lists.
       - name: gallery
         label: Image Gallery
         type: object
@@ -404,7 +437,10 @@ content:
             required: true
           - name: description
             label: Caption / Context
-            type: text
+            type: rich-text
+            options:
+              format: html
+              media: false
             description: Explain the purpose, platform, or results of this particular sample.
           - name: alt
             label: Alternative Text
@@ -590,6 +626,36 @@ content:
             type: string
             required: true
         description: Changes link text only. Page URLs remain unchanged.
+  - name: design
+    label: Design & Typography
+    type: file
+    path: content/design.json
+    operations: false
+    fields:
+      - name: global
+        label: Global Website Design
+        description: Site-wide defaults. Clear a color or select Original site font to restore the original design.
+        component: website-design
+      - name: home
+        label: Homepage Overrides
+        description: Optional. Empty colors and inherited fonts use the global website design.
+        component: website-design
+      - name: about
+        label: About Overrides
+        description: Optional. Empty colors and inherited fonts use the global website design.
+        component: website-design
+      - name: portfolio
+        label: Portfolio Overrides
+        description: Optional. Empty colors and inherited fonts use the global website design.
+        component: website-design
+      - name: skills
+        label: Skills Overrides
+        description: Optional. Empty colors and inherited fonts use the global website design.
+        component: website-design
+      - name: contact
+        label: Contact Overrides
+        description: Optional. Empty colors and inherited fonts use the global website design.
+        component: website-design
   - name: seo
     label: SEO & Social Sharing
     type: file
@@ -707,3 +773,208 @@ content:
             description: Full https:// links to public profiles.
         description: Used in homepage structured data. SEO fields update in the browser; social crawlers may require
           server-rendered metadata.
+
+components:
+  website-design:
+    type: object
+    fields:
+      - name: palette
+        label: Color Palette
+        type: object
+        fields:
+          - name: primary
+            label: Primary color
+            type: string
+            description: 'Original: #272727. Main dark accents, buttons, icons and default heading/header/footer color. Leave
+              blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: accent
+            label: Accent color
+            type: string
+            description: 'Original: #C9A96E. Accent labels, dividers, links on hover and gold buttons. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: background
+            label: Page background
+            type: string
+            description: 'Original: #FFFFFF. Main page background. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: surface
+            label: Card and input background
+            type: string
+            description: 'Original: #FFFFFF. Project cards, skills cards, galleries and form fields. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: alternate
+            label: Alternate background
+            type: string
+            description: 'Original: #F8F7F4. Alternate sections, tags and sample buttons. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: text
+            label: Body text
+            type: string
+            description: 'Original: #2A2A2A. Main text and form values. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: muted
+            label: Secondary text
+            type: string
+            description: 'Original: #666666. Descriptions, metadata and navigation defaults. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: heading
+            label: Heading text
+            type: string
+            description: Defaults to primary color. Inner section and card titles. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: border
+            label: Borders
+            type: string
+            description: 'Original: #E5E5E5. Card and input borders. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: on_primary
+            label: Text on primary buttons
+            type: string
+            description: Defaults to white or an automatic contrasting color when primary changes. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: on_accent
+            label: Text on accent buttons
+            type: string
+            description: 'Original: white. Automatically contrasts with a changed accent unless specified. Leave blank to
+              inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: header_background
+            label: Page header background
+            type: string
+            description: Defaults to primary color. Inner-page heading band. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: header_text
+            label: Page header text
+            type: string
+            description: Defaults to a contrasting color for the header background. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: nav_background
+            label: Navigation background
+            type: string
+            description: 'Original: translucent white. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: nav_text
+            label: Navigation text
+            type: string
+            description: Defaults to original navigation colors. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: footer_background
+            label: Footer background
+            type: string
+            description: Defaults to primary color. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: footer_text
+            label: Footer text
+            type: string
+            description: Defaults to a contrasting color for the footer background. Leave blank to inherit.
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+          - name: hero_text
+            label: Homepage hero text
+            type: string
+            description: 'Original: #FFFFFF. Text over the hero image. Leave blank to inherit.'
+            pattern:
+              regex: ^(#[0-9a-fA-F]{6})?$
+              message: 'Enter a six-digit hex color, e.g. #272727, or leave blank.'
+      - name: typography
+        label: Typography
+        type: object
+        fields:
+          - name: heading_font
+            label: Heading Font
+            type: select
+            description: Choose a Google Font, or inherit the default.
+            options:
+              values:
+                - name: inherit
+                  label: Inherit / original font
+                - name: Playfair Display
+                  label: Playfair Display
+                - name: Inter
+                  label: Inter
+                - name: DM Sans
+                  label: DM Sans
+                - name: Lora
+                  label: Lora
+                - name: Montserrat
+                  label: Montserrat
+                - name: Poppins
+                  label: Poppins
+                - name: Source Sans 3
+                  label: Source Sans 3
+                - name: Work Sans
+                  label: Work Sans
+                - name: Roboto
+                  label: Roboto
+                - name: Open Sans
+                  label: Open Sans
+                - name: Raleway
+                  label: Raleway
+                - name: Cormorant Garamond
+                  label: Cormorant Garamond
+          - name: body_font
+            label: Body Font
+            type: select
+            description: Choose a Google Font, or inherit the default.
+            options:
+              values:
+                - name: inherit
+                  label: Inherit / original font
+                - name: Playfair Display
+                  label: Playfair Display
+                - name: Inter
+                  label: Inter
+                - name: DM Sans
+                  label: DM Sans
+                - name: Lora
+                  label: Lora
+                - name: Montserrat
+                  label: Montserrat
+                - name: Poppins
+                  label: Poppins
+                - name: Source Sans 3
+                  label: Source Sans 3
+                - name: Work Sans
+                  label: Work Sans
+                - name: Roboto
+                  label: Roboto
+                - name: Open Sans
+                  label: Open Sans
+                - name: Raleway
+                  label: Raleway
+                - name: Cormorant Garamond
+                  label: Cormorant Garamond

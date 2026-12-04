@@ -1,4 +1,4 @@
-/* Shared site content and preview-only banner. No HTML from the CMS is executed. */
+/* Shared site content and preview-only banner. Formatted prose is rendered through the shared allowlist. */
 (() => {
   'use strict';
   const page = document.body.dataset.cmsPage;
@@ -8,6 +8,7 @@
   const str = v => typeof v === 'string' ? v : '';
   const hasText = v => typeof v === 'string';
   const set = (node, value) => { if (node && hasText(value)) node.textContent = value; };
+  const rich = (node, value) => window.ShannonRichText.render(node, value);
   const el = (tag, cls, text) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -91,17 +92,17 @@
     if (Object.hasOwn(pages, data.button_page)) node.href = pages[data.button_page];
   }
   function header(data) {
-    set($('.page-header h1'), data.heading); set($('.page-header p:not(.breadcrumb)'), data.intro);
+    set($('.page-header h1'), data.heading); rich($('.page-header p:not(.breadcrumb)'), data.intro);
   }
   function home(data) {
-    set($('.hero-content .description'), data.intro);
+    rich($('.hero-content .description'), data.intro);
     const bg = $('.hero-bg'), image = localImage(data.hero_image);
     if (bg && image) bg.style.backgroundImage = `url(${JSON.stringify(image)})`;
     if (bg && hasText(data.hero_alt)) bg.setAttribute('aria-label', data.hero_alt);
     cta($('.hero-content .btn'), data);
   }
   function about(data) {
-    header(data); set($('.about-text .section-label'), data.section_label); set($('.about-text .highlight'), data.highlight);
+    header(data); set($('.about-text .section-label'), data.section_label); rich($('.about-text .highlight'), data.highlight);
     const photo = $('.about-photo'), image = localImage(data.photo);
     if (photo && image) photo.src = image;
     if (photo && hasText(data.photo_alt)) photo.alt = data.photo_alt;
@@ -109,7 +110,7 @@
     if (body && buttonWrap && Array.isArray(data.biography)) {
       $$('.about-text > p:not(.section-label):not(.highlight)').forEach(n => n.remove());
       const fragment = document.createDocumentFragment();
-      strings(data.biography).forEach(value => fragment.append(el('p', 'cms-paragraph', value)));
+      strings(data.biography).forEach(value => fragment.append(rich(el('div', 'cms-paragraph'), value)));
       body.insertBefore(fragment, buttonWrap);
     }
     cta($('.about-text .btn'), data);
@@ -124,7 +125,7 @@
       grid.replaceChildren(...objects(data.skills).map(item => {
         const card = el('div', 'skill-card');
         if (str(item.icon)) card.append(icon(item.icon));
-        card.append(el('h3', '', str(item.title)), el('p', 'cms-paragraph', str(item.description)));
+        card.append(el('h3', '', str(item.title)), rich(el('div', 'cms-paragraph'), str(item.description)));
         const tags = strings(item.tags);
         if (tags.length) {
           const list = el('div', 'skill-tags'); list.append(...tags.map(tag => el('span', 'skill-tag', tag))); card.append(list);
@@ -141,17 +142,16 @@
         const card = el('div', 'skill-card');
         if (str(item.icon)) card.append(icon(item.icon));
         card.append(el('h3', '', str(item.school)));
-        const p = el('p', 'cms-paragraph');
+        const p = el('div', 'cms-education-copy');
         if (str(item.qualification)) p.append(el('strong', '', item.qualification));
-        if (str(item.qualification) && str(item.details)) p.append(el('br'));
-        if (str(item.details)) p.append(item.details);
+        if (str(item.details)) p.append(rich(el('div', ''), item.details));
         card.append(p); list.append(card);
       });
       education.append(list);
     }
   }
   function contact(data) {
-    header(data); set($('.contact-info .section-label'), data.section_label); set($('.contact-info h2'), data.section_heading); set($('.contact-info > p:not(.section-label)'), data.description);
+    header(data); set($('.contact-info .section-label'), data.section_label); set($('.contact-info h2'), data.section_heading); rich($('.contact-info > p:not(.section-label)'), data.description);
     const list = $('.contact-links');
     if (list && Array.isArray(data.links)) {
       const links = objects(data.links).map(item => {

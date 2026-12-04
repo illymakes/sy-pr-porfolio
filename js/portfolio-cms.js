@@ -1,7 +1,8 @@
-/* Portfolio renderer. Content is text, never interpreted as HTML. */
+/* Portfolio renderer. Formatted prose is rendered through the shared allowlist. */
 (() => {
   'use strict';
   const byId = id => document.getElementById(id);
+  const rich = (node, value) => window.ShannonRichText.render(node, value);
   const list = byId('portfolio-projects');
   if (!list) return;
   const status = byId('portfolio-status');
@@ -88,7 +89,7 @@
     dialogImage.alt = text(item.alt);
     dialogImage.src = item.src;
     byId('gallery-dialog-title').textContent = text(item.title) || 'Portfolio image';
-    byId('gallery-dialog-description').textContent = text(item.description);
+    rich(byId('gallery-dialog-description'), text(item.description));
     byId('gallery-counter').textContent = `Image ${index + 1} of ${currentGallery.length}`;
     const link = byId('gallery-dialog-link');
     const url = safeExternal(item.url);
@@ -159,7 +160,7 @@
       button.addEventListener('click', () => openGallery(items, index, button));
       const caption = el('figcaption');
       caption.append(el('strong', '', text(item.title) || 'Portfolio image'));
-      if (item.description) caption.append(el('p', '', text(item.description)));
+      if (item.description) caption.append(rich(el('div'), text(item.description)));
       figure.append(button, caption);
       grid.append(figure);
     });
@@ -215,7 +216,7 @@
     const body = el('div', 'project-body'); body.id = `project-body-${index}`; body.hidden = true;
     body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', button.id);
     const inner = el('div', 'project-body-inner');
-    for (const paragraph of text(project.description).split(/\n\s*\n/).filter(Boolean)) inner.append(el('p', '', paragraph));
+    if (text(project.description)) inner.append(rich(el('div'), project.description));
     const images = gallery(project); if (images) inner.append(images);
     const links = downloads(project); if (links) inner.append(links);
     body.append(inner); article.append(heading, body);
@@ -230,7 +231,7 @@
       if (!response.ok) throw new Error(`Portfolio request failed (${response.status})`);
       const data = await response.json();
       if (!Array.isArray(data.projects) || !Array.isArray(data.categories) || !Array.isArray(data.companies)) throw new Error('Invalid portfolio response');
-      setText('portfolio-heading', data.page?.heading); setText('portfolio-intro', data.page?.intro);
+      setText('portfolio-heading', data.page?.heading); rich(byId('portfolio-intro'), data.page?.intro);
       const categories = mapEntries(data.categories), companies = mapEntries(data.companies);
       cards = array(data.projects).map((project, index) => renderProject(project, index, categories, companies));
       const usedCompanies = new Set(cards.map(card => card.company));
