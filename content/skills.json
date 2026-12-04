@@ -1,6 +1,6 @@
 {
   "heading": "Skills & Expertise",
-  "intro": "A toolkit built through education, leadership, and real-world experience.",
+  "intro": "A toolkit built through education, leadership, and real-world experience. test",
   "section_label": "What I Bring",
   "section_heading": "Core Competencies",
   "skills": [
@@ -19,11 +19,10 @@
     {
       "icon": "📢",
       "title": "Public Relations",
-      "description": "Strategic PR planning, media outreach, community relations, and stakeholder communications — from concept to published placement.",
+      "description": "Strategic PR planning, media outreach, and community relations.",
       "tags": [
         "Media Relations",
         "Community Outreach",
-        "Stakeholder Comms",
         "PR Consulting"
       ]
     },
