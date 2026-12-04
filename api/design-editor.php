@@ -116,8 +116,9 @@ function normalizedDesign($value): array {
     }
     return $clean;
 }
-function apiRequest(array $cfg, string $method, ?array $payload=null, ?string $idempotency=null): array {
-    $url=CMS_BASE.'/repositories/'.rawurlencode($cfg['repository_id']).'/branches/'.rawurlencode(PREVIEW_BRANCH).'/files/design';
+function apiRequest(array $cfg, string $method, ?array $payload=null, ?string $idempotency=null, string $entry='design'): array {
+    if(!in_array($entry,['design','skills','contact'],true))throw new InvalidArgumentException('Unsupported entry');
+    $url=CMS_BASE.'/repositories/'.rawurlencode($cfg['repository_id']).'/branches/'.rawurlencode(PREVIEW_BRANCH).'/files/'.rawurlencode($entry);
     $headers=['Accept: application/json','Authorization: Bearer '.$cfg['pagescms_token']];
     if($payload!==null){$headers[]='Content-Type: application/json';$headers[]='Idempotency-Key: '.$idempotency;}
     [$status,$raw]=httpsRequest($url,$method,$headers,$payload===null?null:json_encode($payload,JSON_THROW_ON_ERROR));
@@ -156,4 +157,4 @@ function main(): void {
         respond(200,['revision'=>$result['revision'],'branch'=>PREVIEW_BRANCH]);
     } catch(Throwable $e){fail(502,'The design service could not confirm the operation. Check Pages CMS before retrying.');}
 }
-if(PHP_SAPI!=='cli')main();
+if(PHP_SAPI!=='cli' && !defined('SHANNON_EDITOR_LIBRARY'))main();

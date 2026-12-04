@@ -28,7 +28,9 @@
     link.href = 'https://app.pagescms.org/'; link.target = '_blank'; link.rel = 'noopener noreferrer';
     const design = el('a', '', 'Design Editor ↗');
     design.href = '/design-editor/'; design.target = '_blank'; design.rel = 'noopener noreferrer';
-    banner.append(msg, link, design); document.body.prepend(banner);
+    const iconPicker = el('a', '', 'Icon Picker ↗');
+    iconPicker.href = '/design-editor/icons.php'; iconPicker.target = '_blank'; iconPicker.rel = 'noopener noreferrer';
+    banner.append(msg, link, design, iconPicker); document.body.prepend(banner);
     const update = () => document.documentElement.style.setProperty('--preview-banner-height', `${banner.getBoundingClientRect().height}px`);
     update();
     if ('ResizeObserver' in window) new ResizeObserver(update).observe(banner);
@@ -163,8 +165,38 @@
     }
     cta($('.about-text .btn'), data);
   }
-  function icon(value) {
-    const n = el('div', 'skill-card-icon', str(value)); n.setAttribute('aria-hidden', 'true'); return n;
+  // Existing emoji values are translated on display, so no content migration can overwrite edits.
+  const legacyIcons = {'✍️':'pencil-square','📢':'megaphone','📱':'phone','🎯':'bullseye','🖥️':'microsoft','🤝':'people','🎨':'palette','📸':'camera','🎓':'mortarboard','✉️':'envelope','💼':'linkedin'};
+  const iconDefault = {skills:'star', education:'mortarboard', links:'link-45deg'};
+  const iconName = (value, group) => {
+    const v = str(value).trim(); if (!v) return '';
+    return legacyIcons[v] || legacyIcons[v + '\uFE0F'] || (/^(?:bi-)?[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v) && v.length <= 80 ? v.replace(/^bi-/, '') : iconDefault[group]);
+  };
+  const linear = n => { const x = n / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; };
+  const luminance = rgb => .2126*linear(rgb[0]) + .7152*linear(rgb[1]) + .0722*linear(rgb[2]);
+  function updateIconContrast() {
+    $$('.cms-bi-badge').forEach(n => {
+      // Badge backgrounds are opaque theme primary colors. Browser resolves CSS variables.
+      const rgb = getComputedStyle(n).backgroundColor.match(/[\d.]+/g)?.map(Number);
+      if (!rgb || rgb.length < 3) return;
+      const l = luminance(rgb), black = (l + .05)/.05, white = 1.05/(l+.05);
+      const tone = n.dataset.iconTone;
+      const light = tone === 'light' && white >= 4.5 ? true : tone === 'dark' && black >= 4.5 ? false : white > black;
+      n.style.color = light ? '#FFFFFF' : '#000000';
+    });
+  }
+  function icon(item, group, cls = 'skill-card-icon') {
+    const name = iconName(item.icon, group); if (!name) return null;
+    const n = el('div', cls + ' cms-bi-badge'); n.setAttribute('aria-hidden', 'true');
+    n.dataset.iconTone = ['auto','light','dark'].includes(item.icon_tone) ? item.icon_tone : 'auto';
+    const glyph = el('i', 'bi bi-' + name); n.append(glyph); return n;
+  }
+  if (['skills','contact'].includes(page)) {
+    const sheet = document.createElement('link'); sheet.rel = 'stylesheet';
+    sheet.href = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css';
+    document.head.append(sheet);
+    // Recalculate during live design preview, including after changes to the page palette.
+    new MutationObserver(updateIconContrast).observe(document.documentElement, {attributes:true,attributeFilter:['style','data-design-ready']});
   }
   function skills(data) {
     header(data); set($('.section:not(.section-alt) .section-label'), data.section_label); set($('.section:not(.section-alt) .section-title'), data.section_heading);
@@ -172,7 +204,7 @@
     if (grid && Array.isArray(data.skills)) {
       grid.replaceChildren(...objects(data.skills).map(item => {
         const card = el('div', 'skill-card');
-        if (str(item.icon)) card.append(icon(item.icon));
+        const symbol = icon(item, 'skills'); if (symbol) card.append(symbol);
         card.append(el('h3', '', str(item.title)), rich(el('div', 'cms-paragraph'), str(item.description)));
         const tags = strings(item.tags);
         if (tags.length) {
@@ -188,7 +220,7 @@
       const list = el('div', 'cms-education-list');
       objects(data.education).forEach(item => {
         const card = el('div', 'skill-card');
-        if (str(item.icon)) card.append(icon(item.icon));
+        const symbol = icon(item, 'education'); if (symbol) card.append(symbol);
         card.append(el('h3', '', str(item.school)));
         const p = el('div', 'cms-education-copy');
         if (str(item.qualification)) p.append(el('strong', '', item.qualification));
@@ -204,10 +236,10 @@
     if (list && Array.isArray(data.links)) {
       const links = objects(data.links).map(item => {
         const url = linkURL(item.url, true); if (!url) return null;
-        const row = el('div', 'contact-link-item'), symbol = el('div', 'icon-wrap', str(item.icon)); symbol.setAttribute('aria-hidden', 'true');
+        const row = el('div', 'contact-link-item'), symbol = icon(item, 'links', 'icon-wrap');
         const info = el('div'), a = el('a', '', str(item.display)); a.href = url;
         if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-        info.append(el('div', 'cms-contact-label', str(item.label)), a); row.append(symbol, info); return row;
+        info.append(el('div', 'cms-contact-label', str(item.label)), a); if (symbol) row.append(symbol); row.append(info); return row;
       }).filter(Boolean);
       list.replaceChildren(...links);
     }
@@ -277,6 +309,7 @@
     const [settings, data, seo] = await Promise.all([load('site-settings'), Object.hasOwn(renderers, page) ? load(page) : null, load('seo')]);
     if (settings) applySettings(settings);
     if (data) renderers[page](data);
+    updateIconContrast();
     if (seo) applySEO(seo, settings);
     document.documentElement.dataset.cmsReady = 'true';
   })().catch(error => { console.error('CMS rendering failed:', error); if (isPreview) bannerWarning(); });

@@ -9,7 +9,7 @@ header('Content-Security-Policy: default-src \'self\'; script-src \'self\'; styl
 ?><!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Visual Design Editor · Shannon Yardley</title><link rel="stylesheet" href="editor.css"><script src="editor.js" defer></script></head>
 <body>
-<header class="top"><div class="identity"><span class="logo">SY</span><div><h1>Visual Design Editor</h1><small>Shannon Yardley · Preview environment</small></div></div><div class="top-actions"><a class="button" href="/" target="_blank" rel="noopener">Open preview ↗</a><a class="button" href="https://app.pagescms.org/" target="_blank" rel="noopener">Pages CMS ↗</a><button id="save" class="primary" disabled>Save design</button></div></header>
+<header class="top"><div class="identity"><span class="logo">SY</span><div><h1>Visual Design Editor</h1><small>Shannon Yardley · Preview environment</small></div></div><div class="top-actions"><a class="button" href="/" target="_blank" rel="noopener">Open preview ↗</a><a class="button" href="https://app.pagescms.org/" target="_blank" rel="noopener">Pages CMS ↗</a><a class="button" href="icons.php">Icon Picker</a><button id="save" class="primary" disabled>Save design</button></div></header>
 <div class="statusbar"><span id="status" role="status" aria-live="polite">Loading saved design…</span><span id="dirty" class="pill">Loading</span></div>
 <main class="workspace">
 <aside class="controls" aria-label="Design settings">

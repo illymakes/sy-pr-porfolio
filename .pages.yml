@@ -198,9 +198,19 @@ content:
         type: object
         fields:
           - name: icon
-            label: Icon / Emoji
+            label: Bootstrap Icon
             type: string
-            description: Enter a single emoji, e.g. ✍️.
+            description: Use the Icon Picker on the preview website or enter a name from icons.getbootstrap.com (e.g. pencil-square). Leave blank to hide the icon.
+          - name: icon_tone
+            label: Icon Color
+            type: select
+            default: auto
+            options:
+              values:
+                - {value: auto, label: Automatic contrast}
+                - {value: light, label: Light (white)}
+                - {value: dark, label: Dark (black)}
+            description: Low-contrast choices automatically fall back to the more readable color.
           - name: title
             label: Skill Title
             type: string
@@ -233,8 +243,19 @@ content:
         type: object
         fields:
           - name: icon
-            label: Icon / Emoji
+            label: Bootstrap Icon
             type: string
+            description: Use the Icon Picker on the preview website or enter a name from icons.getbootstrap.com (e.g. pencil-square). Leave blank to hide the icon.
+          - name: icon_tone
+            label: Icon Color
+            type: select
+            default: auto
+            options:
+              values:
+                - {value: auto, label: Automatic contrast}
+                - {value: light, label: Light (white)}
+                - {value: dark, label: Dark (black)}
+            description: Low-contrast choices automatically fall back to the more readable color.
           - name: school
             label: School or Institution
             type: string
@@ -286,8 +307,19 @@ content:
         type: object
         fields:
           - name: icon
-            label: Icon / Emoji
+            label: Bootstrap Icon
             type: string
+            description: Use the Icon Picker on the preview website or enter a name from icons.getbootstrap.com (e.g. pencil-square). Leave blank to hide the icon.
+          - name: icon_tone
+            label: Icon Color
+            type: select
+            default: auto
+            options:
+              values:
+                - {value: auto, label: Automatic contrast}
+                - {value: light, label: Light (white)}
+                - {value: dark, label: Dark (black)}
+            description: Low-contrast choices automatically fall back to the more readable color.
           - name: label
             label: Link Label
             type: string

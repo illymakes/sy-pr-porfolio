@@ -63,3 +63,8 @@ html:has(.preview-site) { scroll-padding-top: calc(var(--nav-height) + var(--pre
   .cms-hero-layout[data-image-size="small"] .cms-hero-photo { max-width: min(100%, 200px); max-height: min(36vh, 250px); }
   .cms-hero-layout[data-image-size="large"] .cms-hero-photo { max-width: min(100%, 380px); max-height: min(52vh, 420px); }
 }
+
+/* Bootstrap icons are decorative; their badge contrast is computed from the actual theme. */
+.cms-bi-badge { color: var(--cms-on-primary, #FFFFFF); }
+.cms-bi-badge .bi { font-size: 1.35rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.cms-bi-badge .bi::before { vertical-align: 0; }
