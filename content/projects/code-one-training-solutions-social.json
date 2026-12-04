@@ -33,22 +33,6 @@
       ],
       "links": [],
       "url": ""
-    },
-    {
-      "image": "/assets/images/10-2-26-insta.png",
-      "title": "image test 2",
-      "description": "this is the caption for image test 2",
-      "alt": "alt text 2",
-      "versions": [],
-      "links": []
-    },
-    {
-      "image": "/assets/images/9-25-26-insta.png",
-      "title": "image test 3",
-      "description": "this is the caption for image test 3",
-      "alt": "alt text 3",
-      "versions": [],
-      "links": []
     }
   ],
   "documents": [],
