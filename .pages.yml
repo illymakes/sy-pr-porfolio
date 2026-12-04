@@ -495,40 +495,151 @@ content:
         required: true
         description: Explain your work and results. Use the toolbar for formatting, links and lists.
       - name: gallery
-        label: Image Gallery
+        label: Gallery / Social Posts
         type: object
         list:
           collapsible:
             collapsed: true
             summary: '{title}'
-        description: Add and reorder images. Each image can have its own caption and original post link.
+        description: Add one item per post or work sample. Upload an optional main image, or add platform versions below. Drag to reorder posts and their versions.
         fields:
           - name: image
-            label: Image
+            label: Main Image / Original Graphic (optional)
             type: image
-            required: true
+            description: Optional cover or standalone work sample. If omitted, the first platform screenshot is shown initially. Add at least one image or platform screenshot.
             options:
               media: images
           - name: title
-            label: Image Title
+            label: Post / Work Sample Title
             type: string
             required: true
           - name: description
-            label: Caption / Context
+            label: Shared Caption / Context
             type: rich-text
             options:
               format: html
               media: false
-            description: Explain the purpose, platform, or results of this particular sample.
+            description: Describe the campaign, strategy, creative process or results shared by all versions.
           - name: alt
-            label: Alternative Text
+            label: Main Image Alternative Text
             type: string
-            required: true
-            description: Describe the meaningful visual content for visitors using screen readers.
+            description: Describe the main image if supplied. Each platform screenshot has its own required alternative text.
+          - name: image_label
+            label: Main Image Label (optional)
+            type: string
+            description: Defaults to Original graphic when platform versions are present. Use a custom label if the main image is itself a screenshot.
+          - name: versions
+            label: Platform Versions / Screenshots
+            type: object
+            description: Add one screenshot per platform or version, with its own URL. Drag to reorder. The first is the default if there is no main image.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {platform} — {label}'
+            fields:
+              - name: platform
+                label: Platform / Icon
+                type: select
+                default: auto
+                description: Automatically detect the platform from the URL, or choose manually if the original post is unavailable.
+                options:
+                  values:
+                    - {name: auto, label: "Automatic (detect from URL)"}
+                    - {name: instagram, label: "Instagram"}
+                    - {name: facebook, label: "Facebook"}
+                    - {name: linkedin, label: "LinkedIn"}
+                    - {name: tiktok, label: "TikTok"}
+                    - {name: youtube, label: "YouTube"}
+                    - {name: twitter-x, label: "X / Twitter"}
+                    - {name: threads, label: "Threads"}
+                    - {name: bluesky, label: "Bluesky"}
+                    - {name: pinterest, label: "Pinterest"}
+                    - {name: reddit, label: "Reddit"}
+                    - {name: snapchat, label: "Snapchat"}
+                    - {name: vimeo, label: "Vimeo"}
+                    - {name: twitch, label: "Twitch"}
+                    - {name: medium, label: "Medium"}
+                    - {name: substack, label: "Substack"}
+                    - {name: github, label: "GitHub"}
+                    - {name: website, label: "Website / Other"}
+              - name: image
+                label: Platform Screenshot
+                type: image
+                required: true
+                options:
+                  media: images
+              - name: alt
+                label: Screenshot Alternative Text
+                type: string
+                required: true
+                description: Describe the meaningful visual content of this screenshot.
+              - name: label
+                label: Version Label (optional)
+                type: string
+                description: Defaults to the detected platform. Use a custom label to distinguish multiple screenshots on the same platform.
+              - name: url
+                label: Original Post URL (optional)
+                type: string
+                pattern:
+                  regex: '^https?://[^\s]+$'
+                  message: Enter a full https:// or http:// URL.
+                description: Leave blank if the original post is no longer accessible.
+              - name: description
+                label: Platform-specific Caption (optional)
+                type: rich-text
+                options:
+                  format: html
+                  media: false
+                description: Describe any platform-specific copy, layout, audience or results.
+          - name: links
+            label: Shared / Related Links (optional)
+            type: object
+            description: Additional links that apply to the entire item. Put platform-specific post URLs in their screenshot versions above.
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {url}'
+            fields:
+              - name: url
+                label: Post URL
+                type: string
+                required: true
+                pattern:
+                  regex: '^https?://[^\s]+$'
+                  message: Enter a full https:// or http:// URL.
+              - name: label
+                label: Custom Button Label (optional)
+                type: string
+                description: Leave blank to use the platform name or a generic View link label.
+              - name: platform
+                label: Platform / Icon
+                type: select
+                default: auto
+                description: Automatic uses the link domain. Choose a platform manually for redirects or shortened links.
+                options:
+                  values:
+                    - {name: auto, label: "Automatic (detect from URL)"}
+                    - {name: instagram, label: "Instagram"}
+                    - {name: facebook, label: "Facebook"}
+                    - {name: linkedin, label: "LinkedIn"}
+                    - {name: tiktok, label: "TikTok"}
+                    - {name: youtube, label: "YouTube"}
+                    - {name: twitter-x, label: "X / Twitter"}
+                    - {name: threads, label: "Threads"}
+                    - {name: bluesky, label: "Bluesky"}
+                    - {name: pinterest, label: "Pinterest"}
+                    - {name: reddit, label: "Reddit"}
+                    - {name: snapchat, label: "Snapchat"}
+                    - {name: vimeo, label: "Vimeo"}
+                    - {name: twitch, label: "Twitch"}
+                    - {name: medium, label: "Medium"}
+                    - {name: substack, label: "Substack"}
+                    - {name: github, label: "GitHub"}
+                    - {name: website, label: "Website / Other"}
           - name: url
-            label: Original Post URL (optional)
+            label: Older Single Post URL (optional)
             type: string
-            description: Full https:// link to the original post.
+            description: Existing links still work. For new links use the matching screenshot version or shared links above. Clear this field after moving its URL into the list.
       - name: documents
         label: PDF Work Samples
         type: object
@@ -554,17 +665,45 @@ content:
         list:
           collapsible:
             collapsed: true
-            summary: '{label}'
+            summary: '{index}. {url}'
         fields:
           - name: label
-            label: Link Label
+            label: Link Label (optional)
             type: string
-            required: true
+            description: Leave blank to use the detected platform name or a generic View link label.
           - name: url
             label: Destination URL
             type: string
             required: true
             description: Full https:// or http:// link.
+            pattern:
+              regex: '^https?://[^\s]+$'
+              message: Enter a full https:// or http:// URL.
+          - name: platform
+            label: Platform / Icon
+            type: select
+            default: auto
+            description: Automatic uses the link domain. Choose a platform manually for redirects or shortened links.
+            options:
+              values:
+                - {name: auto, label: "Automatic (detect from URL)"}
+                - {name: instagram, label: "Instagram"}
+                - {name: facebook, label: "Facebook"}
+                - {name: linkedin, label: "LinkedIn"}
+                - {name: tiktok, label: "TikTok"}
+                - {name: youtube, label: "YouTube"}
+                - {name: twitter-x, label: "X / Twitter"}
+                - {name: threads, label: "Threads"}
+                - {name: bluesky, label: "Bluesky"}
+                - {name: pinterest, label: "Pinterest"}
+                - {name: reddit, label: "Reddit"}
+                - {name: snapchat, label: "Snapchat"}
+                - {name: vimeo, label: "Vimeo"}
+                - {name: twitch, label: "Twitch"}
+                - {name: medium, label: "Medium"}
+                - {name: substack, label: "Substack"}
+                - {name: github, label: "GitHub"}
+                - {name: website, label: "Website / Other"}
       - name: published
         label: Show on Website
         type: boolean
