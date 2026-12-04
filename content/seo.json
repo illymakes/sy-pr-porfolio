@@ -5,8 +5,13 @@
     "social_image": "/assets/images/hero.jpg"
   },
   "about": {
-    "title": "About — Shannon Yardley",
+    "title": "AboutTEST — Shannon Yardley",
     "description": "Learn more about Shannon Yardley, a dedicated PR and Communications professional.",
+    "social_image": "/assets/images/hero.jpg"
+  },
+  "portfolio": {
+    "title": "Portfolio — Shannon Yardley",
+    "description": "Shannon Yardley's portfolio — writing samples, social media work, and photography.",
     "social_image": "/assets/images/hero.jpg"
   },
   "skills": {
@@ -17,11 +22,6 @@
   "contact": {
     "title": "Contact — Shannon Yardley",
     "description": "Get in touch with Shannon Yardley, PR & Communications Professional.",
-    "social_image": "/assets/images/hero.jpg"
-  },
-  "portfolio": {
-    "title": "Portfolio — Shannon Yardley",
-    "description": "Shannon Yardley's portfolio — writing samples, social media work, and photography.",
     "social_image": "/assets/images/hero.jpg"
   },
   "person": {
