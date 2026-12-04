@@ -1,28 +1,28 @@
 {
     "global": {
         "palette": {
-            "primary": "",
-            "accent": "",
-            "background": "",
-            "surface": "",
-            "alternate": "",
-            "text": "",
-            "muted": "",
-            "heading": "",
-            "border": "",
-            "on_primary": "",
-            "on_accent": "",
-            "header_background": "",
-            "header_text": "",
-            "nav_background": "",
-            "nav_text": "",
-            "footer_background": "",
-            "footer_text": "",
-            "hero_text": ""
+            "primary": "#38254F",
+            "accent": "#75449B",
+            "background": "#F8F5FC",
+            "surface": "#FFFFFF",
+            "alternate": "#EEE7F5",
+            "text": "#302739",
+            "muted": "#60536D",
+            "heading": "#38254F",
+            "border": "#E0D6EB",
+            "on_primary": "#FFFFFF",
+            "on_accent": "#FFFFFF",
+            "header_background": "#38254F",
+            "header_text": "#FFFFFF",
+            "nav_background": "#FFFFFF",
+            "nav_text": "#38254F",
+            "footer_background": "#38254F",
+            "footer_text": "#FFFFFF",
+            "hero_text": "#FFFFFF"
         },
         "typography": {
-            "heading_font": "Playfair Display",
-            "body_font": "inherit"
+            "heading_font": "Montserrat",
+            "body_font": "Montserrat"
         }
     },
     "home": {
@@ -49,6 +49,13 @@
         "typography": {
             "heading_font": "inherit",
             "body_font": "inherit"
+        },
+        "hero_framing": {
+            "desktop_x": 50,
+            "desktop_y": 20,
+            "mobile_x": 50,
+            "mobile_y": 20,
+            "fit": "cover"
         }
     },
     "about": {
@@ -154,5 +161,6 @@
             "heading_font": "inherit",
             "body_font": "inherit"
         }
-    }
+    },
+    "saved_schemes": []
 }
