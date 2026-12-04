@@ -10,7 +10,7 @@
     {
       "image": "/assets/images/9-18-26-insta.png",
       "title": "image test 1",
-      "description": "<p>this is the caption for <strong>image</strong> test 1</p>",
+      "description": "<p>this is the caption for image test 1</p>",
       "alt": "this is the alt text",
       "url": ""
     },
