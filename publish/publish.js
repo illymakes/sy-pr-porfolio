@@ -1,0 +1,18 @@
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id), button=$('publish'), reviewed=$('reviewed'), refresh=$('refresh');
+  let snapshot=null, live=null, busy=false, pending=null;
+  const status=text=>{$('status').textContent=text;};
+  const display=(id,hash)=>{$(id).textContent=hash?hash.slice(0,12):'Unavailable';};
+  const controls=()=>{reviewed.disabled=busy||!snapshot||!live||snapshot===live;button.disabled=reviewed.disabled||!reviewed.checked;refresh.disabled=busy;};
+  const req=async (suffix='',opts={})=>{const r=await fetch('/api/publish.php'+suffix,{cache:'no-store',credentials:'same-origin',...opts});let data;try{data=await r.json();}catch{throw new Error('Could not read publishing status. Sign in again or ask the administrator.');}if(!r.ok)throw new Error(data.message||'Publishing request failed.');return data;};
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  function remember(value){pending=value;try{if(value)sessionStorage.setItem('shannon-publish-run',JSON.stringify(value));else sessionStorage.removeItem('shannon-publish-run');}catch{}}
+  async function load(){busy=true;reviewed.checked=false;controls();try{const data=await req();snapshot=data.snapshot;live=data.live;display('preview',snapshot);display('live',live);status(!live?'The live version cannot be verified. Ask the administrator.':snapshot===live?'The preview and live website match. No changes to publish.':'Saved preview differs from the live website. Review the preview before publishing.');}catch(e){snapshot=null;live=null;status(e.message);}finally{busy=false;controls();}}
+  async function monitor(run){busy=true;controls();try{for(let i=0;i<36;i++){const data=await req('?run='+encodeURIComponent(run.id));live=data.live;display('live',live);if(data.status==='completed'&&data.conclusion!=='success'){remember(null);snapshot=null;throw new Error('Publishing workflow did not succeed. The administrator should check GitHub Actions before retrying.');}if(data.status==='completed'&&data.conclusion==='success'){if(live===run.snapshot){remember(null);status('Published! The live server matches your reviewed preview. Open the live site to confirm.');snapshot=run.snapshot;return;}status('Content committed to main. Waiting for Hostinger to deploy the reviewed version…');}else status('Publishing is '+data.status+'. The preview remains available.');await wait(5000);}status('The release has not yet been verified. Use Refresh status to check again; do not start another publish.');}catch(e){status(e.message);}finally{busy=false;controls();if(pending){reviewed.disabled=true;button.disabled=true;}}}
+  reviewed.addEventListener('change',controls);
+  refresh.addEventListener('click',()=>pending?monitor(pending):load());
+  button.addEventListener('click',async()=>{if(busy||!reviewed.checked||!snapshot||!live||snapshot===live)return;const selected=snapshot;busy=true;controls();status('Submitting the reviewed version…');try{const data=await req('',{method:'POST',headers:{'Content-Type':'application/json','X-Design-Editor':'1'},body:JSON.stringify({snapshot:selected})});reviewed.checked=false;if(data.already_live){await load();return;}remember({id:data.run,snapshot:data.snapshot});await monitor(pending);}catch(e){status(e.message);reviewed.checked=false;snapshot=null;}finally{busy=false;controls();if(pending){reviewed.disabled=true;button.disabled=true;}}});
+  try{const stored=JSON.parse(sessionStorage.getItem('shannon-publish-run')||'null');if(stored&&/^\d+$/.test(stored.id)&&/^[a-f0-9]{64}$/.test(stored.snapshot)){pending=stored;snapshot=stored.snapshot;display('preview',snapshot);}}catch{}
+  if(pending)monitor(pending);else load();
+})();

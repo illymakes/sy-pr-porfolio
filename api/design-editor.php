@@ -13,9 +13,9 @@ function respond(int $status, array $payload): void {
 function fail(int $status, string $message): void { respond($status, ['message'=>$message]); }
 
 // The config is a sibling of public_html, never in the deployed Git repository.
-// The branch is pinned in code for this migration; switch to preview when that branch is established.
+// All client editor writes are pinned to the permanent preview branch.
 const PREVIEW_HOST = 'preview.shannonyardley.com';
-const PREVIEW_BRANCH = 'dev';
+const PREVIEW_BRANCH = 'preview';
 const CMS_BASE = 'https://app.pagescms.org/api/v1';
 const CONFIG_NAME = 'shannon-design-editor.private.json';
 
@@ -125,7 +125,7 @@ function apiRequest(array $cfg, string $method, ?array $payload=null, ?string $i
     if($status===409)fail(409,'The design was changed elsewhere or another save is in progress. Reload the latest saved design before trying again.');
     if($status===429)fail(429,'The Pages CMS API rate or monthly usage limit has been reached. Use the Pages CMS fallback.');
     if($status===401||$status===403)fail(503,'Pages CMS API authorization failed. Check the server token, scopes and repository API settings.');
-    if($status===404)fail(503,'Pages CMS could not find the design entry. Check the repository ID, dev branch and .pages.yml.');
+    if($status===404)fail(503,'Pages CMS could not find the design entry. Check the repository ID, preview branch and .pages.yml.');
     if($status<200||$status>=300)fail(502,'Pages CMS did not confirm the operation (HTTP '.$status.'). Check the repository before retrying.');
     $data=json_decode($raw,true,32,JSON_THROW_ON_ERROR); if(!is_array($data))throw new RuntimeException('Unexpected Pages CMS response'); return $data;
 }

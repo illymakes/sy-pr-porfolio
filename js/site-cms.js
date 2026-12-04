@@ -30,7 +30,9 @@
     design.href = '/design-editor/'; design.target = '_blank'; design.rel = 'noopener noreferrer';
     const iconPicker = el('a', '', 'Icon Picker ↗');
     iconPicker.href = '/design-editor/icons.php'; iconPicker.target = '_blank'; iconPicker.rel = 'noopener noreferrer';
-    banner.append(msg, link, design, iconPicker); document.body.prepend(banner);
+    const publish = el('a', '', 'Publish ↗');
+    publish.href = '/publish/'; publish.target = '_blank'; publish.rel = 'noopener noreferrer';
+    banner.append(msg, link, design, iconPicker, publish); document.body.prepend(banner);
     const update = () => document.documentElement.style.setProperty('--preview-banner-height', `${banner.getBoundingClientRect().height}px`);
     update();
     if ('ResizeObserver' in window) new ResizeObserver(update).observe(banner);
@@ -306,7 +308,7 @@
   }
   const renderers = {home, about, skills, contact};
   (async () => {
-    const [settings, data, seo] = await Promise.all([load('site-settings'), Object.hasOwn(renderers, page) ? load(page) : null, load('seo')]);
+    const [settings, data, seo] = await Promise.all([load('site-settings'), Object.hasOwn(renderers, page) ? load(page) : null, document.documentElement.dataset.seoRendered === 'true' ? null : load('seo')]);
     if (settings) applySettings(settings);
     if (data) renderers[page](data);
     updateIconContrast();
