@@ -3,6 +3,7 @@
   "hero_alt": "Shannon Yardley professional photo",
   "hero_foreground": {
     "image": "/assets/images/hero.jpg",
+    "alt": "Professional photo of Shannon Yardley",
     "position": "right",
     "mobile_position": "above",
     "size": "medium"
