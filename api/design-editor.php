@@ -82,7 +82,7 @@ function normalizedDesign($value): array {
     $scopes=['global','home','about','portfolio','skills','contact'];
     $colors=['primary','accent','background','surface','alternate','text','muted','heading','border','on_primary','on_accent','header_background','header_text','nav_background','nav_text','footer_background','footer_text','hero_text'];
     $fonts=['inherit','Playfair Display','Inter','DM Sans','Lora','Montserrat','Poppins','Source Sans 3','Work Sans','Roboto','Open Sans','Raleway','Cormorant Garamond'];
-    if (!is_array($value)||array_diff(array_keys($value),$scopes)||count($value)!==count($scopes))throw new InvalidArgumentException('Invalid design scopes');
+    if (!is_array($value)||array_diff(array_keys($value),array_merge($scopes,['saved_schemes']))||array_diff($scopes,array_keys($value)))throw new InvalidArgumentException('Invalid design scopes');
     $clean=[];
     foreach ($scopes as $scope) {
         $entry=$value[$scope];
@@ -104,6 +104,16 @@ function normalizedDesign($value): array {
     if(!array_key_exists('mobile_x',$framing))$out['mobile_x']=$out['desktop_x'];
     if(!array_key_exists('mobile_y',$framing))$out['mobile_y']=$out['desktop_y'];
     $clean['home']['hero_framing']=$out;
+    // Scheme metadata stays with design.json, and is never interpreted as site markup.
+    $library=array_key_exists('saved_schemes',$value)?$value['saved_schemes']:[];
+    if(!is_array($library)||array_values($library)!==$library||count($library)>24)throw new InvalidArgumentException('Invalid saved color scheme library');
+    $names=[];$clean['saved_schemes']=[];
+    foreach($library as $scheme){
+        if(!is_array($scheme)||array_diff(array_keys($scheme),['name','palette'])||!is_string($scheme['name']??null)||!preg_match("/^[A-Za-z0-9][A-Za-z0-9 .&'_-]{0,47}$/D",$scheme['name'])||trim($scheme['name'])!==$scheme['name']||isset($names[strtolower($scheme['name'])])||!is_array($scheme['palette']??null)||array_diff(array_keys($scheme['palette']),$colors)||array_diff($colors,array_keys($scheme['palette'])))throw new InvalidArgumentException('Invalid saved color scheme');
+        $names[strtolower($scheme['name'])]=true;
+        $palette=[];foreach($colors as $key){$v=$scheme['palette'][$key];if(!is_string($v)||!preg_match('/^#[0-9a-fA-F]{6}$/D',$v))throw new InvalidArgumentException('Invalid saved scheme color');$palette[$key]=strtoupper($v);}
+        $clean['saved_schemes'][]=['name'=>$scheme['name'],'palette'=>$palette];
+    }
     return $clean;
 }
 function apiRequest(array $cfg, string $method, ?array $payload=null, ?string $idempotency=null): array {

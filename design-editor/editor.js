@@ -14,6 +14,24 @@
   ];
   const colorKeys = groups.flatMap(group => group[1].map(field => field[0]));
   const fontKeys = ['heading_font','body_font'];
+  // A scheme is a complete color palette, independent of fonts and image framing.
+  const MAX_SCHEMES=24;
+  const schemeNamePattern=/^[A-Za-z0-9][A-Za-z0-9 .&'_-]{0,47}$/;
+  function makePalette(primary,accent,background,surface,alternate,text,muted,border) {
+    return {primary,accent,background,surface,alternate,text,muted,heading:primary,border,
+      on_primary:'#FFFFFF',on_accent:'#FFFFFF',nav_background:surface,nav_text:primary,
+      header_background:primary,header_text:'#FFFFFF',footer_background:primary,footer_text:'#FFFFFF',hero_text:'#FFFFFF'};
+  }
+  const presetSchemes = [
+    {name:'Graphite & Brass',description:'Warm editorial neutral',palette:makePalette('#28282B','#865D24','#FBFAF7','#FFFFFF','#F1EEE7','#29292C','#5B5956','#DED9D0')},
+    {name:'Lavender & Plum',description:'Creative, sophisticated purple',palette:makePalette('#38254F','#75449B','#F8F5FC','#FFFFFF','#EEE7F5','#302739','#60536D','#E0D6EB')},
+    {name:'Coastal Slate',description:'Calm, understated blue',palette:makePalette('#233F50','#326C80','#F4F8FA','#FFFFFF','#E6EFF3','#23343D','#4D626D','#D4E0E6')},
+    {name:'Sage & Forest',description:'Grounded, organic green',palette:makePalette('#2C453B','#476C50','#F5F7F2','#FFFFFF','#E7EEE4','#2C3930','#516254','#D2DED0')},
+    {name:'Rosewood',description:'Soft editorial rose',palette:makePalette('#4B303E','#964865','#FCF6F8','#FFFFFF','#F3E5EB','#382C34','#68515C','#E8D7E0')},
+    {name:'Terracotta',description:'Warm, modern earth tones',palette:makePalette('#49352C','#A04E32','#FBF7F1','#FFFFFF','#F3E9DF','#382F2A','#67564B','#E4D6C9')},
+    {name:'Midnight Navy',description:'Crisp professional blue',palette:makePalette('#182A49','#315EAD','#F5F7FC','#FFFFFF','#E7EDF8','#202B3D','#4E5D73','#D4DEEE')},
+    {name:'Modern Monochrome',description:'Minimal black and white',palette:makePalette('#202124','#555961','#F7F7F8','#FFFFFF','#EBECEE','#252629','#555961','#D9DBDF')}
+  ];
   const framingDefaults={desktop_x:50,desktop_y:20,mobile_x:50,mobile_y:20,fit:'cover'};
   const framingKeys=Object.keys(framingDefaults);
   const framingControls=new Map();
@@ -24,7 +42,7 @@
   const clone = v => JSON.parse(JSON.stringify(v));
   const node = (tag,text,cls) => {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   function normalize(data) {
-    if (!object(data) || Object.keys(data).some(k=>!scopes.includes(k))) throw new Error('Unexpected design settings. Existing data has not been changed.');
+    if (!object(data) || Object.keys(data).some(k=>!scopes.includes(k)&&k!=='saved_schemes')) throw new Error('Unexpected design settings. Existing data has not been changed.');
     const result={};
     for (const scope of scopes) {
       const value=data[scope] ?? {};
@@ -55,6 +73,16 @@
     if(!Object.hasOwn(framing,'mobile_x'))f.mobile_x=f.desktop_x;
     if(!Object.hasOwn(framing,'mobile_y'))f.mobile_y=f.desktop_y;
     result.home.hero_framing=f;
+    // Old design files do not have a scheme library yet.
+    const library=Object.hasOwn(data,'saved_schemes')?data.saved_schemes:[];
+    if(!Array.isArray(library)||library.length>MAX_SCHEMES)throw new Error('Invalid saved color scheme library.');
+    const names=new Set();
+    result.saved_schemes=library.map(entry=>{
+      if(!object(entry)||Object.keys(entry).some(k=>!['name','palette'].includes(k))||typeof entry.name!=='string'||!schemeNamePattern.test(entry.name)||entry.name!==entry.name.trim()||names.has(entry.name.toLowerCase())||!object(entry.palette)||Object.keys(entry.palette).length!==colorKeys.length||Object.keys(entry.palette).some(k=>!colorKeys.includes(k)))throw new Error('Invalid saved color scheme.');
+      names.add(entry.name.toLowerCase());
+      const palette={};for(const key of colorKeys){if(!validColor(entry.palette[key]))throw new Error('Invalid color in saved scheme: '+entry.name);palette[key]=entry.palette[key].toUpperCase();}
+      return {name:entry.name,palette};
+    });
     return result;
   }
   let draft=null, saved=null, revision=null, apiReady=false, busy=false, mode='global', selected=new Set(['home']), viewPage='home', fontTarget='heading_font', invalidHex=new Set(), frameReady=false, statusText='';
@@ -107,6 +135,7 @@
       c.info.textContent=mixed?`Mixed fonts · sample: ${effectiveFont(scope,key)}`:raw[0]==='inherit'?`Inherited / original: ${effectiveFont(scope,key)}`:effectiveFont(scope,key);
     }
     const f=draft.home.hero_framing; $('hero-fit').value=f.fit;for(const [key,c] of framingControls){c.range.value=f[key];c.output.textContent=f[key]+'%';}
+    const source=schemeSource();$('scheme-source').textContent=source?`Save the effective palette from ${source==='global'?'Global defaults':pages[source][0]} (including inherited colors).`:'Select at least one page to save a palette.';
     const label=pages[viewPage][0];$('preview-note').textContent=`Previewing ${label}. ${mode==='global'?'Page overrides take priority.':selected.has(viewPage)?'This page is selected for editing.':'This page is not selected for editing.'}`;
   }
   function sendPreview(){if(draft&&frameReady)$('frame').contentWindow.postMessage({type:'shannon-design-preview',design:draft},location.origin);}
@@ -124,6 +153,52 @@
     reset.addEventListener('click',()=>{invalidHex.delete(key);edit('palette',key,'');});
     inputs.append(picker,hex,reset);row.append(title,inputs,info);colors.set(key,{picker,hex,reset,info});return row;
   }
+  // Presets affect only the selected scope's colors, never typography or hero settings.
+  function schemeSource(){const ts=targets();return ts.includes(viewPage)?viewPage:ts[0];}
+  function schemeMessage(message){$('scheme-message').textContent=message;}
+  function applyScheme(scheme){
+    if(!draft||busy||!targets().length)return;
+    if(invalidHex.size&&!confirm('Replace the unfinished hex values with this color scheme?'))return;
+    for(const scope of targets())for(const key of colorKeys)draft[scope].palette[key]=scheme.palette[key];
+    invalidHex.clear();refreshControls();sendPreview();updateStatus();
+    schemeMessage(`Applied ${scheme.name} to ${mode==='global'?'global defaults':targets().length+' selected page(s)'}. Save design when ready.`);
+  }
+  function schemeCard(scheme,custom=false){
+    const card=node('div',undefined,'scheme-card');
+    const button=node('button',undefined,'scheme-apply');button.type='button';button.setAttribute('aria-label','Apply '+scheme.name);
+    const swatches=node('div',undefined,'scheme-swatches');swatches.setAttribute('aria-hidden','true');
+    for(const key of ['primary','accent','background','alternate','surface']){const swatch=node('span');swatch.style.backgroundColor=scheme.palette[key];swatches.append(swatch);}
+    const name=node('strong',scheme.name);button.append(swatches,name);
+    if(scheme.description)button.append(node('span',scheme.description,'scheme-description'));
+    button.addEventListener('click',()=>applyScheme(scheme));card.append(button);
+    if(custom){const remove=node('button','Delete','scheme-delete');remove.type='button';remove.setAttribute('aria-label','Delete '+scheme.name);remove.addEventListener('click',()=>{
+      if(!draft||busy||!confirm('Delete saved scheme “'+scheme.name+'”? This will not change any page colors.'))return;
+      draft.saved_schemes=draft.saved_schemes.filter(item=>item.name!==scheme.name);renderSavedSchemes();updateStatus();schemeMessage('Scheme removed. Save design to keep this change.');$('scheme-name').focus();
+    });card.append(remove);}
+    return card;
+  }
+  function renderSavedSchemes(){
+    const library=draft?.saved_schemes??[];const list=$('saved-schemes');list.replaceChildren();
+    if(!library.length)list.append(node('p','No custom schemes yet. Name your current palette below to save it.','help scheme-empty'));
+    else for(const scheme of library)list.append(schemeCard(scheme,true));
+    $('scheme-count').textContent=`${library.length} / ${MAX_SCHEMES} saved`;
+  }
+  function saveScheme(){
+    if(!draft||busy||!targets().length)return;
+    if(invalidHex.size){schemeMessage('Correct the unfinished hex colors before saving a scheme.');return;}
+    const name=$('scheme-name').value.trim();
+    if(!schemeNamePattern.test(name)){schemeMessage('Enter a name of 1–48 characters, starting with a letter or number. Use letters, numbers, spaces, periods, apostrophes, &, hyphens or underscores.');$('scheme-name').focus();return;}
+    const library=draft.saved_schemes;const index=library.findIndex(item=>item.name.toLowerCase()===name.toLowerCase());
+    if(index<0&&library.length>=MAX_SCHEMES){schemeMessage('Your scheme library is full. Delete a saved scheme first.');return;}
+    if(index>=0&&!confirm('Replace saved scheme “'+library[index].name+'” with the current palette?'))return;
+    const source=schemeSource();const palette=Object.fromEntries(colorKeys.map(key=>[key,effectiveColor(source,key)]));
+    const entry={name,palette};if(index>=0)library[index]=entry;else library.push(entry);
+    $('scheme-name').value='';renderSavedSchemes();updateStatus();schemeMessage(`“${name}” added to your library. Click Save design to keep it for future sessions.`);
+  }
+  for(const scheme of presetSchemes)$('preset-schemes').append(schemeCard(scheme));
+  $('save-scheme').addEventListener('click',saveScheme);
+  $('scheme-name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveScheme();}});
+  renderSavedSchemes();
   for(const [index,[label,fields]] of groups.entries()) {const details=node('details',undefined,'group');details.open=index===0;details.append(node('summary',label));const content=node('div',undefined,'group-content');for(const [key,name] of fields)content.append(colorField(key,name));details.append(content);$('colors-panel').append(details);}
   for(const [key,label] of [['heading_font','Heading font'],['body_font','Body font']]){
     const row=node('div',undefined,'font-row'),title=node('label',label),select=node('select'),sample=node('div',key==='heading_font'?'Shannon Yardley':'The quick brown fox jumps over the lazy dog.','font-sample'),info=node('p','','field-status');
@@ -168,7 +243,7 @@
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('frame').contentWindow&&e.data?.type==='shannon-design-ready'&&e.data.page===viewPage){frameReady=true;clearTimeout(frameTimer);refreshControls();sendPreview();}});
   $('frame').addEventListener('load',()=>{if(frameReady)sendPreview();});
   $('reset-scope').onclick=()=>{if(!draft||!targets().length||!confirm(mode==='global'?'Reset all global colors and fonts to their original defaults? Page overrides will remain.':'Remove all design overrides from the selected pages?'))return;for(const s of targets()){for(const k of colorKeys)draft[s].palette[k]='';for(const k of fontKeys)draft[s].typography[k]='inherit';}invalidHex.clear();refreshControls();sendPreview();updateStatus();};
-  $('discard').onclick=()=>{if(confirm('Discard all unsaved design changes?')){draft=clone(saved);invalidHex.clear();refreshControls();sendPreview();updateStatus();setStatus(apiReady?'Loaded last saved settings.':'Direct save unavailable. Using last loaded settings.');}};
+  $('discard').onclick=()=>{if(confirm('Discard all unsaved design changes?')){draft=clone(saved);invalidHex.clear();renderSavedSchemes();schemeMessage('Unsaved scheme and design changes discarded.');refreshControls();sendPreview();updateStatus();setStatus(apiReady?'Loaded last saved settings.':'Direct save unavailable. Using last loaded settings.');}};
   $('copy').onclick=async()=>{const value=JSON.stringify(draft,null,2)+'\n';$('copy-value').value=value;$('copy-dialog').showModal();try{await navigator.clipboard.writeText(value);setStatus('Copied complete design settings. Paste into Pages CMS and save.');}catch{$('copy-value').select();setStatus('Select and copy the settings from the dialog.');}};
   $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)+'\n'],{type:'application/json'}));const a=node('a');a.href=url;a.download='design.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   async function request(method='GET',body){const r=await fetch(endpoint,{method,credentials:'same-origin',cache:'no-store',headers:method==='POST'?{'Content-Type':'application/json','X-Design-Editor':'1'}:{'Accept':'application/json'},...(body?{body:JSON.stringify(body)}:{})});let data;try{data=await r.json();}catch{throw new Error('The design service did not return JSON. Check Cloudflare sign-in and PHP configuration.');}if(!r.ok){const error=new Error(data.message||'Design service error');error.status=r.status;throw error;}return data;}
@@ -177,10 +252,10 @@
     busy=true;updateStatus();let newData, newRevision=null, ready=false, message;
     try{const data=await request();newData=normalize(data.design);if(typeof data.revision!=='string'||!data.revision)throw new Error('No file revision returned.');newRevision=data.revision;ready=true;message=`Ready · saving to ${data.branch} only.`;}
     catch(error){try{const r=await fetch('/content/design.json',{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw new Error('Could not load deployed design.');newData=normalize(await r.json());message=`Direct save unavailable: ${error.message} Loaded deployed settings for preview/copy.`;}catch(e){busy=false;apiReady=false;setStatus('Could not load settings: '+e.message);updateStatus();return;}}
-    draft=newData;saved=clone(draft);revision=newRevision;apiReady=ready;busy=false;invalidHex.clear();refreshControls();sendPreview();setStatus(message);updateStatus();
+    draft=newData;saved=clone(draft);revision=newRevision;apiReady=ready;busy=false;invalidHex.clear();renderSavedSchemes();schemeMessage('');refreshControls();sendPreview();setStatus(message);updateStatus();
   }
   $('reload-saved').onclick=()=>loadSaved(true);
-  $('save').onclick=async()=>{if(!apiReady||busy||!isDirty()||invalidHex.size)return;busy=true;updateStatus();setStatus('Saving design to preview branch…');try{const result=await request('POST',{design:draft,revision,idempotency:crypto.randomUUID()});if(typeof result.revision!=='string'||!result.revision)throw new Error('Save result could not be verified.');revision=result.revision;saved=clone(draft);setStatus(`Saved to ${result.branch}. The preview website will update after deployment.`);}catch(error){apiReady=false;revision=null;setStatus(`Save not confirmed: ${error.message} Copy your settings before reloading saved design. Do not retry blindly.`);}finally{busy=false;updateStatus();}};
+  $('save').onclick=async()=>{if(!apiReady||busy||!isDirty()||invalidHex.size)return;busy=true;updateStatus();setStatus('Saving design to preview branch…');try{const result=await request('POST',{design:draft,revision,idempotency:crypto.randomUUID()});if(typeof result.revision!=='string'||!result.revision)throw new Error('Save result could not be verified.');revision=result.revision;saved=clone(draft);schemeMessage('Design and saved scheme library are up to date.');setStatus(`Saved to ${result.branch}. The preview website will update after deployment.`);}catch(error){apiReady=false;revision=null;setStatus(`Save not confirmed: ${error.message} Copy your settings before reloading saved design. Do not retry blindly.`);}finally{busy=false;updateStatus();}};
   window.addEventListener('beforeunload',e=>{if(isDirty()||invalidHex.size||busy){e.preventDefault();e.returnValue='';}});
   changeView('home');showScope();loadSaved();
 })();
