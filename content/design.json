@@ -1,7 +1,7 @@
 {
     "global": {
         "palette": {
-            "primary": "",
+            "primary": "#023248",
             "accent": "",
             "background": "",
             "surface": "",
@@ -21,7 +21,7 @@
             "hero_text": ""
         },
         "typography": {
-            "heading_font": "inherit",
+            "heading_font": "Playfair Display",
             "body_font": "inherit"
         }
     },
