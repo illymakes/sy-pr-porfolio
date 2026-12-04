@@ -21,8 +21,8 @@
       "hero_text": ""
     },
     "typography": {
-      "heading_font": "Roboto",
-      "body_font": "Roboto"
+      "heading_font": "inherit",
+      "body_font": "inherit"
     }
   },
   "home": {
