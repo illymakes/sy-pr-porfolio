@@ -86,11 +86,24 @@ function normalizedDesign($value): array {
     $clean=[];
     foreach ($scopes as $scope) {
         $entry=$value[$scope];
-        if(!is_array($entry)||array_diff(array_keys($entry),['palette','typography'])||!is_array($entry['palette']??null)||!is_array($entry['typography']??null)||array_diff(array_keys($entry['palette']),$colors)||array_diff(array_keys($entry['typography']),['heading_font','body_font']))throw new InvalidArgumentException('Invalid design fields');
+        if(!is_array($entry)||array_diff(array_keys($entry),$scope==='home'?['palette','typography','hero_framing']:['palette','typography'])||!is_array($entry['palette']??null)||!is_array($entry['typography']??null)||array_diff(array_keys($entry['palette']),$colors)||array_diff(array_keys($entry['typography']),['heading_font','body_font']))throw new InvalidArgumentException('Invalid design fields');
         $clean[$scope]=['palette'=>[],'typography'=>[]];
         foreach($colors as $key){$v=$entry['palette'][$key]??'';if(!is_string($v)||($v!==''&&!preg_match('/^#[0-9a-fA-F]{6}$/D',$v)))throw new InvalidArgumentException('Invalid color');$clean[$scope]['palette'][$key]=strtoupper($v);}
         foreach(['heading_font','body_font'] as $key){$v=$entry['typography'][$key]??'inherit';if(!is_string($v)||!in_array($v,$fonts,true))throw new InvalidArgumentException('Invalid font');$clean[$scope]['typography'][$key]=$v;}
     }
+    // Preserve existing designs and validate only known homepage framing values.
+    $framing=$value['home']['hero_framing']??[];
+    $defaults=['desktop_x'=>50,'desktop_y'=>20,'mobile_x'=>50,'mobile_y'=>20,'fit'=>'cover'];
+    if(!is_array($framing)||array_diff(array_keys($framing),array_keys($defaults)))throw new InvalidArgumentException('Invalid hero framing fields');
+    $out=$defaults;
+    foreach($framing as $key=>$v){
+        if($key==='fit') { if(!is_string($v)||!in_array($v,['cover','contain'],true))throw new InvalidArgumentException('Invalid image fit'); }
+        elseif(!is_int($v)||$v<0||$v>100)throw new InvalidArgumentException('Hero framing must be an integer from 0 to 100');
+        $out[$key]=$v;
+    }
+    if(!array_key_exists('mobile_x',$framing))$out['mobile_x']=$out['desktop_x'];
+    if(!array_key_exists('mobile_y',$framing))$out['mobile_y']=$out['desktop_y'];
+    $clean['home']['hero_framing']=$out;
     return $clean;
 }
 function apiRequest(array $cfg, string $method, ?array $payload=null, ?string $idempotency=null): array {

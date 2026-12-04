@@ -135,6 +135,16 @@
       if (link.href !== href) link.href = href;
       if (!link.isConnected) document.head.append(link);
     } else { document.getElementById('cms-selected-fonts')?.remove(); }
+    // Background focal position is homepage-only; old design files retain their exact defaults.
+    const framing = object(object(data.home).hero_framing);
+    const percent = (value, fallback) => Number.isInteger(value) && value >= 0 && value <= 100 ? value : fallback;
+    if (page === 'home') {
+      const x = percent(framing.desktop_x, 50), y = percent(framing.desktop_y, 20);
+      set('--cms-hero-x', `${x}%`); set('--cms-hero-y', `${y}%`);
+      set('--cms-hero-mobile-x', `${percent(framing.mobile_x, x)}%`);
+      set('--cms-hero-mobile-y', `${percent(framing.mobile_y, y)}%`);
+      set('--cms-hero-fit', framing.fit === 'contain' ? 'contain' : 'cover');
+    }
     root.dataset.designReady = 'true';
   }
   let editorOverride = false;

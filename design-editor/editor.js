@@ -14,6 +14,9 @@
   ];
   const colorKeys = groups.flatMap(group => group[1].map(field => field[0]));
   const fontKeys = ['heading_font','body_font'];
+  const framingDefaults={desktop_x:50,desktop_y:20,mobile_x:50,mobile_y:20,fit:'cover'};
+  const framingKeys=Object.keys(framingDefaults);
+  const framingControls=new Map();
   const defaultColors = {primary:'#272727',accent:'#C9A96E',background:'#FFFFFF',surface:'#FFFFFF',alternate:'#F8F7F4',text:'#2A2A2A',muted:'#666666',border:'#E5E5E5',on_primary:'#FFFFFF',on_accent:'#FFFFFF',hero_text:'#FFFFFF',nav_background:'#FFFFFF',nav_text:'#272727',header_text:'#FFFFFF',footer_text:'#FFFFFF'};
   const validColor = value => typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value);
   const validFont = value => typeof value==='string' && Object.hasOwn(fonts,value);
@@ -25,7 +28,7 @@
     const result={};
     for (const scope of scopes) {
       const value=data[scope] ?? {};
-      if (!object(value)||Object.keys(value).some(k=>!['palette','typography'].includes(k))) throw new Error('Unexpected design scope: '+scope);
+      if (!object(value)||Object.keys(value).some(k=>!['palette','typography',...(scope==='home'?['hero_framing']:[])].includes(k))) throw new Error('Unexpected design scope: '+scope);
       const palette=value.palette??{}, typography=value.typography??{};
       if(!object(palette)||!object(typography)||Object.keys(palette).some(k=>!colorKeys.includes(k))||Object.keys(typography).some(k=>!fontKeys.includes(k))) throw new Error('Unexpected design fields: '+scope);
       result[scope]={palette:{},typography:{}};
@@ -40,6 +43,18 @@
         result[scope].typography[key]=validFont(v)?v:'inherit';
       }
     }
+    const framing=data.home?.hero_framing??{};
+    if(!object(framing)||Object.keys(framing).some(k=>!framingKeys.includes(k)))throw new Error('Unexpected hero framing fields.');
+    const f={...framingDefaults};
+    for(const key of framingKeys){
+      if(!Object.hasOwn(framing,key))continue;
+      const v=framing[key];
+      if(key==='fit'? !['cover','contain'].includes(v) : !Number.isInteger(v)||v<0||v>100)throw new Error('Invalid saved hero framing: '+key);
+      f[key]=v;
+    }
+    if(!Object.hasOwn(framing,'mobile_x'))f.mobile_x=f.desktop_x;
+    if(!Object.hasOwn(framing,'mobile_y'))f.mobile_y=f.desktop_y;
+    result.home.hero_framing=f;
     return result;
   }
   let draft=null, saved=null, revision=null, apiReady=false, busy=false, mode='global', selected=new Set(['home']), viewPage='home', fontTarget='heading_font', invalidHex=new Set(), frameReady=false, statusText='';
@@ -68,7 +83,7 @@
     const dirty=isDirty(); $('dirty').textContent=dirty?'Unsaved changes':draft?'No unsaved changes':'Loading';$('dirty').classList.toggle('unsaved',dirty);
     $('save').disabled=!apiReady||busy||!dirty||invalidHex.size>0;
     $('discard').disabled=!dirty||busy; $('copy').disabled=!draft||busy||invalidHex.size>0; $('download').disabled=!draft||busy||invalidHex.size>0;
-    $('reload-saved').disabled=busy; $('edit-controls').inert=busy||!draft||!targets().length; $('scope-controls').inert=busy;
+    $('reload-saved').disabled=busy; $('edit-controls').inert=busy||!draft||!targets().length; $('scope-controls').inert=busy;$('hero-controls').inert=busy||!draft;
     $('save-help').textContent=apiReady?'Save design commits these settings to the preview branch. The public website is not changed.':'Direct saving is unavailable. Copy settings into Pages CMS instead; check that you are editing the latest saved version.';
   }
   function showScope(){
@@ -91,6 +106,7 @@
       c.select.value=mixed?'mixed':raw[0]||'inherit';c.sample.style.fontFamily=fontFamily(effectiveFont(scope,key));
       c.info.textContent=mixed?`Mixed fonts · sample: ${effectiveFont(scope,key)}`:raw[0]==='inherit'?`Inherited / original: ${effectiveFont(scope,key)}`:effectiveFont(scope,key);
     }
+    const f=draft.home.hero_framing; $('hero-fit').value=f.fit;for(const [key,c] of framingControls){c.range.value=f[key];c.output.textContent=f[key]+'%';}
     const label=pages[viewPage][0];$('preview-note').textContent=`Previewing ${label}. ${mode==='global'?'Page overrides take priority.':selected.has(viewPage)?'This page is selected for editing.':'This page is not selected for editing.'}`;
   }
   function sendPreview(){if(draft&&frameReady)$('frame').contentWindow.postMessage({type:'shannon-design-preview',design:draft},location.origin);}
@@ -128,6 +144,26 @@
   $('colors-tab').onclick=()=>{$('colors-tab').setAttribute('aria-pressed','true');$('fonts-tab').setAttribute('aria-pressed','false');$('colors-panel').hidden=false;$('fonts-panel').hidden=true;};
   $('fonts-tab').onclick=()=>{$('colors-tab').setAttribute('aria-pressed','false');$('fonts-tab').setAttribute('aria-pressed','true');$('colors-panel').hidden=true;$('fonts-panel').hidden=false;loadCatalog();};
   $('desktop').onclick=()=>{$('frame').classList.remove('mobile');$('desktop').setAttribute('aria-pressed','true');$('mobile').setAttribute('aria-pressed','false');};$('mobile').onclick=()=>{$('frame').classList.add('mobile');$('desktop').setAttribute('aria-pressed','false');$('mobile').setAttribute('aria-pressed','true');};
+  // Framing is independent of the palette/typography editing scope and always targets home.
+  function editFraming(key,value,device){
+    if(!draft||busy)return;
+    draft.home.hero_framing[key]=value;
+    if(viewPage!=='home')changeView('home');
+    if(device==='mobile')$('mobile').click();else if(device==='desktop')$('desktop').click();
+    refreshControls();sendPreview();updateStatus();
+  }
+  for(const [device,label] of [['desktop','Desktop framing'],['mobile','Mobile framing']]){
+    const group=node('div',undefined,'framing-group');group.append(node('h3',label));
+    for(const [axis,axisLabel] of [['x','Horizontal (left → right)'],['y','Vertical (top → bottom)']]){
+      const key=device+'_'+axis,row=node('div',undefined,'framing-row'),labelEl=node('label'),range=node('input'),output=node('output');
+      range.type='range';range.id='hero-'+key;range.min='0';range.max='100';range.step='1';range.value=framingDefaults[key];labelEl.htmlFor=range.id;output.htmlFor=range.id;output.textContent=range.value+'%';
+      labelEl.append(document.createTextNode(axisLabel),output);row.append(labelEl,range);group.append(row);framingControls.set(key,{range,output});
+      range.addEventListener('input',()=>editFraming(key,Number(range.value),device));
+    }
+    $('framing-fields').append(group);
+  }
+  $('hero-fit').addEventListener('change',e=>editFraming('fit',e.target.value));
+  $('reset-framing').onclick=()=>{if(!draft||busy)return;draft.home.hero_framing={...framingDefaults};if(viewPage!=='home')changeView('home');refreshControls();sendPreview();updateStatus();};
   $('reload-frame').onclick=()=>changeView(viewPage);
   window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('frame').contentWindow&&e.data?.type==='shannon-design-ready'&&e.data.page===viewPage){frameReady=true;clearTimeout(frameTimer);refreshControls();sendPreview();}});
   $('frame').addEventListener('load',()=>{if(frameReady)sendPreview();});

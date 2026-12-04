@@ -69,8 +69,34 @@
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
+  function applyHeaderBranding(data) {
+    const brand = $('.nav-logo');
+    if (!brand) return;
+    const name = str(data.name).trim() || brand.textContent.trim() || 'Shannon Yardley';
+    const options = data.header_branding || {};
+    const image = localImage(options.image);
+    const layout = ['text','logo','left','right','above','below'].includes(options.layout) ? options.layout : 'left';
+    const size = ['small','medium','large'].includes(options.size) ? options.size : 'medium';
+    if (!image || layout === 'text') return;
+    brand.classList.add('cms-brand');
+    brand.dataset.brandLayout = layout;
+    brand.dataset.brandSize = size;
+    const logo = el('img', 'cms-header-logo');
+    logo.alt = ''; // The link's accessible name is supplied by the site name, not a duplicate image label.
+    logo.decoding = 'async';
+    const title = el('span', 'cms-brand-name', name);
+    brand.setAttribute('aria-label', `${name} — Home`);
+    logo.addEventListener('error', () => {
+      brand.classList.remove('cms-brand');
+      delete brand.dataset.brandLayout; delete brand.dataset.brandSize;
+      brand.replaceChildren(name); brand.removeAttribute('aria-label');
+    }, {once: true});
+    brand.replaceChildren(logo, title);
+    logo.src = image;
+  }
   function applySettings(data) {
     ['.nav-logo', '.footer-brand', '.hero-content h1', '.about-text .section-title'].forEach(sel => set($(sel), data.name));
+    applyHeaderBranding(data);
     ['.footer-tagline', '.hero-content .tagline'].forEach(sel => set($(sel), data.professional_title));
     const footer = $('.footer-copy');
     if (footer && hasText(data.copyright_owner)) {
@@ -100,8 +126,28 @@
     rich($('.hero-content .description'), data.intro);
     const bg = $('.hero-bg'), image = localImage(data.hero_image);
     if (bg && image) bg.style.backgroundImage = `url(${JSON.stringify(image)})`;
-    if (bg && hasText(data.hero_alt)) bg.setAttribute('aria-label', data.hero_alt);
+    if (bg && hasText(data.hero_alt)) {
+      if (data.hero_alt.trim()) {
+        bg.setAttribute('role', 'img'); bg.setAttribute('aria-label', data.hero_alt); bg.removeAttribute('aria-hidden');
+      } else {
+        bg.removeAttribute('role'); bg.removeAttribute('aria-label'); bg.setAttribute('aria-hidden', 'true');
+      }
+    }
     cta($('.hero-content .btn'), data);
+    const foreground = data.hero_foreground || {};
+    const foregroundPath = localImage(foreground.image);
+    const hero = $('.hero'), content = $('.hero-content');
+    if (hero && content && foregroundPath) {
+      const layout = el('div', 'cms-hero-layout');
+      layout.dataset.position = foreground.position === 'left' ? 'left' : 'right';
+      layout.dataset.mobilePosition = foreground.mobile_position === 'below' ? 'below' : 'above';
+      layout.dataset.imageSize = ['small','medium','large'].includes(foreground.size) ? foreground.size : 'medium';
+      const figure = el('div', 'cms-hero-figure'), photo = el('img', 'cms-hero-photo');
+      photo.alt = str(foreground.alt); photo.decoding = 'async';
+      // On failure, restore the original single-column content rather than showing a broken image.
+      photo.addEventListener('error', () => { if (layout.isConnected) layout.replaceWith(content); }, {once:true});
+      content.before(layout); figure.append(photo); layout.append(content, figure); photo.src = foregroundPath;
+    }
   }
   function about(data) {
     header(data); set($('.about-text .section-label'), data.section_label); rich($('.about-text .highlight'), data.highlight);

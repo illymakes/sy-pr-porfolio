@@ -30,9 +30,55 @@ content:
           media: images
         required: true
       - name: hero_alt
-        label: Image Alternative Text
+        label: Background Image Alternative Text
         type: string
-        required: true
+        description: Describe a meaningful background image. Leave empty if it is purely decorative.
+      - name: hero_foreground
+        label: Hero Companion Image (Optional)
+        type: object
+        description: Add a separate uncropped portrait or graphic alongside the hero text. Background framing is controlled in the Visual Design Editor.
+        fields:
+          - name: image
+            label: Companion Image
+            type: image
+            options:
+              media: images
+          - name: alt
+            label: Companion Image Alternative Text
+            type: string
+            description: Describe the image if it is meaningful. Leave blank only for a decorative image.
+          - name: position
+            label: Desktop Image Placement
+            type: select
+            default: right
+            options:
+              values:
+                - name: left
+                  label: Left of text
+                - name: right
+                  label: Right of text
+          - name: mobile_position
+            label: Mobile Image Placement
+            type: select
+            default: above
+            options:
+              values:
+                - name: above
+                  label: Above text
+                - name: below
+                  label: Below text
+          - name: size
+            label: Image Size
+            type: select
+            default: medium
+            options:
+              values:
+                - name: small
+                  label: Small
+                - name: medium
+                  label: Medium
+                - name: large
+                  label: Large
       - name: intro
         label: Introduction
         type: rich-text
@@ -589,6 +635,46 @@ content:
         type: string
         required: true
         description: Used in the navbar, footer, homepage heading and About section heading.
+      - name: header_branding
+        label: Header Logo & Layout
+        type: object
+        description: Upload a transparent PNG or WebP logo, then choose how it appears with the site name. If no logo is selected, the site name is displayed normally.
+        fields:
+          - name: image
+            label: Header Logo
+            type: image
+            options:
+              media: images
+          - name: layout
+            label: Logo / Name Arrangement
+            type: select
+            default: left
+            options:
+              values:
+                - name: text
+                  label: Name only (hide logo)
+                - name: logo
+                  label: Logo only (replace name)
+                - name: left
+                  label: Logo left of name
+                - name: right
+                  label: Logo right of name
+                - name: above
+                  label: Logo above name
+                - name: below
+                  label: Logo below name
+          - name: size
+            label: Logo Size
+            type: select
+            default: medium
+            options:
+              values:
+                - name: small
+                  label: Small
+                - name: medium
+                  label: Medium
+                - name: large
+                  label: Large
       - name: professional_title
         label: Professional Title
         type: string
