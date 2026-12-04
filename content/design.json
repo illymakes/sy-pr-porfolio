@@ -1,158 +1,158 @@
 {
-  "global": {
-    "palette": {
-      "primary": "",
-      "accent": "",
-      "background": "",
-      "surface": "",
-      "alternate": "",
-      "text": "",
-      "muted": "",
-      "heading": "",
-      "border": "",
-      "on_primary": "",
-      "on_accent": "",
-      "header_background": "",
-      "header_text": "",
-      "nav_background": "",
-      "nav_text": "",
-      "footer_background": "",
-      "footer_text": "",
-      "hero_text": ""
+    "global": {
+        "palette": {
+            "primary": "#58A79B",
+            "accent": "",
+            "background": "",
+            "surface": "",
+            "alternate": "",
+            "text": "",
+            "muted": "",
+            "heading": "",
+            "border": "",
+            "on_primary": "",
+            "on_accent": "",
+            "header_background": "",
+            "header_text": "",
+            "nav_background": "",
+            "nav_text": "",
+            "footer_background": "",
+            "footer_text": "",
+            "hero_text": ""
+        },
+        "typography": {
+            "heading_font": "inherit",
+            "body_font": "inherit"
+        }
     },
-    "typography": {
-      "heading_font": "inherit",
-      "body_font": "inherit"
-    }
-  },
-  "home": {
-    "palette": {
-      "primary": "",
-      "accent": "",
-      "background": "",
-      "surface": "",
-      "alternate": "",
-      "text": "",
-      "muted": "",
-      "heading": "",
-      "border": "",
-      "on_primary": "",
-      "on_accent": "",
-      "header_background": "",
-      "header_text": "",
-      "nav_background": "",
-      "nav_text": "",
-      "footer_background": "",
-      "footer_text": "",
-      "hero_text": ""
+    "home": {
+        "palette": {
+            "primary": "",
+            "accent": "",
+            "background": "",
+            "surface": "",
+            "alternate": "",
+            "text": "",
+            "muted": "",
+            "heading": "",
+            "border": "",
+            "on_primary": "",
+            "on_accent": "",
+            "header_background": "",
+            "header_text": "",
+            "nav_background": "",
+            "nav_text": "",
+            "footer_background": "",
+            "footer_text": "",
+            "hero_text": ""
+        },
+        "typography": {
+            "heading_font": "inherit",
+            "body_font": "inherit"
+        }
     },
-    "typography": {
-      "heading_font": "inherit",
-      "body_font": "inherit"
-    }
-  },
-  "about": {
-    "palette": {
-      "primary": "",
-      "accent": "",
-      "background": "",
-      "surface": "",
-      "alternate": "",
-      "text": "",
-      "muted": "",
-      "heading": "",
-      "border": "",
-      "on_primary": "",
-      "on_accent": "",
-      "header_background": "",
-      "header_text": "",
-      "nav_background": "",
-      "nav_text": "",
-      "footer_background": "",
-      "footer_text": "",
-      "hero_text": ""
+    "about": {
+        "palette": {
+            "primary": "",
+            "accent": "",
+            "background": "",
+            "surface": "",
+            "alternate": "",
+            "text": "",
+            "muted": "",
+            "heading": "",
+            "border": "",
+            "on_primary": "",
+            "on_accent": "",
+            "header_background": "",
+            "header_text": "",
+            "nav_background": "",
+            "nav_text": "",
+            "footer_background": "",
+            "footer_text": "",
+            "hero_text": ""
+        },
+        "typography": {
+            "heading_font": "inherit",
+            "body_font": "inherit"
+        }
     },
-    "typography": {
-      "heading_font": "inherit",
-      "body_font": "inherit"
-    }
-  },
-  "portfolio": {
-    "palette": {
-      "primary": "",
-      "accent": "",
-      "background": "",
-      "surface": "",
-      "alternate": "",
-      "text": "",
-      "muted": "",
-      "heading": "",
-      "border": "",
-      "on_primary": "",
-      "on_accent": "",
-      "header_background": "",
-      "header_text": "",
-      "nav_background": "",
-      "nav_text": "",
-      "footer_background": "",
-      "footer_text": "",
-      "hero_text": ""
+    "portfolio": {
+        "palette": {
+            "primary": "",
+            "accent": "",
+            "background": "",
+            "surface": "",
+            "alternate": "",
+            "text": "",
+            "muted": "",
+            "heading": "",
+            "border": "",
+            "on_primary": "",
+            "on_accent": "",
+            "header_background": "",
+            "header_text": "",
+            "nav_background": "",
+            "nav_text": "",
+            "footer_background": "",
+            "footer_text": "",
+            "hero_text": ""
+        },
+        "typography": {
+            "heading_font": "inherit",
+            "body_font": "inherit"
+        }
     },
-    "typography": {
-      "heading_font": "inherit",
-      "body_font": "inherit"
-    }
-  },
-  "skills": {
-    "palette": {
-      "primary": "",
-      "accent": "",
-      "background": "",
-      "surface": "",
-      "alternate": "",
-      "text": "",
-      "muted": "",
-      "heading": "",
-      "border": "",
-      "on_primary": "",
-      "on_accent": "",
-      "header_background": "",
-      "header_text": "",
-      "nav_background": "",
-      "nav_text": "",
-      "footer_background": "",
-      "footer_text": "",
-      "hero_text": ""
+    "skills": {
+        "palette": {
+            "primary": "",
+            "accent": "",
+            "background": "",
+            "surface": "",
+            "alternate": "",
+            "text": "",
+            "muted": "",
+            "heading": "",
+            "border": "",
+            "on_primary": "",
+            "on_accent": "",
+            "header_background": "",
+            "header_text": "",
+            "nav_background": "",
+            "nav_text": "",
+            "footer_background": "",
+            "footer_text": "",
+            "hero_text": ""
+        },
+        "typography": {
+            "heading_font": "inherit",
+            "body_font": "inherit"
+        }
     },
-    "typography": {
-      "heading_font": "inherit",
-      "body_font": "inherit"
+    "contact": {
+        "palette": {
+            "primary": "",
+            "accent": "",
+            "background": "",
+            "surface": "",
+            "alternate": "",
+            "text": "",
+            "muted": "",
+            "heading": "",
+            "border": "",
+            "on_primary": "",
+            "on_accent": "",
+            "header_background": "",
+            "header_text": "",
+            "nav_background": "",
+            "nav_text": "",
+            "footer_background": "",
+            "footer_text": "",
+            "hero_text": ""
+        },
+        "typography": {
+            "heading_font": "inherit",
+            "body_font": "inherit"
+        }
     }
-  },
-  "contact": {
-    "palette": {
-      "primary": "",
-      "accent": "",
-      "background": "",
-      "surface": "",
-      "alternate": "",
-      "text": "",
-      "muted": "",
-      "heading": "",
-      "border": "",
-      "on_primary": "",
-      "on_accent": "",
-      "header_background": "",
-      "header_text": "",
-      "nav_background": "",
-      "nav_text": "",
-      "footer_background": "",
-      "footer_text": "",
-      "hero_text": ""
-    },
-    "typography": {
-      "heading_font": "inherit",
-      "body_font": "inherit"
-    }
-  }
 }
