@@ -1,8 +1,8 @@
 {
-  "hero_image": "/assets/images/hero.jpg",
+  "hero_image": "/assets/images/writing-samples-img.png",
   "hero_alt": "Shannon Yardley professional photo",
   "hero_foreground": {
-    "image": "/assets/images/drippy-mushroom-skull-3.png",
+    "image": "/assets/images/hero.jpg",
     "position": "right",
     "mobile_position": "above",
     "size": "medium"
