@@ -95,6 +95,8 @@
     const palette = {};
     const root = document.documentElement;
     const set = (key, value) => root.style.setProperty(key, value);
+    // Clear previous overrides so inheriting/resetting also works in the visual editor.
+    [...Object.values(colorVars), '--navy-mid', '--gold-light', '--gray-400', '--cms-nav-active-bg', '--font-serif', '--font-sans'].forEach(key => root.style.removeProperty(key));
     for (const [key, variable] of Object.entries(colorVars)) {
       const value = validColor(localPalette[key]) || validColor(globalPalette[key]);
       if (value) { palette[key] = value; set(variable, value); }
@@ -124,18 +126,34 @@
     // Load only selected families, including real italic faces, not the entire catalog.
     const selected = [...new Set([heading, body].filter(Boolean))];
     if (selected.length) {
-      const link = document.createElement('link'); link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?' + selected.map(name => {
+      const link = document.getElementById('cms-selected-fonts') || document.createElement('link'); link.rel = 'stylesheet'; link.id = 'cms-selected-fonts';
+      const href = 'https://fonts.googleapis.com/css2?' + selected.map(name => {
         const weights = fontCatalog[name].weights.split(';');
         const tuples = [0,1].flatMap(i => weights.map(w => `${i},${w}`)).join(';');
         return `family=${encodeURIComponent(name).replace(/%20/g,'+')}:ital,wght@${tuples}`;
       }).join('&') + '&display=swap';
-      document.head.append(link);
-    }
+      if (link.href !== href) link.href = href;
+      if (!link.isConnected) document.head.append(link);
+    } else { document.getElementById('cms-selected-fonts')?.remove(); }
     root.dataset.designReady = 'true';
+  }
+  let editorOverride = false;
+  if (location.hostname === 'preview.shannonyardley.com' && window.parent !== window) {
+    window.addEventListener('message', event => {
+      if (event.origin !== location.origin || event.source !== window.parent || event.data?.type !== 'shannon-design-preview') return;
+      editorOverride = true;
+      applyDesign(object(event.data.design));
+    });
+    // The preview frame is for visual inspection, not sending contact forms or leaving the site.
+    document.addEventListener('submit', event => { event.preventDefault(); event.stopImmediatePropagation(); }, true);
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (link) { event.preventDefault(); }
+    }, true);
+    window.parent.postMessage({type:'shannon-design-ready', page: document.body.dataset.cmsPage}, location.origin);
   }
   fetch('/content/design.json', { cache: 'no-store', credentials: 'same-origin' })
     .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-    .then(data => applyDesign(object(data)))
-    .catch(error => { console.warn('Design settings unavailable; using original style.', error); document.documentElement.dataset.designReady = 'fallback'; });
+    .then(data => { if (!editorOverride) applyDesign(object(data)); })
+    .catch(error => { if (!editorOverride) { console.warn('Design settings unavailable; using original style.', error); document.documentElement.dataset.designReady = 'fallback'; } });
 })();

@@ -18,7 +18,7 @@
   const objects = value => Array.isArray(value) ? value.filter(v => v && typeof v === 'object' && !Array.isArray(v)) : [];
   const strings = value => Array.isArray(value) ? value.filter(v => typeof v === 'string' && v.trim()) : [];
   const isPreview = location.hostname === 'preview.shannonyardley.com';
-  if (isPreview) {
+  if (isPreview && window.parent === window) {
     document.body.classList.add('preview-site');
     const banner = el('aside', 'preview-banner');
     banner.setAttribute('aria-label', 'Website preview environment');
@@ -26,7 +26,9 @@
     msg.append(el('strong', '', 'PREVIEW WEBSITE'), el('span', '', 'Saved changes are not live yet.'));
     const link = el('a', '', 'Open CMS ↗');
     link.href = 'https://app.pagescms.org/'; link.target = '_blank'; link.rel = 'noopener noreferrer';
-    banner.append(msg, link); document.body.prepend(banner);
+    const design = el('a', '', 'Design Editor ↗');
+    design.href = '/design-editor/'; design.target = '_blank'; design.rel = 'noopener noreferrer';
+    banner.append(msg, link, design); document.body.prepend(banner);
     const update = () => document.documentElement.style.setProperty('--preview-banner-height', `${banner.getBoundingClientRect().height}px`);
     update();
     if ('ResizeObserver' in window) new ResizeObserver(update).observe(banner);

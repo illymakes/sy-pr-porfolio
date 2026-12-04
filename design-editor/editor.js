@@ -1,0 +1,150 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const pages = { home:['Homepage','/'], about:['About','/about.html'], portfolio:['Portfolio','/portfolio/'], skills:['Skills','/skills.html'], contact:['Contact','/contact.html'] };
+  const scopes = ['global', ...Object.keys(pages)];
+  const fonts = {
+    'Playfair Display':'serif','Inter':'sans-serif','DM Sans':'sans-serif','Lora':'serif','Montserrat':'sans-serif','Poppins':'sans-serif','Source Sans 3':'sans-serif','Work Sans':'sans-serif','Roboto':'sans-serif','Open Sans':'sans-serif','Raleway':'sans-serif','Cormorant Garamond':'serif'
+  };
+  const groups = [
+    ['Main palette', [['primary','Primary color'],['accent','Accent color'],['background','Page background'],['surface','Card & input background'],['alternate','Alternate background']]],
+    ['Text & buttons', [['text','Body text'],['muted','Secondary text'],['heading','Heading text'],['border','Borders'],['on_primary','Primary button text'],['on_accent','Accent button text']]],
+    ['Navigation, header & footer', [['nav_background','Navigation background'],['nav_text','Navigation text'],['header_background','Page header background'],['header_text','Page header text'],['footer_background','Footer background'],['footer_text','Footer text']]],
+    ['Homepage hero', [['hero_text','Hero text']]]
+  ];
+  const colorKeys = groups.flatMap(group => group[1].map(field => field[0]));
+  const fontKeys = ['heading_font','body_font'];
+  const defaultColors = {primary:'#272727',accent:'#C9A96E',background:'#FFFFFF',surface:'#FFFFFF',alternate:'#F8F7F4',text:'#2A2A2A',muted:'#666666',border:'#E5E5E5',on_primary:'#FFFFFF',on_accent:'#FFFFFF',hero_text:'#FFFFFF',nav_background:'#FFFFFF',nav_text:'#272727',header_text:'#FFFFFF',footer_text:'#FFFFFF'};
+  const validColor = value => typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value);
+  const validFont = value => typeof value==='string' && Object.hasOwn(fonts,value);
+  const object = v => v && typeof v==='object' && !Array.isArray(v);
+  const clone = v => JSON.parse(JSON.stringify(v));
+  const node = (tag,text,cls) => {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+  function normalize(data) {
+    if (!object(data) || Object.keys(data).some(k=>!scopes.includes(k))) throw new Error('Unexpected design settings. Existing data has not been changed.');
+    const result={};
+    for (const scope of scopes) {
+      const value=data[scope] ?? {};
+      if (!object(value)||Object.keys(value).some(k=>!['palette','typography'].includes(k))) throw new Error('Unexpected design scope: '+scope);
+      const palette=value.palette??{}, typography=value.typography??{};
+      if(!object(palette)||!object(typography)||Object.keys(palette).some(k=>!colorKeys.includes(k))||Object.keys(typography).some(k=>!fontKeys.includes(k))) throw new Error('Unexpected design fields: '+scope);
+      result[scope]={palette:{},typography:{}};
+      for (const key of colorKeys) {
+        const v=palette[key]??'';
+        if(v!=='' && !validColor(v)) throw new Error('Invalid saved color: '+scope+' / '+key);
+        result[scope].palette[key]=v.toUpperCase();
+      }
+      for (const key of fontKeys) {
+        const v=typography[key]??'inherit';
+        if(v!==''&&v!=='inherit'&&!validFont(v)) throw new Error('Invalid saved font: '+scope+' / '+key);
+        result[scope].typography[key]=validFont(v)?v:'inherit';
+      }
+    }
+    return result;
+  }
+  let draft=null, saved=null, revision=null, apiReady=false, busy=false, mode='global', selected=new Set(['home']), viewPage='home', fontTarget='heading_font', invalidHex=new Set(), frameReady=false, statusText='';
+  const colors = new Map(), typeControls = new Map();
+  const targets=()=>mode==='global'?['global']:[...selected];
+  const isDirty=()=>draft!==null && JSON.stringify(draft)!==JSON.stringify(saved);
+  const endpoint='/api/design-editor.php';
+  function setStatus(text){statusText=text;$('status').textContent=text;}
+  function contrast(bg){const l=n=>{const x=n/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;};const [r,g,b]=bg.slice(1).match(/../g).map(v=>l(parseInt(v,16)));return .2126*r+.7152*g+.0722*b>.179?'#000000':'#FFFFFF';}
+  function effectiveColor(scope,key){
+    const palette={...draft.global.palette};
+    if(scope!=='global')for(const k of colorKeys)if(validColor(draft[scope].palette[k]))palette[k]=draft[scope].palette[k];
+    const p=k=>validColor(palette[k])?palette[k]:'';
+    if(p(key))return p(key);
+    if(key==='heading'||key==='header_background'||key==='footer_background')return p('primary')||defaultColors.primary;
+    if(key==='on_primary'&&p('primary'))return contrast(p('primary'));
+    if(key==='on_accent'&&p('accent'))return contrast(p('accent'));
+    if(key==='header_text'&&(p('header_background')||p('primary')))return contrast(p('header_background')||p('primary'));
+    if(key==='footer_text'&&(p('footer_background')||p('primary')))return contrast(p('footer_background')||p('primary'));
+    if(key==='nav_text'&&p('nav_background'))return contrast(p('nav_background'));
+    return defaultColors[key]||'#FFFFFF';
+  }
+  function effectiveFont(scope,key){const local=draft[scope].typography[key], global=draft.global.typography[key];return validFont(local)?local:validFont(global)?global:key==='heading_font'?'Playfair Display':'Inter';}
+  const fontFamily=f=>`"${f}", ${fonts[f]==='serif'?'Georgia, serif':'system-ui, sans-serif'}`;
+  function updateStatus(){
+    const dirty=isDirty(); $('dirty').textContent=dirty?'Unsaved changes':draft?'No unsaved changes':'Loading';$('dirty').classList.toggle('unsaved',dirty);
+    $('save').disabled=!apiReady||busy||!dirty||invalidHex.size>0;
+    $('discard').disabled=!dirty||busy; $('copy').disabled=!draft||busy||invalidHex.size>0; $('download').disabled=!draft||busy||invalidHex.size>0;
+    $('reload-saved').disabled=busy; $('edit-controls').inert=busy||!draft||!targets().length; $('scope-controls').inert=busy;
+    $('save-help').textContent=apiReady?'Save design commits these settings to the preview branch. The public website is not changed.':'Direct saving is unavailable. Copy settings into Pages CMS instead; check that you are editing the latest saved version.';
+  }
+  function showScope(){
+    const ts=targets();$('global-mode').setAttribute('aria-pressed',String(mode==='global'));$('page-mode').setAttribute('aria-pressed',String(mode==='pages'));$('page-choices').hidden=mode==='global';
+    for(const input of $('pages').querySelectorAll('input'))input.checked=selected.has(input.value);
+    $('scope-help').textContent=mode==='global'?'Global defaults apply only where a page has no override. The preview shows actual page settings.':ts.length?`${ts.length} page${ts.length===1?'':'s'} selected. Changing a field applies only that field to those pages.`:'Select at least one page to edit.';
+    $('reset-scope').textContent=mode==='global'?'Reset global defaults':'Clear selected page overrides';
+    invalidHex.clear(); refreshControls(); updateStatus();
+  }
+  function refreshControls(skipHex=null){
+    if(!draft)return;const ts=targets();const scope=ts.includes(viewPage)?viewPage:ts[0]||'global';
+    for(const [key,c] of colors){
+      const raw=ts.map(s=>draft[s].palette[key]), unique=new Set(raw), mixed=unique.size>1;
+      const eff=effectiveColor(scope,key); c.picker.value=eff; if(c.hex!==skipHex&&!invalidHex.has(key)){c.hex.value=mixed?'':raw[0]||'';c.hex.setAttribute('aria-invalid','false');invalidHex.delete(key);}
+      c.hex.placeholder=mixed?'Mixed':eff;c.info.textContent=!ts.length?'No page selected':mixed?`Mixed settings · swatch: ${eff}`:raw[0]?`Custom · ${eff}`:`${mode==='global'?'Original / automatic':'Inherited / automatic'} · ${eff}`;
+      c.reset.disabled=!invalidHex.has(key)&&ts.every(s=>!draft[s].palette[key]);
+    }
+    for(const [key,c] of typeControls){
+      const raw=ts.map(s=>draft[s].typography[key]), mixed=new Set(raw).size>1;
+      c.select.value=mixed?'mixed':raw[0]||'inherit';c.sample.style.fontFamily=fontFamily(effectiveFont(scope,key));
+      c.info.textContent=mixed?`Mixed fonts · sample: ${effectiveFont(scope,key)}`:raw[0]==='inherit'?`Inherited / original: ${effectiveFont(scope,key)}`:effectiveFont(scope,key);
+    }
+    const label=pages[viewPage][0];$('preview-note').textContent=`Previewing ${label}. ${mode==='global'?'Page overrides take priority.':selected.has(viewPage)?'This page is selected for editing.':'This page is not selected for editing.'}`;
+  }
+  function sendPreview(){if(draft&&frameReady)$('frame').contentWindow.postMessage({type:'shannon-design-preview',design:draft},location.origin);}
+  function edit(kind,key,value,skipHex=null){if(!draft||busy)return;for(const scope of targets())draft[scope][kind][key]=value;refreshControls(skipHex);sendPreview();updateStatus();}
+  let frameTimer;
+  function changeView(page){if(!Object.hasOwn(pages,page))return;viewPage=page; $('view-page').value=page;frameReady=false;$('frame').src=pages[page][1];refreshControls();clearTimeout(frameTimer);frameTimer=setTimeout(()=>{if(!frameReady)$('preview-note').textContent='The preview frame did not connect. Refresh content, check your Cloudflare session, and verify the preview is allowed in a same-origin frame.';},10000);}
+  function toggleMode(next){mode=next;if(mode==='pages'&&selected.size===0)selected.add(viewPage);showScope();if(mode==='pages'&&!selected.has(viewPage)&&selected.size)changeView([...selected][0]);}
+  function colorField(key,label){
+    const row=node('div',undefined,'color-row'), title=node('label',label,'color-title');title.htmlFor='hex-'+key;
+    const inputs=node('div',undefined,'color-inputs'),picker=node('input'),hex=node('input'),reset=node('button','Reset'),info=node('p','','field-status');
+    picker.type='color';picker.setAttribute('aria-label',label+' color picker');hex.type='text';hex.id='hex-'+key;hex.className='hex';hex.maxLength=7;hex.setAttribute('autocomplete','off');hex.setAttribute('spellcheck','false');hex.setAttribute('aria-describedby','info-'+key);info.id='info-'+key;reset.title='Clear this override';reset.setAttribute('aria-label','Reset '+label);
+    picker.addEventListener('input',()=>{invalidHex.delete(key);edit('palette',key,picker.value.toUpperCase());});
+    hex.addEventListener('input',()=>{const v=hex.value.trim();if(!v||validColor(v)){invalidHex.delete(key);hex.setAttribute('aria-invalid','false');edit('palette',key,v.toUpperCase(),hex);}else{invalidHex.add(key);hex.setAttribute('aria-invalid','true');updateStatus();}});
+    hex.addEventListener('blur',()=>{if(!invalidHex.has(key))refreshControls();});
+    reset.addEventListener('click',()=>{invalidHex.delete(key);edit('palette',key,'');});
+    inputs.append(picker,hex,reset);row.append(title,inputs,info);colors.set(key,{picker,hex,reset,info});return row;
+  }
+  for(const [index,[label,fields]] of groups.entries()) {const details=node('details',undefined,'group');details.open=index===0;details.append(node('summary',label));const content=node('div',undefined,'group-content');for(const [key,name] of fields)content.append(colorField(key,name));details.append(content);$('colors-panel').append(details);}
+  for(const [key,label] of [['heading_font','Heading font'],['body_font','Body font']]){
+    const row=node('div',undefined,'font-row'),title=node('label',label),select=node('select'),sample=node('div',key==='heading_font'?'Shannon Yardley':'The quick brown fox jumps over the lazy dog.','font-sample'),info=node('p','','field-status');
+    title.htmlFor='font-'+key;select.id=title.htmlFor;const mixed=node('option','Mixed fonts');mixed.value='mixed';mixed.disabled=true;select.append(mixed);const inherited=node('option','Inherit / original');inherited.value='inherit';select.append(inherited);for(const name of Object.keys(fonts)){const option=node('option',name);option.value=name;select.append(option);}
+    select.addEventListener('change',()=>edit('typography',key,select.value));row.append(title,select,sample,info);$('font-controls').append(row);typeControls.set(key,{select,sample,info});
+  }
+  let catalogLoaded=false;
+  function loadCatalog(){if(catalogLoaded)return;catalogLoaded=true;const link=node('link');link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?'+Object.keys(fonts).map(name=>'family='+encodeURIComponent(name).replace(/%20/g,'+')+':wght@400;600').join('&')+'&display=swap';document.head.append(link);}
+  for(const name of Object.keys(fonts)){const card=node('button',undefined,'font-card'),sample=node('strong','Aa Shannon'),label=node('span',name);sample.style.fontFamily=fontFamily(name);card.setAttribute('aria-label','Use '+name+' for selected font role');card.append(sample,label);card.addEventListener('click',()=>edit('typography',fontTarget,name));$('font-cards').append(card);}
+  $('font-target').addEventListener('change',e=>{fontTarget=e.target.value;});
+  for(const [key,[label]] of Object.entries(pages)){
+    const input=node('input');input.type='checkbox';input.value=key;input.checked=selected.has(key);const wrap=node('label');wrap.append(input,document.createTextNode(label));$('pages').append(wrap);
+    input.addEventListener('change',()=>{if(input.checked){selected.add(key);changeView(key);}else{selected.delete(key);if(!selected.has(viewPage)&&selected.size)changeView([...selected][0]);}showScope();});
+    const opt=node('option',label);opt.value=key;$('view-page').append(opt);
+  }
+  $('view-page').addEventListener('change',e=>changeView(e.target.value));
+  $('global-mode').onclick=()=>toggleMode('global');$('page-mode').onclick=()=>toggleMode('pages');$('all-pages').onclick=()=>{selected=new Set(Object.keys(pages));showScope();};$('clear-pages').onclick=()=>{selected.clear();showScope();};
+  $('colors-tab').onclick=()=>{$('colors-tab').setAttribute('aria-pressed','true');$('fonts-tab').setAttribute('aria-pressed','false');$('colors-panel').hidden=false;$('fonts-panel').hidden=true;};
+  $('fonts-tab').onclick=()=>{$('colors-tab').setAttribute('aria-pressed','false');$('fonts-tab').setAttribute('aria-pressed','true');$('colors-panel').hidden=true;$('fonts-panel').hidden=false;loadCatalog();};
+  $('desktop').onclick=()=>{$('frame').classList.remove('mobile');$('desktop').setAttribute('aria-pressed','true');$('mobile').setAttribute('aria-pressed','false');};$('mobile').onclick=()=>{$('frame').classList.add('mobile');$('desktop').setAttribute('aria-pressed','false');$('mobile').setAttribute('aria-pressed','true');};
+  $('reload-frame').onclick=()=>changeView(viewPage);
+  window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('frame').contentWindow&&e.data?.type==='shannon-design-ready'&&e.data.page===viewPage){frameReady=true;clearTimeout(frameTimer);refreshControls();sendPreview();}});
+  $('frame').addEventListener('load',()=>{if(frameReady)sendPreview();});
+  $('reset-scope').onclick=()=>{if(!draft||!targets().length||!confirm(mode==='global'?'Reset all global colors and fonts to their original defaults? Page overrides will remain.':'Remove all design overrides from the selected pages?'))return;for(const s of targets()){for(const k of colorKeys)draft[s].palette[k]='';for(const k of fontKeys)draft[s].typography[k]='inherit';}invalidHex.clear();refreshControls();sendPreview();updateStatus();};
+  $('discard').onclick=()=>{if(confirm('Discard all unsaved design changes?')){draft=clone(saved);invalidHex.clear();refreshControls();sendPreview();updateStatus();setStatus(apiReady?'Loaded last saved settings.':'Direct save unavailable. Using last loaded settings.');}};
+  $('copy').onclick=async()=>{const value=JSON.stringify(draft,null,2)+'\n';$('copy-value').value=value;$('copy-dialog').showModal();try{await navigator.clipboard.writeText(value);setStatus('Copied complete design settings. Paste into Pages CMS and save.');}catch{$('copy-value').select();setStatus('Select and copy the settings from the dialog.');}};
+  $('download').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)+'\n'],{type:'application/json'}));const a=node('a');a.href=url;a.download='design.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  async function request(method='GET',body){const r=await fetch(endpoint,{method,credentials:'same-origin',cache:'no-store',headers:method==='POST'?{'Content-Type':'application/json','X-Design-Editor':'1'}:{'Accept':'application/json'},...(body?{body:JSON.stringify(body)}:{})});let data;try{data=await r.json();}catch{throw new Error('The design service did not return JSON. Check Cloudflare sign-in and PHP configuration.');}if(!r.ok){const error=new Error(data.message||'Design service error');error.status=r.status;throw error;}return data;}
+  async function loadSaved(force=false){
+    if(force&&(isDirty()||invalidHex.size)&&!confirm('Reload saved settings and discard unsaved changes? Copy a backup first if needed.'))return;
+    busy=true;updateStatus();let newData, newRevision=null, ready=false, message;
+    try{const data=await request();newData=normalize(data.design);if(typeof data.revision!=='string'||!data.revision)throw new Error('No file revision returned.');newRevision=data.revision;ready=true;message=`Ready · saving to ${data.branch} only.`;}
+    catch(error){try{const r=await fetch('/content/design.json',{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw new Error('Could not load deployed design.');newData=normalize(await r.json());message=`Direct save unavailable: ${error.message} Loaded deployed settings for preview/copy.`;}catch(e){busy=false;apiReady=false;setStatus('Could not load settings: '+e.message);updateStatus();return;}}
+    draft=newData;saved=clone(draft);revision=newRevision;apiReady=ready;busy=false;invalidHex.clear();refreshControls();sendPreview();setStatus(message);updateStatus();
+  }
+  $('reload-saved').onclick=()=>loadSaved(true);
+  $('save').onclick=async()=>{if(!apiReady||busy||!isDirty()||invalidHex.size)return;busy=true;updateStatus();setStatus('Saving design to preview branch…');try{const result=await request('POST',{design:draft,revision,idempotency:crypto.randomUUID()});if(typeof result.revision!=='string'||!result.revision)throw new Error('Save result could not be verified.');revision=result.revision;saved=clone(draft);setStatus(`Saved to ${result.branch}. The preview website will update after deployment.`);}catch(error){apiReady=false;revision=null;setStatus(`Save not confirmed: ${error.message} Copy your settings before reloading saved design. Do not retry blindly.`);}finally{busy=false;updateStatus();}};
+  window.addEventListener('beforeunload',e=>{if(isDirty()||invalidHex.size||busy){e.preventDefault();e.returnValue='';}});
+  changeView('home');showScope();loadSaved();
+})();
