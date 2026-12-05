@@ -32,6 +32,31 @@
         }
       ],
       "links": []
+    },
+    {
+      "title": "Code One Social Post",
+      "description": "<p>Congrats to UConn SNA <a href=\"https://www.instagram.com/uconnsna/\">@uconnsna</a> and George Mason SNA <a href=\"https://www.instagram.com/officialgmusna/\">@officialgmusna</a> for two successful CPR fundraisers!🎉<br><br>Through our Campus CPR program, they raised funds to support organization activities, professional development, and community service initiatives for their members.<br><br>It is an honor to be a part of their journey and help student nurses reach their goals and build lifesaving skills❤️<br><br><a href=\"https://www.instagram.com/explore/tags/campuscpr/\">#CampusCPR</a> <a href=\"https://www.instagram.com/explore/tags/sna/\">#SNA</a> <a href=\"https://www.instagram.com/explore/tags/cpr/\">#CPR</a></p>",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/c1-fb-10-22-26.png",
+          "alt": "Screenshot of Facebook post that reads: Congrats to UConn SNA @uconnsna and George Mason SNA @officialgmusna for two successful CPR fundraisers!🎉  Through our Campus CPR program, they raised funds to support organization activities, professional development, and community service initiatives for their members.  It is an honor to be a part of their journey and help student nurses reach their goals and build lifesaving skills❤️  #CampusCPR #SNA #CPR",
+          "url": "https://www.facebook.com/share/p/19oSGcY1GH/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/c1-10-22-26-insta.png",
+          "alt": "Screenshot of Instagram post that reads: Congrats to UConn SNA @uconnsna and George Mason SNA @officialgmusna for two successful CPR fundraisers!🎉  Through our Campus CPR program, they raised funds to support organization activities, professional development, and community service initiatives for their members.  It is an honor to be a part of their journey and help student nurses reach their goals and build lifesaving skills❤️  #CampusCPR #SNA #CPR",
+          "url": "https://www.instagram.com/p/DezJt6tl3fw/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/c1-linkedin-10-22-26.png",
+          "alt": "Screenshot of LinkedIn post that reads: Congrats to UConn SNA @uconnsna and George Mason SNA @officialgmusna for two successful CPR fundraisers!🎉  Through our Campus CPR program, they raised funds to support organization activities, professional development, and community service initiatives for their members.  It is an honor to be a part of their journey and help student nurses reach their goals and build lifesaving skills❤️  #CampusCPR #SNA #CPR",
+          "url": "https://lnkd.in/p/gSdacni6"
+        }
+      ],
+      "links": []
     }
   ],
   "documents": [],
