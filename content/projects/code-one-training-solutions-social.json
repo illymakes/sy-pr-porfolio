@@ -8,39 +8,33 @@
   "description": "Building and growing violin cover videos across Instagram, TikTok, and YouTube. Content is made for trending topics and audience engagement. A top post reached 19,000 views on Instagram.",
   "gallery": [
     {
-      "image": "/assets/images/9-18-26-insta.png",
-      "title": "image test 1",
-      "description": "<p>this is the caption for image test 1</p>",
-      "alt": "this is the alt text",
-      "url": ""
-    },
-    {
-      "image": "/assets/images/10-2-26-insta.png",
-      "title": "image test 2",
-      "description": "this is the caption for image test 2",
-      "alt": "alt text 2"
-    },
-    {
-      "image": "/assets/images/9-25-26-insta.png",
-      "title": "image test 3",
-      "description": "this is the caption for image test 3",
-      "alt": "alt text 3"
+      "title": "",
+      "description": "<p>Yes, even here!<br><br>Cardiac emergencies don’t wait for the right time or place, including parks🌳<br><br>Take a moment to find the closest AED next time you’re enjoying the great outdoors❤️<br><br><a href=\"https://www.instagram.com/explore/tags/yesevenhere/\">#YesEvenHere</a> <a href=\"https://www.instagram.com/explore/tags/aedaccess/\">#AEDaccess</a> <a href=\"https://www.instagram.com/explore/tags/outdooraed/\">#OutdoorAED</a></p>",
+      "alt": "",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/10-22-26-insta-1.png",
+          "alt": "Screenshot of the Instagram post for AED Team showing an AED mounted outdoors along with the text: Yes, even here!  Cardiac emergencies don’t wait for the right time or place, including parks  Take a moment to find the closest AED next time you’re enjoying the great outdoors",
+          "url": "https://www.instagram.com/reel/DezJugigM43/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/linkedin-10-22-26.png",
+          "alt": "Screenshot of the LinkedIn post for AED Team showing an AED mounted outdoors along with the text: Yes, even here!  Cardiac emergencies don’t wait for the right time or place, including parks  Take a moment to find the closest AED next time you’re enjoying the great outdoors",
+          "url": "https://lnkd.in/p/gezKVh-X"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/fb-10-22-26.png",
+          "alt": "Screenshot of the Facebook post for AED Team showing an AED mounted outdoors along with the text: Yes, even here!  Cardiac emergencies don’t wait for the right time or place, including parks  Take a moment to find the closest AED next time you’re enjoying the great outdoors",
+          "url": "https://www.facebook.com/share/r/1FXra5U417/"
+        }
+      ],
+      "links": []
     }
   ],
   "documents": [],
-  "links": [
-    {
-      "label": "Instagram",
-      "url": "https://www.instagram.com/shannonstrings"
-    },
-    {
-      "label": "TikTok",
-      "url": "https://www.tiktok.com/@shannonstrings"
-    },
-    {
-      "label": "YouTube",
-      "url": "https://youtube.com/@shannonstrings"
-    }
-  ],
+  "links": [],
   "published": true
 }
