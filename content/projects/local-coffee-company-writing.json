@@ -1,0 +1,18 @@
+{
+  "title": "Freelance Blog Post",
+  "company": "content/companies/local-coffee-company.json",
+  "category": "content/categories/writing.json",
+  "date_range": "Mar. 2023",
+  "role": "Local Coffee Company",
+  "description": "A commissioned blog post for a local coffee company examining the physiological effects of coffee consumption, presented in a pros and cons format.",
+  "order": 60,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Blog Post",
+      "file": "/assets/downloads/Crema_Blog_Post.pdf"
+    }
+  ],
+  "links": []
+}

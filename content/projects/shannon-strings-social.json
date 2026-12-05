@@ -1,0 +1,26 @@
+{
+  "title": "ShannOnStrings",
+  "company": "content/companies/shannon-strings.json",
+  "category": "content/categories/social.json",
+  "date_range": "Apr. 2025 – Present",
+  "role": "Personal Brand · Instagram, TikTok & YouTube",
+  "description": "My personal brand as a violinist where I post covers on Instagram, TikTok, and YouTube. Content is made with trending topics in mind and edited in a way to keep the attention of the audience. A top post reached 19,000 views on Instagram.",
+  "order": 20,
+  "published": true,
+  "gallery": [],
+  "documents": [],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/shannonstrings"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@shannonstrings"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://youtube.com/@shannonstrings"
+    }
+  ]
+}

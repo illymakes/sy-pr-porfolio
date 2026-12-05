@@ -1,0 +1,18 @@
+{
+  "title": "PNW Pioneer Newspaper",
+  "company": "content/companies/pnw-pioneer-newspaper.json",
+  "category": "content/categories/photography.json",
+  "date_range": "Oct. 2020 – May 2021",
+  "role": "Head Photographer & Photo Editor · Purdue University Northwest",
+  "description": "My role began as a photographer capturing the school community. Over time, I became Head Photographer and Photo Editor, assigning events to students, covering various school activities, and using Adobe Lightroom to refine imagery.",
+  "order": 100,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Published Photography",
+      "file": "/assets/downloads/PNW_Pioneer_Published_Photography.pdf"
+    }
+  ],
+  "links": []
+}

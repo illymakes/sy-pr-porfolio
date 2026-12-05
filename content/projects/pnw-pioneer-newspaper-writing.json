@@ -1,0 +1,18 @@
+{
+  "title": "PNW Pioneer Newspaper",
+  "company": "content/companies/pnw-pioneer-newspaper.json",
+  "category": "content/categories/writing.json",
+  "date_range": "Feb. 2020 – June 2020",
+  "role": "Advanced Journalism · Purdue University Northwest",
+  "description": "Advanced Journalism involved story ideas, interviews, and publication in the PNW Pioneer Newspaper. Published beats are included below.",
+  "order": 110,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Published Beats",
+      "file": "/assets/downloads/PNW_Pioneer_Published_Beats.pdf"
+    }
+  ],
+  "links": []
+}

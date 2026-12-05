@@ -78,15 +78,15 @@ function onTurnstileExpired() { _turnstileReady = false; }
     // Block submission if Turnstile hasn't verified yet
     if (!_turnstileReady) {
       if (error) {
-        error.textContent = 'Please wait for the security check to complete.';
+        error.textContent = form.dataset.securityMessage || 'Please wait for the security check to complete.';
         error.classList.add('show');
       }
       return;
     }
 
-    btn.textContent = 'Sending…';
+    btn.textContent = form.dataset.sendingLabel || 'Sending…';
     btn.disabled = true;
-    if (error) { error.classList.remove('show'); error.textContent = 'Something went wrong — please try again or email me directly.'; }
+    if (error) { error.classList.remove('show'); error.textContent = form.dataset.errorMessage || 'Something went wrong — please try again or email me directly.'; }
 
     try {
       const res = await fetch(FORMSPREE_ENDPOINT, {
@@ -108,7 +108,11 @@ function onTurnstileExpired() { _turnstileReady = false; }
       console.error('Form error:', err);
       if (error) error.classList.add('show');
     } finally {
-      btn.innerHTML = 'Send Message <span class="arrow">→</span>';
+      btn.textContent = (form.dataset.submitLabel || 'Send Message') + ' ';
+      const arrow = document.createElement('span');
+      arrow.className = 'arrow';
+      arrow.textContent = '→';
+      btn.append(arrow);
       btn.disabled = false;
     }
   });

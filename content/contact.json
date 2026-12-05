@@ -1,0 +1,48 @@
+{
+  "heading": "Let's Connect",
+  "intro": "Open to new opportunities and collaborations. Whether you need strategic communications support or want to discuss a project, I'd be happy to connect.",
+  "section_label": "Get In Touch",
+  "section_heading": "Say Hello",
+  "description": "Based in Western New York, I work with clients across North America on strategic communications, media relations, and content development. Available for both project-based work and ongoing partnerships.",
+  "links": [
+    {
+      "icon": "✉️",
+      "label": "Email",
+      "display": "shan.la.yardley@gmail.com",
+      "url": "mailto:shan.la.yardley@gmail.com"
+    },
+    {
+      "icon": "💼",
+      "label": "LinkedIn",
+      "display": "linkedin.com/in/shannon-yardley",
+      "url": "https://www.linkedin.com/in/shannon-yardley/"
+    }
+  ],
+  "form": {
+    "firstName": {
+      "label": "First Name",
+      "placeholder": "Jane"
+    },
+    "lastName": {
+      "label": "Last Name",
+      "placeholder": "Doe"
+    },
+    "email": {
+      "label": "Email Address",
+      "placeholder": "jane@example.com"
+    },
+    "subject": {
+      "label": "Subject",
+      "placeholder": "What's this about?"
+    },
+    "message": {
+      "label": "Message",
+      "placeholder": "Tell me about your project or inquiry…"
+    },
+    "submit_label": "Send Message",
+    "sending_label": "Sending…",
+    "success_message": "✓ Thank you! Your message has been sent. I'll be in touch soon.",
+    "error_message": "Something went wrong — please try again or email me directly.",
+    "security_message": "Please wait for the security check to complete."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Northwest Indiana Community Action",
+  "company": "content/companies/northwest-indiana-community-action.json",
+  "category": "content/categories/social.json",
+  "date_range": "Sept. 2023 – Dec. 2023",
+  "role": "Communication / Marketing Internship",
+  "description": "I created a social media calendar for three posts per week and was approved by the Communication Manager with monthly deadlines. The portfolio includes drafted posts for future months and events.",
+  "order": 40,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Conference Draft Posts",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Conference_Draft_Posts.pdf"
+    },
+    {
+      "label": "Drafted Posts",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Drafted_Posts.pdf"
+    },
+    {
+      "label": "Social Media Overview",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Social_Media.pdf"
+    }
+  ],
+  "links": []
+}

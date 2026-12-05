@@ -1,0 +1,9 @@
+# Shared site routing. Never put preview passwords or tokens here.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Internal implementation and version-control files are not public routes.
+  RewriteRule ^(?:\.git(?:/|$)|\.github(?:/|$)|\.pages\.yml$|tools(?:/|$)|lib(?:/|$)) - [F,L,NC]
+  RewriteRule ^(?:index\.html)?$ render-page.php [L]
+  RewriteRule ^(?:about|skills|contact)\.html$ render-page.php [L]
+  RewriteRule ^portfolio/(?:index\.html)?$ render-page.php [L]
+</IfModule>

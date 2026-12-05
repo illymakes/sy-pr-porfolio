@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Skills — Shannon Yardley</title>
-  <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <meta name="description" content="Shannon Yardley's professional skills in PR, communications, writing, and digital media." />
 
   <!-- Canonical -->
@@ -24,8 +24,10 @@
   <meta name="twitter:image"       content="https://shannonyardley.com/assets/images/hero.jpg" />
 
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/site-cms.css" />
+  <link rel="stylesheet" href="css/design-cms.css" />
 </head>
-<body>
+<body data-cms-page="skills">
 
   <!-- NAVBAR -->
   <nav class="navbar" aria-label="Main navigation">
@@ -199,5 +201,7 @@
 
   <script src="js/main.js"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="js/design-cms.js" defer></script>
+  <script src="js/site-cms.js" defer></script>
 </body>
 </html>

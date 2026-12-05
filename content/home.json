@@ -1,0 +1,14 @@
+{
+  "hero_image": "/assets/images/typing-hero-1.webp",
+  "hero_alt": "Shannon Yardley professional photo",
+  "hero_foreground": {
+    "image": "/assets/images/hero-comp.webp",
+    "alt": "Professional photo of Shannon Yardley",
+    "position": "right",
+    "mobile_position": "above",
+    "size": "medium"
+  },
+  "intro": "<p>I’m Shannon Yardley and welcome to my portfolio! I thrive in fast-paced environments and embrace the opportunity to learn from new challenges. If you’re looking for someone who thinks outside the box, take a look and see what I can do for you!</p>",
+  "button_label": "Explore Portfolio",
+  "button_page": "portfolio"
+}

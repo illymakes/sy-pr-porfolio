@@ -1,0 +1,104 @@
+{
+  "heading": "Skills & Expertise",
+  "intro": "<p>A toolkit built through education, leadership, and real-world experience.</p>",
+  "section_label": "What I Bring",
+  "section_heading": "Core Competencies",
+  "skills": [
+    {
+      "icon": "✍️",
+      "title": "Writing & Editing",
+      "description": "Proficient in AP style, journalistic writing, social media copy, press releases, newsletters, and executive communications.",
+      "tags": [
+        "AP Style",
+        "Press Releases",
+        "Newsletters",
+        "Social Media Copy",
+        "Copyediting"
+      ]
+    },
+    {
+      "icon": "📢",
+      "title": "Public Relations",
+      "description": "Strategic PR planning, media outreach, and community relations.",
+      "tags": [
+        "Media Relations",
+        "Community Outreach",
+        "PR Consulting"
+      ]
+    },
+    {
+      "icon": "📱",
+      "title": "Social Media",
+      "description": "Content creation, scheduling, and strategy for organizational social media channels with a focus on brand consistency and engagement.",
+      "tags": [
+        "Content Creation",
+        "Content Calendars",
+        "Brand Voice",
+        "Engagement Strategy"
+      ]
+    },
+    {
+      "icon": "🎯",
+      "title": "Strategic Communications",
+      "description": "Developing internal and external communication strategies, conducting communication audits, and aligning messaging with organizational goals.",
+      "tags": [
+        "Comm Audits",
+        "Strategic Planning",
+        "Internal Comms",
+        "Brand Messaging"
+      ]
+    },
+    {
+      "icon": "🖥️",
+      "title": "Microsoft Office Suite",
+      "description": "Proficient in the full Microsoft suite to create presentations, reports, data tracking, and professional documentation that streamlines workflows.",
+      "tags": [
+        "PowerPoint",
+        "Word",
+        "Excel",
+        "Outlook"
+      ]
+    },
+    {
+      "icon": "🤝",
+      "title": "Leadership & Collaboration",
+      "description": "Demonstrated leadership as CEO of a student organization. Strong collaborator who values diverse perspectives and fosters unified team understanding.",
+      "tags": [
+        "Team Leadership",
+        "Project Management",
+        "Cross-functional Comms",
+        "Adaptability"
+      ]
+    },
+    {
+      "icon": "🎨",
+      "title": "Design & Visual Comms",
+      "description": "Creation of flyers, event materials, and donor journey email strategies that combine visual appeal with clear, actionable messaging.",
+      "tags": [
+        "Flyer Design",
+        "Email Design",
+        "Donor Journey Strategy"
+      ]
+    },
+    {
+      "icon": "📸",
+      "title": "Photography",
+      "description": "Capturing professional and editorial photography for use across digital and print communications.",
+      "tags": [
+        "Editorial Photography",
+        "Digital Media",
+        "Visual Storytelling"
+      ]
+    }
+  ],
+  "education_label": "Education",
+  "education_heading": "Academic Background",
+  "education": [
+    {
+      "icon": "🎓",
+      "school": "Purdue University Northwest",
+      "qualification": "Bachelor of Arts in Communication",
+      "details": "Concentration in Public Relations · Minor in Advertising"
+    }
+  ]
+}

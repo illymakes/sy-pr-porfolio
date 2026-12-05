@@ -1,0 +1,30 @@
+{
+  "title": "Problems in PR — Pride Connection",
+  "company": "content/companies/pride-connection.json",
+  "category": "content/categories/writing.json",
+  "date_range": "Jan. 2021 – May 2021",
+  "role": "Purdue University Northwest · CEO",
+  "description": "A Purdue University Northwest course where students ran a PR consulting firm, Pride Connection. I served as CEO, managing 18 consultants and coordinating a 500-page communication audit book for the client. Responsibilities included internal and external communication audits, client presentations, and grammatical editing of all deliverables.",
+  "order": 80,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Business Card, Brochure & Audit Book",
+      "file": "/assets/downloads/Pride_Connection_Business_cardbrochure_and_audit_book.pdf"
+    },
+    {
+      "label": "Duty as CEO",
+      "file": "/assets/downloads/Pride_Connection_Duty_as_CEO.pdf"
+    },
+    {
+      "label": "Final Client Presentation",
+      "file": "/assets/downloads/Pride_Connection_Final_Client_Presentation.pdf"
+    },
+    {
+      "label": "Surveys",
+      "file": "/assets/downloads/Pride_Connection_Surveys.pdf"
+    }
+  ],
+  "links": []
+}

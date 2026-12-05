@@ -1,0 +1,40 @@
+{
+  "order": 10,
+  "title": "Code One Training Solutions",
+  "company": "content/companies/code-one-training-solutions.json",
+  "category": "content/categories/social.json",
+  "date_range": "Jul. 2026 – Oct. 2026",
+  "role": "Marketing Copywriter · Instagram, Facebook, & LinkedIn",
+  "description": "Building and growing violin cover videos across Instagram, TikTok, and YouTube. Content is made for trending topics and audience engagement. A top post reached 19,000 views on Instagram.",
+  "gallery": [
+    {
+      "title": "",
+      "description": "<p>Yes, even here!<br><br>Cardiac emergencies don’t wait for the right time or place, including parks🌳<br><br>Take a moment to find the closest AED next time you’re enjoying the great outdoors❤️<br><br><a href=\"https://www.instagram.com/explore/tags/yesevenhere/\">#YesEvenHere</a> <a href=\"https://www.instagram.com/explore/tags/aedaccess/\">#AEDaccess</a> <a href=\"https://www.instagram.com/explore/tags/outdooraed/\">#OutdoorAED</a></p>",
+      "alt": "",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/10-22-26-insta-1.png",
+          "alt": "Screenshot of the Instagram post for AED Team showing an AED mounted outdoors along with the text: Yes, even here!  Cardiac emergencies don’t wait for the right time or place, including parks  Take a moment to find the closest AED next time you’re enjoying the great outdoors",
+          "url": "https://www.instagram.com/reel/DezJugigM43/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/linkedin-10-22-26.png",
+          "alt": "Screenshot of the LinkedIn post for AED Team showing an AED mounted outdoors along with the text: Yes, even here!  Cardiac emergencies don’t wait for the right time or place, including parks  Take a moment to find the closest AED next time you’re enjoying the great outdoors",
+          "url": "https://lnkd.in/p/gezKVh-X"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/fb-10-22-26.png",
+          "alt": "Screenshot of the Facebook post for AED Team showing an AED mounted outdoors along with the text: Yes, even here!  Cardiac emergencies don’t wait for the right time or place, including parks  Take a moment to find the closest AED next time you’re enjoying the great outdoors",
+          "url": "https://www.facebook.com/share/r/1FXra5U417/"
+        }
+      ],
+      "links": []
+    }
+  ],
+  "documents": [],
+  "links": [],
+  "published": true
+}

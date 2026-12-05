@@ -1,0 +1,17 @@
+{
+  "name": "Shannon Yardley",
+  "header_branding": {
+    "layout": "left",
+    "size": "medium"
+  },
+  "professional_title": "PR & Communications Professional",
+  "copyright_owner": "Shannon Yardley",
+  "copyright_notice": "All rights reserved.",
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "portfolio": "Portfolio",
+    "skills": "Skills",
+    "contact": "Contact"
+  }
+}

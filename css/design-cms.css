@@ -1,0 +1,57 @@
+/* Theme settings use the existing CSS system; empty settings retain original styling. */
+body { background: var(--cms-page-bg, #FFFFFF); }
+.navbar { background: var(--cms-nav-bg, rgba(255,255,255,.97)); }
+.nav-logo, .nav-links a, .nav-links a:hover, .nav-links a.active { color: var(--cms-nav-text, var(--navy)); }
+.nav-links a:not(:hover):not(.active) { color: var(--cms-nav-text, var(--gray-600)); }
+.nav-links a:hover, .nav-links a.active { background: var(--cms-nav-active-bg, var(--gray-100)); }
+.nav-toggle span { background: var(--cms-nav-text, var(--navy)); }
+@media(max-width:700px) { .nav-links { background: var(--cms-nav-bg, var(--white)); } }
+.hero { color: var(--cms-hero-text, #FFFFFF); }
+.page-header { background: var(--cms-header-bg, var(--navy)); color: var(--cms-header-text, #FFFFFF); }
+.section-title, .about-text .highlight, .skill-card h3, .portfolio-card-body h3, .project-item-header h3, .toggle-title, .contact-info h2, .project-gallery h3, .gallery-dialog-caption h2 { color: var(--cms-heading, var(--navy)); }
+.btn-dark, .btn-outline:hover, .download-btn:hover, .filter-btn.active, .project-item.open .toggle-chevron, .contact-link-item .icon-wrap { color: var(--cms-on-primary, #FFFFFF); }
+.btn-gold { color: var(--cms-on-accent, #FFFFFF); }
+.footer { background: var(--cms-footer-bg, var(--navy)); color: var(--cms-footer-text, rgba(255,255,255,.7)); }
+.footer-brand, .footer-links a:hover { color: var(--cms-footer-text, #FFFFFF); }
+.footer-links a { color: var(--cms-footer-text, rgba(255,255,255,.6)); }
+.footer-copy { border-top-color: color-mix(in srgb, var(--cms-footer-text, #FFFFFF), transparent 92%); }
+.project-toggle .toggle-meta { color: var(--gray-600); }
+/* Keep the environment indicator legible regardless of the selected website theme. */
+.preview-banner { background: #C9A96E; color: #272727; font-family: 'Inter', system-ui, sans-serif; }
+/* Block formatting, scoped so existing page layouts and normal labels are unchanged. */
+.cms-rich { overflow-wrap: anywhere; min-width: 0; }
+.cms-rich p { color: inherit; font: inherit; line-height: inherit; white-space: pre-line; margin: 0; }
+.cms-rich > :first-child { margin-top: 0; }
+.cms-rich > :last-child { margin-bottom: 0; }
+.cms-rich p + p, .cms-rich > :not(:first-child) { margin-top: .75em; }
+.cms-rich strong, .gallery-card figcaption .cms-rich strong { display: inline; color: inherit; font-size: inherit; font-weight: 700; }
+.cms-rich em { font-style: italic; }
+.cms-rich ul, .cms-rich ol { padding-inline-start: 1.5em; margin-block: .5em; }
+.cms-rich ul { list-style: disc; }
+.cms-rich ol { list-style: decimal; }
+.cms-rich li { margin-block: .25em; }
+.cms-rich li > p { margin: 0; }
+.cms-rich a[href] { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.cms-rich a[href]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.cms-rich h3, .cms-rich h4, .cms-rich h5, .cms-rich h6 { color: inherit; font-family: var(--font-serif); font-size: 1.15em; line-height: 1.4; margin: .8em 0 .35em; }
+.cms-rich blockquote { border-inline-start: 3px solid var(--gold); padding-inline-start: 1em; margin-block: .75em; font-style: italic; }
+.cms-rich code { font-family: ui-monospace, monospace; font-size: .9em; }
+.cms-rich pre { white-space: pre-wrap; padding: .75em; background: var(--off-white); color: var(--text); border-radius: 4px; }
+.cms-rich hr { border: 0; border-top: 1px solid var(--gray-200); margin-block: 1em; }
+.cms-rich table { display: block; overflow-x: auto; border-collapse: collapse; max-width: 100%; }
+.cms-rich th, .cms-rich td { padding: .35em .6em; border: 1px solid var(--gray-200); text-align: start; }
+/* Reproduce the typography of the paragraph containers replaced with rich blocks. */
+.page-header > .cms-rich, .page-header .container > .cms-rich { font-size: 1rem; opacity: .75; max-width: 560px; margin: 0 auto; }
+.about-text > .cms-rich { font-size: 1rem; line-height: 1.9; color: var(--gray-600); margin-bottom: 24px; }
+.about-text > .cms-rich.highlight { font-family: var(--font-serif); font-size: 1.2rem; color: var(--cms-heading, var(--navy)); line-height: 1.7; font-style: italic; }
+.skill-card > .cms-rich, .skill-card .cms-education-copy { font-size: .9rem; color: var(--gray-600); line-height: 1.7; }
+.contact-info > .cms-rich { font-size: .95rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 36px; }
+.project-body-inner > .cms-rich { font-size: .95rem; color: var(--gray-600); line-height: 1.85; margin-top: 20px; }
+.gallery-card figcaption .cms-rich { font-size: .82rem; color: var(--gray-600); margin-top: 6px; line-height: 1.6; }
+.gallery-dialog-caption > .cms-rich { font-size: .95rem; color: var(--gray-600); }
+.gallery-dialog-caption .cms-rich a { display: inline; margin-top: 0; }
+/* Existing highly specific paragraph styles must not add extra margins to nested rich text. */
+.page-header .cms-rich p, .about-text .cms-rich p, .skill-card .cms-rich p, .contact-info .cms-rich p, .project-body-inner .cms-rich p, .gallery-card figcaption .cms-rich p, .gallery-dialog-caption .cms-rich p { font: inherit; color: inherit; opacity: 1; max-width: none; margin: 0; }
+.cms-rich > p:not(:first-child) { margin-top: .75em !important; }
+@media(max-width:700px) { .nav-links { background: var(--cms-nav-bg, #FFFFFF); } }
+.project-body-inner > .cms-rich > p:not(:first-child) { margin-top: 20px !important; }

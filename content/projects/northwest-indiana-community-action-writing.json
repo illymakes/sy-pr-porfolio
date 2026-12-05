@@ -1,0 +1,34 @@
+{
+  "title": "Northwest Indiana Community Action",
+  "company": "content/companies/northwest-indiana-community-action.json",
+  "category": "content/categories/writing.json",
+  "date_range": "Sept. 2023 – Dec. 2023",
+  "role": "Communication / Marketing Internship",
+  "description": "As a Communication/Marketing Intern at Northwest Indiana Community Action, I designed and wrote PowerPoint presentations for the variety of programs offered. Created flyers, press releases, emails directed towards exhibitors/vendors, social media posts, internal newsletters, and designed a donor journey email strategy.",
+  "order": 30,
+  "published": true,
+  "gallery": [],
+  "documents": [
+    {
+      "label": "Donor Journey",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Donor_Journey.pdf"
+    },
+    {
+      "label": "Press Email",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Email.pdf"
+    },
+    {
+      "label": "Internal Newsletter",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Internal_Newsletter.pdf"
+    },
+    {
+      "label": "PowerPoints",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_PowerPoints.pdf"
+    },
+    {
+      "label": "Press Releases",
+      "file": "/assets/downloads/Northwest_Indiana_Community_Action_Press_Releases.pdf"
+    }
+  ],
+  "links": []
+}
