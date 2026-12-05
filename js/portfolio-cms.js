@@ -87,7 +87,11 @@
     const restoreVersionFocus = byId('gallery-dialog-versions').contains(document.activeElement);
     currentIndex = index;
     const item = currentGallery[index];
-    byId('gallery-dialog-title').textContent = text(item.title) || 'Portfolio image';
+    const title = text(item.title).trim();
+    const dialogTitle = byId('gallery-dialog-title');
+    dialogTitle.textContent = title || `Portfolio image ${index + 1}`;
+    // Keep an accessible dialog name without displaying an invented post title.
+    dialogTitle.classList.toggle('visually-hidden', !title);
     rich(byId('gallery-dialog-description'), text(item.description));
     byId('gallery-counter').textContent = `Item ${index + 1} of ${currentGallery.length}`;
     fillPostLinks(byId('gallery-dialog-links'), item);
@@ -190,7 +194,7 @@
   function setVersionImage(image, item) {
     const version = item.versions[item.active];
     if (image.getAttribute('src') !== version.src) image.src = version.src;
-    image.alt = version.alt || text(item.title) || 'Portfolio image';
+    image.alt = version.alt || text(item.title).trim() || 'Portfolio image';
   }
   function fillVersionDetails(container, item) {
     const version = item.versions[item.active];
@@ -229,17 +233,18 @@
       button.append(image);
       button.addEventListener('click', () => openGallery(items, index, button));
       const caption = el('figcaption');
-      caption.append(el('strong', '', text(item.title) || 'Portfolio image'));
+      const postTitle = text(item.title).trim();
+      if (postTitle) caption.append(el('strong', '', postTitle));
       if (item.description) caption.append(rich(el('div'), text(item.description)));
       const label = el('div', 'gallery-version-picker-label', 'View version');
       label.hidden = !item.hasVersions;
       const controls = el('div', 'gallery-versions');
       controls.setAttribute('role','group');
-      controls.setAttribute('aria-label', 'View version of ' + (text(item.title) || 'portfolio image'));
+      controls.setAttribute('aria-label', 'View version of ' + (postTitle || 'portfolio image'));
       const details = el('div', 'gallery-version-details');
       item.refreshCard = () => {
         setVersionImage(image, item);
-        const title = text(item.title) || `image ${index + 1}`;
+        const title = postTitle || `image ${index + 1}`;
         button.setAttribute('aria-label', `Enlarge ${title}${item.hasVersions ? ' — ' + item.versions[item.active].label : ''}`);
         syncVersionControls(controls, item);
         fillVersionDetails(details, item);
@@ -253,7 +258,8 @@
         if (item.hasVersions) caption.append(el('div', 'gallery-version-picker-label', 'Shared / related links'));
         caption.append(links);
       }
-      figure.append(button, caption);
+      figure.append(button);
+      if (postTitle || text(item.description).trim() || item.hasVersions || !links.hidden) figure.append(caption);
       grid.append(figure);
     });
     section.append(grid);

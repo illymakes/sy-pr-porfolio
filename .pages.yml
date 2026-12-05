@@ -500,7 +500,7 @@ content:
         list:
           collapsible:
             collapsed: true
-            summary: '{title}'
+            summary: 'Post {index}: {title}'
         description: Add one item per post or work sample. Upload an optional main image, or add platform versions below. Drag to reorder posts and their versions.
         fields:
           - name: image
@@ -510,9 +510,9 @@ content:
             options:
               media: images
           - name: title
-            label: Post / Work Sample Title
+            label: Post / Work Sample Title (optional)
             type: string
-            required: true
+            description: Leave blank if the post or work sample does not have a title. No title will be shown on the website.
           - name: description
             label: Shared Caption / Context
             type: rich-text
@@ -636,10 +636,6 @@ content:
                     - {name: substack, label: "Substack"}
                     - {name: github, label: "GitHub"}
                     - {name: website, label: "Website / Other"}
-          - name: url
-            label: Older Single Post URL (optional)
-            type: string
-            description: Existing links still work. For new links use the matching screenshot version or shared links above. Clear this field after moving its URL into the list.
       - name: documents
         label: PDF Work Samples
         type: object
