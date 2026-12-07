@@ -90,3 +90,10 @@ body.gallery-open { overflow: hidden; }
 }
 .gallery-card .gallery-read-more:hover { text-decoration-thickness: 2px; }
 .gallery-card .gallery-read-more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+
+/* Keep the lightbox's close control in view when reading long captions. */
+.gallery-dialog-top { position: sticky; top: 0; z-index: 2; background: var(--white, #FFFFFF); }
+.gallery-dialog { scroll-padding-top: 60px; }
+#gallery-dialog-description:focus-visible, .gallery-dialog-version-description:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px;
+}
