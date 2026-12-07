@@ -47,6 +47,48 @@ function renderSeo(string $html,string $page,array $seo,array $settings,bool $pr
     },$html,1)??$html;
     return preg_replace('/<html\b/i','<html data-seo-rendered="true"',$html,1)??$html;
 }
+/** Version local JS/CSS by file contents; preserve the original HTML and external URLs. */
+function versionSiteAssets(string $html,string $template): string {
+    $root=realpath(__DIR__);
+    if($root===false)return $html;
+    $hashes=[];
+    return preg_replace_callback('~<(script|link)\b[^>]*>~i',function($tag)use($root,$template,&$hashes){
+        $attribute=strtolower($tag[1])==='script'?'src':'href';
+        return preg_replace_callback('~(\s'. $attribute .'\s*=\s*)(["\'])(.*?)\2~is',function($attr)use($root,$template,&$hashes,$attribute){
+            $url=html_entity_decode($attr[3],ENT_QUOTES|ENT_HTML5,'UTF-8');
+            // Only version same-origin relative/root-relative assets. No network requests.
+            if($url===''||str_starts_with($url,'//')||preg_match('~^[a-z][a-z0-9+.-]*:|[\x00-\x20\\\\]~i',$url))return $attr[0];
+            $parts=parse_url($url);
+            if($parts===false||isset($parts['scheme'])||isset($parts['host'])||empty($parts['path']))return $attr[0];
+            $path=$parts['path'];
+            if(!preg_match('~^[a-zA-Z0-9_./-]+$~D',$path))return $attr[0];
+            $relative=str_starts_with($path,'/')?ltrim($path,'/'):(dirname($template)==='.'?'':dirname($template).'/').$path;
+            $normalized=[];
+            foreach(explode('/',$relative) as $part){
+                if($part===''||$part==='.')continue;
+                if($part==='..'){if(!$normalized)return $attr[0];array_pop($normalized);continue;}
+                $normalized[]=$part;
+            }
+            $relative=implode('/',$normalized);
+            $pattern=$attribute==='src'?'~^js/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.js$~iD':'~^css/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.css$~iD';
+            if(!preg_match($pattern,$relative))return $attr[0];
+            $file=realpath($root.'/'.$relative);
+            $directory=$root.DIRECTORY_SEPARATOR.($attribute==='src'?'js':'css').DIRECTORY_SEPARATOR;
+            if($file===false||!str_starts_with($file,$directory)||!is_file($file)||!is_readable($file))return $attr[0];
+            if(!isset($hashes[$file]))$hashes[$file]=hash_file('sha256',$file);
+            if($hashes[$file]===false)return $attr[0];
+            // Replace any previous v parameter; preserve other parameters and fragments.
+            $query=[];
+            foreach(explode('&',$parts['query']??'') as $param){
+                if($param===''||rawurldecode(explode('=',$param,2)[0])==='v')continue;
+                $query[]=$param;
+            }
+            $query[]='v='.substr($hashes[$file],0,16);
+            $versioned=$path.'?'.implode('&',$query).(isset($parts['fragment'])?'#'.$parts['fragment']:'');
+            return $attr[1].$attr[2].seoEscape($versioned).$attr[2];
+        },$tag[0],1)??$tag[0];
+    },$html)??$html;
+}
 function renderMain(): void {
     $path=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH);
     $routes=['/'=>['home','index.html'],'/index.html'=>['home','index.html'],'/about.html'=>['about','about.html'],'/skills.html'=>['skills','skills.html'],'/contact.html'=>['contact','contact.html'],'/portfolio/'=>['portfolio','portfolio/index.html'],'/portfolio/index.html'=>['portfolio','portfolio/index.html']];
@@ -56,6 +98,6 @@ function renderMain(): void {
     header('Content-Type: text/html; charset=utf-8');
     if($preview){header('X-Robots-Tag: noindex, nofollow');header('Cache-Control: private, no-store, max-age=0');}
     else header('Cache-Control: no-cache, max-age=0, must-revalidate');
-    echo renderSeo($html,$page,seoRead('seo'),seoRead('site-settings'),$preview);
+    echo versionSiteAssets(renderSeo($html,$page,seoRead('seo'),seoRead('site-settings'),$preview),$file);
 }
 if(!defined('SHANNON_SEO_LIBRARY'))renderMain();
