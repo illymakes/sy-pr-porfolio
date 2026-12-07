@@ -80,3 +80,13 @@ body.gallery-open { overflow: hidden; }
 
 .gallery-full-size-wrap { margin-top: 6px; text-align: right; }
 .gallery-full-size { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: .85rem; color: var(--cms-heading, var(--navy)); text-decoration: underline; text-underline-offset: .18em; gap: .3em; }
+
+/* Compact gallery excerpts. Use a real button for opening the existing dialog. */
+.gallery-card .gallery-read-more {
+  display: inline-flex; align-items: center; min-height: 28px;
+  margin-top: 4px; padding: 2px 0; border: 0; background: transparent;
+  color: var(--text, #272727); font: inherit; font-size: .82rem; font-weight: 600;
+  text-decoration: underline; text-underline-offset: .18em; cursor: pointer;
+}
+.gallery-card .gallery-read-more:hover { text-decoration-thickness: 2px; }
+.gallery-card .gallery-read-more:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }

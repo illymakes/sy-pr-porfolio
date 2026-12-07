@@ -12,7 +12,7 @@
   const dialogImage = byId('gallery-dialog-image');
   const previous = byId('gallery-prev');
   const next = byId('gallery-next');
-  let currentGallery = [], currentIndex = 0, opener = null, cards = [], activeCategory = '';
+  let currentGallery = [], currentIndex = 0, opener = null, openerFallback = null, cards = [], activeCategory = '';
 
   const text = value => typeof value === 'string' ? value : '';
   const array = value => Array.isArray(value) ? value.filter(v => v && typeof v === 'object') : [];
@@ -22,6 +22,39 @@
     if (value !== undefined) node.textContent = value;
     return node;
   };
+  // Only the gallery-card descriptions are shortened; the dialog uses the full rich text.
+  const GALLERY_EXCERPT_LIMIT = 140;
+  const excerptBlocks = new Set(['P','BR','DIV','H1','H2','H3','H4','H5','H6','UL','OL','LI','BLOCKQUOTE','PRE','HR','TABLE','THEAD','TBODY','TFOOT','TR','TH','TD']);
+  const graphemeSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, {granularity: 'grapheme'}) : null;
+  function plainDescription(node) {
+    function visit(child) {
+      if (child.nodeType === Node.TEXT_NODE) return child.nodeValue || '';
+      if (child.nodeType !== Node.ELEMENT_NODE) return '';
+      const value = Array.from(child.childNodes, visit).join('');
+      return excerptBlocks.has(child.tagName) ? ` ${value} ` : value;
+    }
+    return visit(node).replace(/\s+/gu, ' ').trim();
+  }
+  function cardDescription(value, onReadMore, accessibleLabel) {
+    // Extract visible text from the existing sanitized rich-text renderer, not raw HTML.
+    const node = rich(el('div', 'gallery-card-description'), text(value));
+    const plain = plainDescription(node);
+    if (!plain) return null;
+    const chars = graphemeSegmenter ? Array.from(graphemeSegmenter.segment(plain), part => part.segment) : Array.from(plain);
+    if (chars.length <= GALLERY_EXCERPT_LIMIT) return node;
+    const clipped = chars.slice(0, GALLERY_EXCERPT_LIMIT - 1).join('');
+    const boundary = clipped.lastIndexOf(' ');
+    // Prefer whole words, but still cap very long URLs, hashtags or unspaced text.
+    const excerpt = chars[GALLERY_EXCERPT_LIMIT - 1] !== ' ' && boundary > clipped.length * .7 ? clipped.slice(0, boundary) : clipped;
+    node.replaceChildren(el('p', 'gallery-excerpt', excerpt.trimEnd() + '…'));
+    const readMore = el('button', 'gallery-read-more', 'Read more');
+    readMore.type = 'button';
+    readMore.setAttribute('aria-label', `Read more: ${accessibleLabel}`);
+    readMore.setAttribute('aria-haspopup', 'dialog');
+    readMore.addEventListener('click', () => onReadMore(readMore));
+    node.append(readMore);
+    return node;
+  }
   const ref = value => text(value).replace(/^\/+/, '');
   const safeExternal = value => {
     try {
@@ -107,9 +140,10 @@
     next.disabled = index === currentGallery.length - 1;
     if (restoreVersionFocus) (controls.querySelector('[aria-pressed="true"]') || byId('gallery-close')).focus();
   }
-  function openGallery(items, index, button) {
+  function openGallery(items, index, button, fallback = button) {
     currentGallery = items;
     opener = button;
+    openerFallback = fallback;
     showGalleryImage(index);
     dialog.showModal();
     updateLinkContrast();
@@ -136,7 +170,8 @@
     document.body.classList.remove('gallery-open');
     dialogImage.removeAttribute('src');
     if (opener && opener.isConnected) opener.focus();
-    opener = null;
+    else if (openerFallback && openerFallback.isConnected) openerFallback.focus();
+    opener = openerFallback = null;
   });
   let touchStart = null;
   dialogImage.addEventListener('touchstart', event => { touchStart = event.changedTouches[0]?.clientX ?? null; }, { passive: true });
@@ -196,13 +231,18 @@
     if (image.getAttribute('src') !== version.src) image.src = version.src;
     image.alt = version.alt || text(item.title).trim() || 'Portfolio image';
   }
-  function fillVersionDetails(container, item) {
+  function fillVersionDetails(container, item, onReadMore = null, accessibleLabel = '') {
     const version = item.versions[item.active];
     container.replaceChildren();
     container.hidden = !item.hasVersions || version.isCover;
     if (container.hidden) return;
     container.append(el('strong', 'gallery-version-label', version.label));
-    if (version.description) container.append(rich(el('div'), version.description));
+    if (version.description) {
+      const description = onReadMore
+        ? cardDescription(version.description, onReadMore, `${accessibleLabel} — ${version.label}`)
+        : rich(el('div'), version.description);
+      if (description) container.append(description);
+    }
     if (version.url) {
       const links = el('div', 'portfolio-post-links');
       const button = externalButton({platform: version.platform, label: 'View original post — ' + version.label}, version.url);
@@ -235,7 +275,12 @@
       const caption = el('figcaption');
       const postTitle = text(item.title).trim();
       if (postTitle) caption.append(el('strong', '', postTitle));
-      if (item.description) caption.append(rich(el('div'), text(item.description)));
+      const accessibleTitle = postTitle || `portfolio image ${index + 1}`;
+      const readFullPost = control => openGallery(items, index, control, button);
+      if (item.description) {
+        const description = cardDescription(item.description, readFullPost, accessibleTitle);
+        if (description) caption.append(description);
+      }
       const label = el('div', 'gallery-version-picker-label', 'View version');
       label.hidden = !item.hasVersions;
       const controls = el('div', 'gallery-versions');
@@ -247,7 +292,7 @@
         const title = postTitle || `image ${index + 1}`;
         button.setAttribute('aria-label', `Enlarge ${title}${item.hasVersions ? ' — ' + item.versions[item.active].label : ''}`);
         syncVersionControls(controls, item);
-        fillVersionDetails(details, item);
+        fillVersionDetails(details, item, readFullPost, accessibleTitle);
       };
       buildVersionControls(controls, item, choice => {item.active = choice; item.refreshCard();});
       caption.append(label, controls, details);
