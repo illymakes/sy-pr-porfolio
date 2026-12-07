@@ -23,7 +23,7 @@
     return node;
   };
   // Only the gallery-card descriptions are shortened; the dialog uses the full rich text.
-  const GALLERY_EXCERPT_LIMIT = 140;
+  const GALLERY_EXCERPT_LIMIT = 120;
   const excerptBlocks = new Set(['P','BR','DIV','H1','H2','H3','H4','H5','H6','UL','OL','LI','BLOCKQUOTE','PRE','HR','TABLE','THEAD','TBODY','TFOOT','TR','TH','TD']);
   const graphemeSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, {granularity: 'grapheme'}) : null;
   function plainDescription(node) {
