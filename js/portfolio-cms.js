@@ -140,7 +140,57 @@
     next.disabled = index === currentGallery.length - 1;
     if (restoreVersionFocus) (controls.querySelector('[aria-pressed="true"]') || byId('gallery-close')).focus();
   }
-  function openGallery(items, index, button, fallback = button) {
+  // Only Read more requests a reading position; thumbnail opens stay at the image.
+  let pendingDescriptionAlignment = null;
+  const cancelDescriptionAlignment = () => { pendingDescriptionAlignment = null; };
+  function alignDescription(target) {
+    if (!dialog.open || !target.isConnected || target.hidden) return;
+    const header = dialog.querySelector('.gallery-dialog-top');
+    const bounds = dialog.getBoundingClientRect();
+    const inset = (parseFloat(getComputedStyle(dialog).paddingTop) || 0)
+      + (header?.getBoundingClientRect().height || 0) + 12;
+    const rect = target.getBoundingClientRect();
+    const visibleTop = bounds.top + dialog.clientTop + inset;
+    const visibleBottom = bounds.top + dialog.clientTop + dialog.clientHeight - 12;
+    if (rect.top < visibleTop || rect.bottom > visibleBottom) {
+      dialog.scrollTo({ top: dialog.scrollTop + rect.top - visibleTop, behavior: 'instant' });
+    }
+  }
+  function focusGalleryDescription(kind) {
+    const target = kind === 'version'
+      ? byId('gallery-dialog-version-details').querySelector('.gallery-dialog-version-description')
+      : byId('gallery-dialog-description');
+    if (!target || !target.textContent.trim() || !target.getClientRects().length) return false;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    alignDescription(target);
+    // A newly downloaded screenshot may change the layout above the description.
+    // Correct that once it settles, but never pull a visitor away after interaction.
+    const request = { target };
+    pendingDescriptionAlignment = request;
+    const imageSettled = typeof dialogImage.decode === 'function'
+      ? dialogImage.decode().catch(() => {})
+      : (dialogImage.complete ? Promise.resolve() : new Promise(resolve => {
+          const finish = () => {
+            dialogImage.removeEventListener('load', finish);
+            dialogImage.removeEventListener('error', finish);
+            resolve();
+          };
+          dialogImage.addEventListener('load', finish, { once: true });
+          dialogImage.addEventListener('error', finish, { once: true });
+        }));
+    imageSettled.then(() => requestAnimationFrame(() => {
+      if (pendingDescriptionAlignment !== request) return;
+      pendingDescriptionAlignment = null;
+      if (dialog.open && document.activeElement === target) alignDescription(target);
+    }));
+    return true;
+  }
+  for (const event of ['pointerdown', 'wheel', 'touchstart', 'keydown']) {
+    dialog.addEventListener(event, cancelDescriptionAlignment, { passive: true, capture: true });
+  }
+  function openGallery(items, index, button, fallback = button, readTarget = null) {
+    cancelDescriptionAlignment();
     currentGallery = items;
     opener = button;
     openerFallback = fallback;
@@ -148,7 +198,8 @@
     dialog.showModal();
     updateLinkContrast();
     document.body.classList.add('gallery-open');
-    byId('gallery-close').focus();
+    dialog.scrollTo({ top: 0, behavior: 'instant' });
+    if (!readTarget || !focusGalleryDescription(readTarget)) byId('gallery-close').focus({ preventScroll: true });
   }
   byId('gallery-close').addEventListener('click', () => dialog.close());
   previous.addEventListener('click', () => { showGalleryImage(currentIndex - 1); if (previous.disabled) next.disabled ? byId('gallery-close').focus() : next.focus(); });
@@ -167,6 +218,7 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    cancelDescriptionAlignment();
     document.body.classList.remove('gallery-open');
     dialogImage.removeAttribute('src');
     if (opener && opener.isConnected) opener.focus();
@@ -240,7 +292,7 @@
     if (version.description) {
       const description = onReadMore
         ? cardDescription(version.description, onReadMore, `${accessibleLabel} — ${version.label}`)
-        : rich(el('div'), version.description);
+        : rich(el('div', 'gallery-dialog-version-description'), version.description);
       if (description) container.append(description);
     }
     if (version.url) {
@@ -276,7 +328,8 @@
       const postTitle = text(item.title).trim();
       if (postTitle) caption.append(el('strong', '', postTitle));
       const accessibleTitle = postTitle || `portfolio image ${index + 1}`;
-      const readFullPost = control => openGallery(items, index, control, button);
+      const readFullPost = control => openGallery(items, index, control, button, 'shared');
+      const readFullVersion = control => openGallery(items, index, control, button, 'version');
       if (item.description) {
         const description = cardDescription(item.description, readFullPost, accessibleTitle);
         if (description) caption.append(description);
@@ -292,7 +345,7 @@
         const title = postTitle || `image ${index + 1}`;
         button.setAttribute('aria-label', `Enlarge ${title}${item.hasVersions ? ' — ' + item.versions[item.active].label : ''}`);
         syncVersionControls(controls, item);
-        fillVersionDetails(details, item, readFullPost, accessibleTitle);
+        fillVersionDetails(details, item, readFullVersion, accessibleTitle);
       };
       buildVersionControls(controls, item, choice => {item.active = choice; item.refreshCard();});
       caption.append(label, controls, details);
