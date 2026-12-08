@@ -57,6 +57,31 @@
         }
       ],
       "links": []
+    },
+    {
+      "title": "AED Team Social Post",
+      "description": "<p>This World Restart a Heart Day, help us empower people across the globe by sharing the importance of bystander CPR and AED use.<br><br>Bystanders who have the confidence and awareness to act, can double or even triple a person's chance of survival!❤️<br><br><a href=\"https://www.instagram.com/explore/tags/worldrestartaheart/\">#WorldRestartAHeart</a> <a href=\"https://www.instagram.com/explore/tags/aed/\">#AED</a> <a href=\"https://www.instagram.com/explore/tags/cpr/\">#CPR</a></p>",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/10-16-26-insta.png",
+          "alt": "Screenshot of Instagram video post for AED Team of someone talking along with the text: This World Restart a Heart Day, help us empower people across the globe by sharing the importance of bystander CPR and AED use.  Bystanders who have the confidence and awareness to act, can double or even triple a person's chance of survival!❤️  #WorldRestartAHeart #AED #CPR",
+          "url": "https://www.instagram.com/reel/DejtEzHFBL2/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/linkedin-10-16-26.png",
+          "alt": "Screenshot of LinkedIn video post for AED Team of someone talking holding an AED along with the text: This World Restart a Heart Day, help us empower people across the globe by sharing the importance of bystander CPR and AED use.  Bystanders who have the confidence and awareness to act, can double or even triple a person's chance of survival!❤️  #WorldRestartAHeart #AED #CPR",
+          "url": "https://lnkd.in/p/grA95fcG"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/fb-10-16-26.png",
+          "alt": "Screenshot of a Facebook video post for AED Team of someone talking along with the text: This World Restart a Heart Day, help us empower people across the globe by sharing the importance of bystander CPR and AED use.  Bystanders who have the confidence and awareness to act, can double or even triple a person's chance of survival!❤️  #WorldRestartAHeart #AED #CPR",
+          "url": "https://www.facebook.com/share/r/1FHDpUo4A6/"
+        }
+      ],
+      "links": []
     }
   ],
   "documents": [],
