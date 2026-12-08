@@ -132,6 +132,25 @@
         }
       ],
       "links": []
+    },
+    {
+      "title": "Code One Social Post",
+      "description": "<p>Last week, Clemson's chapter of Alpha Phi Omega hosted Merit Badge University to help over 300 Scouts from across the region earn merit badges and build real-world skills. We were honored to provide the CPR training manikins that gave many of these kids a chance to practice compressions and learn what to do if someone collapses.</p><p>The fact is CPR isn't just for adults. Kids who learn life-saving skills carry that confidence into their families, classrooms, and communities, and they're ready to step in if someone nearby needs help. Great work, Scouts, and thank you, APO!</p><p>#CPR #CPRtraining #AED</p>",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/c1-10-8-26-insta.png",
+          "alt": "Screenshot of an Instagram post with scouts learning CPR along with the text: Last week, Clemson's chapter of Alpha Phi Omega hosted Merit Badge University to help over 300 Scouts from across the region earn merit badges and build real-world skills. We were honored to provide the CPR training manikins that gave many of these kids a chance to practice compressions and learn what to do if someone collapses.  The fact is CPR isn't just for adults. Kids who learn life-saving skills carry that confidence into their families, classrooms, and communities, and they're ready to step in if someone nearby needs help. Great work, Scouts, and thank you, APO!  #CPR #CPRtraining #AED",
+          "url": "https://www.instagram.com/p/DePGzSjjIkt/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/c1-fb-10-8-26.png",
+          "alt": "Screenshot of a Facebook post with scouts learning CPR along with the text: Last week, Clemson's chapter of Alpha Phi Omega hosted Merit Badge University to help over 300 Scouts from across the region earn merit badges and build real-world skills. We were honored to provide the CPR training manikins that gave many of these kids a chance to practice compressions and learn what to do if someone collapses.  The fact is CPR isn't just for adults. Kids who learn life-saving skills carry that confidence into their families, classrooms, and communities, and they're ready to step in if someone nearby needs help. Great work, Scouts, and thank you, APO!  #CPR #CPRtraining #AED",
+          "url": "https://www.facebook.com/share/p/1HVWQyc87g/"
+        }
+      ],
+      "links": []
     }
   ],
   "documents": [],
