@@ -107,6 +107,31 @@
         }
       ],
       "links": []
+    },
+    {
+      "title": "AED Team Social Post",
+      "description": "<p>Save the date!📆<br><br>Over the next couple months we will be exhibiting at parks and rec conferences all across the East Coast speaking with more people about AED access in their community spaces.<br><br>If you’re attending one of these events, feel free to stop by our booth and say hi! ♥️<br><br><a href=\"https://www.instagram.com/explore/tags/aed/\">#AED</a> <a href=\"https://www.instagram.com/explore/tags/aedaccess/\">#AEDaccess</a> <a href=\"https://www.instagram.com/explore/tags/conference/\">#Conference</a></p>",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/10-8-26-insta.png",
+          "alt": "Screenshot of an Instagram post of a list of dates for upcoming events with an AED mascot image along with the text: Save the date!📆  Over the next couple months we will be exhibiting at parks and rec conferences all across the East Coast speaking with more people about AED access in their community spaces.  If you’re attending one of these events, feel free to stop by our booth and say hi! ♥️  #AED #AEDaccess #Conference",
+          "url": "https://www.instagram.com/p/DePGil9jKDI/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/linkedin-10-8-26.png",
+          "alt": "Screenshot of a LinkedIn post of a list of dates for upcoming events with an AED mascot image along with the text: Save the date!📆  Over the next couple months we will be exhibiting at parks and rec conferences all across the East Coast speaking with more people about AED access in their community spaces.  If you’re attending one of these events, feel free to stop by our booth and say hi! ♥️  #AED #AEDaccess #Conference",
+          "url": "https://lnkd.in/p/ge5NxiX8"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/fb-10-8-26.png",
+          "alt": "Screenshot of a Facebook post of a list of dates for upcoming events with an AED mascot image along with the text: Save the date!📆  Over the next couple months we will be exhibiting at parks and rec conferences all across the East Coast speaking with more people about AED access in their community spaces.  If you’re attending one of these events, feel free to stop by our booth and say hi! ♥️  #AED #AEDaccess #Conference",
+          "url": "https://www.facebook.com/share/p/1CHNVt3Jt7/"
+        }
+      ],
+      "links": []
     }
   ],
   "documents": [],
