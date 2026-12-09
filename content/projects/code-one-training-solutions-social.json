@@ -151,6 +151,31 @@
         }
       ],
       "links": []
+    },
+    {
+      "title": "AED Team Social Post",
+      "description": "<p>Thank you National Recreation and Park Association <a href=\"https://www.instagram.com/nrpa/\">@nrpa</a> for an incredible conference in Philadelphia!❤️<br><br>We loved connecting with so many people who share our passion for outdoor accessible AEDs. 🏕️ Even our mascot got in on the fun spreading AED awareness!<br><br><a href=\"https://www.instagram.com/explore/tags/nrpaconference2026/\">#NRPAConference2026</a> <a href=\"https://www.instagram.com/explore/tags/aed/\">#AED</a> <a href=\"https://www.instagram.com/explore/tags/aedaccess/\">#AEDaccess</a></p>",
+      "versions": [
+        {
+          "platform": "auto",
+          "image": "/assets/images/10-2-26-insta-1.png",
+          "alt": "Screenshot of an Instagram post with a mascot at an event with vendors along with the text: Thank you National Recreation and Park Association @nrpa for an incredible conference in Philadelphia!❤️  We loved connecting with so many people who share our passion for outdoor accessible AEDs. 🏕️ Even our mascot got in on the fun spreading AED awareness!  #NRPAConference2026 #AED #AEDaccess ",
+          "url": "https://www.instagram.com/p/Dd_qFPCjOhn/"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/linkedin-10-2-26.png",
+          "alt": "Screenshot of a LinkedIn post with a mascot at an event with vendors and three team members at their booth along with the text: Thank you National Recreation and Park Association @nrpa for an incredible conference in Philadelphia!❤️  We loved connecting with so many people who share our passion for outdoor accessible AEDs. 🏕️ Even our mascot got in on the fun spreading AED awareness!  #NRPAConference2026 #AED #AEDaccess",
+          "url": "https://lnkd.in/p/g4rucQ6b"
+        },
+        {
+          "platform": "auto",
+          "image": "/assets/images/fb-10-2-26.png",
+          "alt": "Screenshot of a Facebook post with a mascot at an event with vendors and three team members at their booth along with the text: Thank you National Recreation and Park Association @nrpa for an incredible conference in Philadelphia!❤️  We loved connecting with so many people who share our passion for outdoor accessible AEDs. 🏕️ Even our mascot got in on the fun spreading AED awareness!  #NRPAConference2026 #AED #AEDaccess",
+          "url": "https://www.facebook.com/share/p/1FY96dronP/"
+        }
+      ],
+      "links": []
     }
   ],
   "documents": [],
