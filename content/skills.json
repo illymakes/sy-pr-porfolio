@@ -6,6 +6,7 @@
   "skills": [
     {
       "icon": "✍️",
+      "icon_tone": "auto",
       "title": "Writing & Editing",
       "description": "Proficient in AP style, journalistic writing, social media copy, press releases, newsletters, and executive communications.",
       "tags": [
@@ -18,6 +19,7 @@
     },
     {
       "icon": "📢",
+      "icon_tone": "auto",
       "title": "Public Relations",
       "description": "Strategic PR planning, media outreach, and community relations.",
       "tags": [
@@ -28,8 +30,9 @@
     },
     {
       "icon": "📱",
+      "icon_tone": "auto",
       "title": "Social Media",
-      "description": "Content creation, scheduling, and strategy for organizational social media channels with a focus on brand consistency and engagement.",
+      "description": "<p>Content creation, scheduling, and strategy for organizational social media channels with brand consistency and engagement.</p>",
       "tags": [
         "Content Creation",
         "Content Calendars",
@@ -39,6 +42,7 @@
     },
     {
       "icon": "🎯",
+      "icon_tone": "auto",
       "title": "Strategic Communications",
       "description": "Developing internal and external communication strategies, conducting communication audits, and aligning messaging with organizational goals.",
       "tags": [
@@ -50,6 +54,7 @@
     },
     {
       "icon": "🖥️",
+      "icon_tone": "auto",
       "title": "Microsoft Office Suite",
       "description": "Proficient in the full Microsoft suite to create presentations, reports, data tracking, and professional documentation that streamlines workflows.",
       "tags": [
@@ -61,6 +66,7 @@
     },
     {
       "icon": "🤝",
+      "icon_tone": "auto",
       "title": "Leadership & Collaboration",
       "description": "Demonstrated leadership as CEO of a student organization. Strong collaborator who values diverse perspectives and fosters unified team understanding.",
       "tags": [
@@ -72,6 +78,7 @@
     },
     {
       "icon": "🎨",
+      "icon_tone": "auto",
       "title": "Design & Visual Comms",
       "description": "Creation of flyers, event materials, and donor journey email strategies that combine visual appeal with clear, actionable messaging.",
       "tags": [
@@ -82,6 +89,7 @@
     },
     {
       "icon": "📸",
+      "icon_tone": "auto",
       "title": "Photography",
       "description": "Capturing professional and editorial photography for use across digital and print communications.",
       "tags": [
@@ -96,6 +104,7 @@
   "education": [
     {
       "icon": "🎓",
+      "icon_tone": "auto",
       "school": "Purdue University Northwest",
       "qualification": "Bachelor of Arts in Communication",
       "details": "Concentration in Public Relations · Minor in Advertising"
