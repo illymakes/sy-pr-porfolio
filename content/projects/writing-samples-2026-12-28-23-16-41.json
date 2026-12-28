@@ -1,0 +1,15 @@
+{
+  "title": "Writing Samples",
+  "company": "content/companies/code-one-training-solutions.json",
+  "category": "content/categories/writing.json",
+  "date_range": "July 2026 - Oct. 2026",
+  "description": "<p>The following titles are links to articles that I have written and rewrote to be SEO friendly. It is a mix of explaining legislations, educational, and storytelling.</p>",
+  "links": [
+    {
+      "label": "CPR Certification for Coaches",
+      "url": "https://code1web.com/learning-center/cpr-certification-for-coaches/",
+      "platform": "auto"
+    }
+  ],
+  "published": true
+}
