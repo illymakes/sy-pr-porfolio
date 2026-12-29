@@ -8,23 +8,43 @@
   "documents": [],
   "links": [
     {
-      "label": "California AED Access Law (SEO and long-form content writing)",
+      "label": "California AED Access Law (SEO & Long-Form Content Copy)",
       "url": "https://resources.aedteam.com/california-aed-legislation/",
       "platform": "auto"
     },
     {
-      "label": "Ohio AED Access Laws (SEO and long-form content writing)",
+      "label": "Ohio AED Access Laws (SEO & Long-Form Content Copy)",
       "url": "https://resources.aedteam.com/ohio-aed-legislation/",
       "platform": "auto"
     },
     {
-      "label": "AED Maintenance Before and After a Cardiac Emergency (SEO and long-form content writing)",
+      "label": "AED Maintenance Before and After a Cardiac Emergency (SEO & Long-Form Content Copy)",
       "url": "https://resources.aedteam.com/aed-maintenance/",
       "platform": "auto"
     },
     {
-      "label": "CPR Certification for Coaches",
+      "label": "How to Perform CPR on a Pregnant Person (Technical Copy)",
+      "url": "https://code1web.com/learning-center/how-do-i-perform-cpr-on-a-pregnant-person/",
+      "platform": "auto"
+    },
+    {
+      "label": "How to Interpret ECG Rhythm: A 5-Step Process (Technical Copy)",
+      "url": "https://code1web.com/learning-center/5-step-process-to-rhythm-interpretation/",
+      "platform": "auto"
+    },
+    {
+      "label": "How to Claim Your AHA eCard (Technical Copy)",
+      "url": "https://code1web.com/learning-center/how-do-i-claim-my-aha-ecard/",
+      "platform": "auto"
+    },
+    {
+      "label": "CPR Certification for Coaches (Marketing and Product Copy)",
       "url": "https://code1web.com/learning-center/cpr-certification-for-coaches/",
+      "platform": "auto"
+    },
+    {
+      "label": "AED Accessories: What to Store With Your AED (Marketing and Product Copy)",
+      "url": "https://resources.aedteam.com/what-to-store-with-your-aed/",
       "platform": "auto"
     }
   ],
