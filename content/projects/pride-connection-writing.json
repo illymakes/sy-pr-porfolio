@@ -8,23 +8,24 @@
   "order": 80,
   "published": true,
   "gallery": [],
-  "documents": [
+  "writing_samples": [
     {
-      "label": "Business Card, Brochure & Audit Book",
+      "title": "Business Card, Brochure & Audit Book",
       "file": "/assets/downloads/Pride_Connection_Business_cardbrochure_and_audit_book.pdf"
     },
     {
-      "label": "Duty as CEO",
+      "title": "Duty as CEO",
       "file": "/assets/downloads/Pride_Connection_Duty_as_CEO.pdf"
     },
     {
-      "label": "Final Client Presentation",
+      "title": "Final Client Presentation",
       "file": "/assets/downloads/Pride_Connection_Final_Client_Presentation.pdf"
     },
     {
-      "label": "Surveys",
+      "title": "Surveys",
       "file": "/assets/downloads/Pride_Connection_Surveys.pdf"
     }
   ],
+  "documents": [],
   "links": []
 }

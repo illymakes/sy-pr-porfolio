@@ -8,11 +8,12 @@
   "order": 110,
   "published": true,
   "gallery": [],
-  "documents": [
+  "writing_samples": [
     {
-      "label": "Published Beats",
+      "title": "Published Beats",
       "file": "/assets/downloads/PNW_Pioneer_Published_Beats.pdf"
     }
   ],
+  "documents": [],
   "links": []
 }
