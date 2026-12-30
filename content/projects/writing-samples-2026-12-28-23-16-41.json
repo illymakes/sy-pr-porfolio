@@ -3,50 +3,51 @@
   "company": "content/companies/code-one-training-solutions.json",
   "category": "content/categories/writing.json",
   "date_range": "July 2026 - Oct. 2026",
-  "description": "<p>The following titles are links to articles that I wrote for Code One Training Solutions and AED Team. They showcase my experience in SEO driven long-form content, technical writing, and marketing copywriting.</p>",
+  "description": "<p>I wrote these articles for Code One Training Solutions and AED Team. They showcase my experience in SEO-driven long-form content, technical writing, and marketing copywriting.</p>",
   "gallery": [],
-  "documents": [],
-  "links": [
+  "writing_samples": [
     {
-      "label": "California AED Access Law (SEO & Long-Form Content Copy)",
-      "url": "https://resources.aedteam.com/california-aed-legislation/",
-      "platform": "auto"
+      "title": "California AED Access Law",
+      "category": "SEO & Long-Form Content Copy",
+      "url": "https://resources.aedteam.com/california-aed-legislation/"
     },
     {
-      "label": "Ohio AED Access Laws (SEO & Long-Form Content Copy)",
-      "url": "https://resources.aedteam.com/ohio-aed-legislation/",
-      "platform": "auto"
+      "title": "Ohio AED Access Laws",
+      "category": "SEO & Long-Form Content Copy",
+      "url": "https://resources.aedteam.com/ohio-aed-legislation/"
     },
     {
-      "label": "AED Maintenance Before and After a Cardiac Emergency (SEO & Long-Form Content Copy)",
-      "url": "https://resources.aedteam.com/aed-maintenance/",
-      "platform": "auto"
+      "title": "AED Maintenance Before and After a Cardiac Emergency",
+      "category": "SEO & Long-Form Content Copy",
+      "url": "https://resources.aedteam.com/aed-maintenance/"
     },
     {
-      "label": "How to Perform CPR on a Pregnant Person (Technical Copy)",
-      "url": "https://code1web.com/learning-center/how-do-i-perform-cpr-on-a-pregnant-person/",
-      "platform": "auto"
+      "title": "How to Perform CPR on a Pregnant Person",
+      "category": "Technical Copy",
+      "url": "https://code1web.com/learning-center/how-do-i-perform-cpr-on-a-pregnant-person/"
     },
     {
-      "label": "How to Interpret ECG Rhythm: A 5-Step Process (Technical Copy)",
-      "url": "https://code1web.com/learning-center/5-step-process-to-rhythm-interpretation/",
-      "platform": "auto"
+      "title": "How to Interpret ECG Rhythm: A 5-Step Process",
+      "category": "Technical Copy",
+      "url": "https://code1web.com/learning-center/5-step-process-to-rhythm-interpretation/"
     },
     {
-      "label": "How to Claim Your AHA eCard (Technical Copy)",
-      "url": "https://code1web.com/learning-center/how-do-i-claim-my-aha-ecard/",
-      "platform": "auto"
+      "title": "How to Claim Your AHA eCard",
+      "category": "Technical Copy",
+      "url": "https://code1web.com/learning-center/how-do-i-claim-my-aha-ecard/"
     },
     {
-      "label": "CPR Certification for Coaches (Marketing & Product Copy)",
-      "url": "https://code1web.com/learning-center/cpr-certification-for-coaches/",
-      "platform": "auto"
+      "title": "CPR Certification for Coaches",
+      "category": "Marketing & Product Copy",
+      "url": "https://code1web.com/learning-center/cpr-certification-for-coaches/"
     },
     {
-      "label": "AED Accessories: What to Store With Your AED (Marketing & Product Copy)",
-      "url": "https://resources.aedteam.com/what-to-store-with-your-aed/",
-      "platform": "auto"
+      "title": "AED Accessories: What to Store With Your AED",
+      "category": "Marketing & Product Copy",
+      "url": "https://resources.aedteam.com/what-to-store-with-your-aed/"
     }
   ],
+  "documents": [],
+  "links": [],
   "published": true
 }

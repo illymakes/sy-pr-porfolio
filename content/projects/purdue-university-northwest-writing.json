@@ -8,27 +8,28 @@
   "order": 70,
   "published": true,
   "gallery": [],
-  "documents": [
+  "writing_samples": [
     {
-      "label": "Communications Plan",
+      "title": "Communications Plan",
       "file": "/assets/downloads/Advanced_PR_Communication_Plan.pdf"
     },
     {
-      "label": "Crisis Plan",
+      "title": "Crisis Plan",
       "file": "/assets/downloads/Advanced_PR_Crisis_Plan.pdf"
     },
     {
-      "label": "Media Report",
+      "title": "Media Report",
       "file": "/assets/downloads/Advanced_PR_Media_Report.pdf"
     },
     {
-      "label": "Publics List",
+      "title": "Publics List",
       "file": "/assets/downloads/Advanced_PR_Publics_List.pdf"
     },
     {
-      "label": "Published Press Releases",
+      "title": "Published Press Releases",
       "file": "/assets/downloads/Advanced_PR_Published_Press_Releases.pdf"
     }
   ],
+  "documents": [],
   "links": []
 }

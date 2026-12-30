@@ -8,27 +8,28 @@
   "order": 30,
   "published": true,
   "gallery": [],
-  "documents": [
+  "writing_samples": [
     {
-      "label": "Donor Journey",
+      "title": "Donor Journey",
       "file": "/assets/downloads/Northwest_Indiana_Community_Action_Donor_Journey.pdf"
     },
     {
-      "label": "Press Email",
+      "title": "Press Email",
       "file": "/assets/downloads/Northwest_Indiana_Community_Action_Email.pdf"
     },
     {
-      "label": "Internal Newsletter",
+      "title": "Internal Newsletter",
       "file": "/assets/downloads/Northwest_Indiana_Community_Action_Internal_Newsletter.pdf"
     },
     {
-      "label": "PowerPoints",
+      "title": "PowerPoints",
       "file": "/assets/downloads/Northwest_Indiana_Community_Action_PowerPoints.pdf"
     },
     {
-      "label": "Press Releases",
+      "title": "Press Releases",
       "file": "/assets/downloads/Northwest_Indiana_Community_Action_Press_Releases.pdf"
     }
   ],
+  "documents": [],
   "links": []
 }
