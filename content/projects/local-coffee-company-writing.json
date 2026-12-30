@@ -8,11 +8,12 @@
   "order": 60,
   "published": true,
   "gallery": [],
-  "documents": [
+  "writing_samples": [
     {
-      "label": "Blog Post",
+      "title": "Blog Post",
       "file": "/assets/downloads/Crema_Blog_Post.pdf"
     }
   ],
+  "documents": [],
   "links": []
 }

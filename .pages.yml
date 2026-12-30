@@ -636,8 +636,44 @@ content:
                     - {name: substack, label: "Substack"}
                     - {name: github, label: "GitHub"}
                     - {name: website, label: "Website / Other"}
+      - name: writing_samples
+        label: Writing Samples
+        type: object
+        description: Add one entry per piece. Include a live article URL, a PDF, or both in the same entry. Drag entries to reorder them.
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Sample Title
+            type: string
+            required: true
+          - name: category
+            label: Writing Category (optional)
+            type: string
+            description: For example, Technical Copy or Press Release.
+          - name: summary
+            label: Summary (optional)
+            type: text
+            description: Longer summaries show a preview of up to 120 characters. Visitors can expand each one on the portfolio page.
+          - name: url
+            label: Live Article URL (optional)
+            type: string
+            description: Clear this URL if the article goes offline. The PDF will still be available.
+            pattern:
+              regex: '^https?://[^\s]+$'
+              message: Enter a full https:// or http:// URL.
+          - name: file
+            label: PDF Download (optional)
+            type: file
+            description: Upload a PDF or choose an existing document. It can be downloaded even if the original link stops working.
+            options:
+              media: documents
+              extensions: [pdf]
       - name: documents
-        label: PDF Work Samples
+        label: Other Project PDFs
+        description: Use for separate project files. Attach a writing sample PDF in Writing Samples above.
         type: object
         list:
           collapsible:
@@ -656,7 +692,8 @@ content:
               media: documents
               extensions: [pdf]
       - name: links
-        label: External Links
+        label: Other Project Links
+        description: Use for standalone links such as social profiles. Add article URLs in Writing Samples above.
         type: object
         list:
           collapsible:

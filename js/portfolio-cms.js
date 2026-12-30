@@ -22,8 +22,8 @@
     if (value !== undefined) node.textContent = value;
     return node;
   };
-  // Only the gallery-card descriptions are shortened; the dialog uses the full rich text.
-  const GALLERY_EXCERPT_LIMIT = 120;
+  // Social captions and writing summaries use the same word-aware preview length.
+  const EXCERPT_LIMIT = 120;
   const excerptBlocks = new Set(['P','BR','DIV','H1','H2','H3','H4','H5','H6','UL','OL','LI','BLOCKQUOTE','PRE','HR','TABLE','THEAD','TBODY','TFOOT','TR','TH','TD']);
   const graphemeSegmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, {granularity: 'grapheme'}) : null;
   function plainDescription(node) {
@@ -35,18 +35,23 @@
     }
     return visit(node).replace(/\s+/gu, ' ').trim();
   }
+  function shortExcerpt(plain) {
+    const chars = graphemeSegmenter ? Array.from(graphemeSegmenter.segment(plain), part => part.segment) : Array.from(plain);
+    if (chars.length <= EXCERPT_LIMIT) return plain;
+    const clipped = chars.slice(0, EXCERPT_LIMIT - 1).join('');
+    const boundary = clipped.lastIndexOf(' ');
+    // Prefer whole words, but still cap very long URLs, hashtags or unspaced text.
+    const excerpt = chars[EXCERPT_LIMIT - 1] !== ' ' && boundary > clipped.length * .7 ? clipped.slice(0, boundary) : clipped;
+    return excerpt.trimEnd() + '…';
+  }
   function cardDescription(value, onReadMore, accessibleLabel) {
     // Extract visible text from the existing sanitized rich-text renderer, not raw HTML.
     const node = rich(el('div', 'gallery-card-description'), text(value));
     const plain = plainDescription(node);
     if (!plain) return null;
-    const chars = graphemeSegmenter ? Array.from(graphemeSegmenter.segment(plain), part => part.segment) : Array.from(plain);
-    if (chars.length <= GALLERY_EXCERPT_LIMIT) return node;
-    const clipped = chars.slice(0, GALLERY_EXCERPT_LIMIT - 1).join('');
-    const boundary = clipped.lastIndexOf(' ');
-    // Prefer whole words, but still cap very long URLs, hashtags or unspaced text.
-    const excerpt = chars[GALLERY_EXCERPT_LIMIT - 1] !== ' ' && boundary > clipped.length * .7 ? clipped.slice(0, boundary) : clipped;
-    node.replaceChildren(el('p', 'gallery-excerpt', excerpt.trimEnd() + '…'));
+    const excerpt = shortExcerpt(plain);
+    if (excerpt === plain) return node;
+    node.replaceChildren(el('p', 'gallery-excerpt', excerpt));
     const readMore = el('button', 'gallery-read-more', 'Read more');
     readMore.type = 'button';
     readMore.setAttribute('aria-label', `Read more: ${accessibleLabel}`);
@@ -440,14 +445,73 @@
     svg.append(path);
     return svg;
   }
+  function downloadButton(file, label = 'Download PDF') {
+    const a = el('a', 'download-btn');
+    a.href = file;
+    a.download = '';
+    a.append(linkIcon(false), document.createTextNode(label));
+    return a;
+  }
+  function appendSummary(container, summary, title, id) {
+    if (!summary) return;
+    const plain = summary.replace(/\s+/gu, ' ');
+    const excerpt = shortExcerpt(plain);
+    const description = el('p', 'writing-summary', summary);
+    container.append(description);
+    if (excerpt === plain) return;
+    description.id = id;
+    const toggle = el('button', 'writing-read-more');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', id);
+    const show = expanded => {
+      description.textContent = expanded ? summary : excerpt;
+      toggle.textContent = expanded ? 'Show less' : 'Read more';
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.setAttribute('aria-label', `${toggle.textContent} — ${title}`);
+    };
+    toggle.addEventListener('click', () => show(toggle.getAttribute('aria-expanded') !== 'true'));
+    show(false);
+    container.append(toggle);
+  }
+  function writingSamples(project, projectIndex) {
+    const samples = el('ul', 'writing-samples');
+    samples.setAttribute('aria-label', 'Writing samples');
+    array(project.writing_samples).forEach((item, index) => {
+      const title = text(item.title).trim();
+      const category = text(item.category).trim();
+      const url = safeExternal(item.url);
+      const file = safeMedia(item.file, 'document');
+      if (!title || (!url && !file)) return;
+
+      const row = el('li', 'writing-sample');
+      const details = el('div', 'writing-details');
+      if (category) details.append(el('div', 'writing-category', category));
+      details.append(el('h3', 'writing-title', title));
+      appendSummary(details, text(item.summary).trim(), title, `writing-summary-${projectIndex}-${index}`);
+
+      // A local copy stays available independently of the external site's status.
+      const actions = el('div', 'writing-actions');
+      if (url) {
+        const article = externalButton({label: 'View live article', platform: 'website'}, url);
+        article.setAttribute('aria-label', `View live article — ${title} (opens in a new tab)`);
+        actions.append(article);
+      }
+      if (file) {
+        const pdf = downloadButton(file);
+        pdf.setAttribute('aria-label', `Download PDF — ${title}`);
+        actions.append(pdf);
+      }
+      row.append(details, actions);
+      samples.append(row);
+    });
+    return samples.childElementCount ? samples : null;
+  }
   function downloads(project) {
     const wrapper = el('div', 'project-downloads');
     for (const item of array(project.documents)) {
       const url = safeMedia(item.file, 'document');
       if (!url) continue;
-      const a = el('a', 'download-btn'); a.href = url; a.download = '';
-      a.append(linkIcon(false), document.createTextNode(text(item.label) || 'Download PDF'));
-      wrapper.append(a);
+      wrapper.append(downloadButton(url, text(item.label) || 'Download PDF'));
     }
     for (const item of array(project.links)) {
       const url = safeExternal(item.url);
@@ -477,6 +541,7 @@
     const inner = el('div', 'project-body-inner');
     if (text(project.description)) inner.append(rich(el('div'), project.description));
     const images = gallery(project); if (images) inner.append(images);
+    const samples = writingSamples(project, index); if (samples) inner.append(samples);
     const links = downloads(project); if (links) inner.append(links);
     body.append(inner); article.append(heading, body);
     const card = { article, button, body, company: company?.id || '', category: category?.id || '' };
